@@ -1,0 +1,224 @@
+Transcript Start Time:  04:04:46, 03 Dec 2026 대한민국 표준시 
+Current Directory: "C:\Users\user\ansys-work\mesh_quality"
+
+Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
+Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.exe
+
+-----------------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.         PID    CPU Model Name                         
+-----------------------------------------------------------------------------------------
+n3    LAPTOP-IOQEC19P  4/12  Windows-x64  19432  12th Gen Intel(R) Core(TM) i5-1235U    
+n2    LAPTOP-IOQEC19P  3/12  Windows-x64  28016  12th Gen Intel(R) Core(TM) i5-1235U    
+n1    LAPTOP-IOQEC19P  2/12  Windows-x64  12264  12th Gen Intel(R) Core(TM) i5-1235U    
+n0*   LAPTOP-IOQEC19P  1/12  Windows-x64  28576  12th Gen Intel(R) Core(TM) i5-1235U    
+host  LAPTOP-IOQEC19P        Windows-x64  3840   12th Gen Intel(R) Core(TM) i5-1235U    
+
+MPI Option Selected: intel
+Selected system interconnect: default
+-----------------------------------------------------------------------------------------
+
+Cortex Process ID: 30904 
+License Server Path: () 
+Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+Reading from LAPTOP-IOQEC19P:"C:\Users\user\ansys-work\exp03_run\cases\H30_t2_N24\H30_t2_N24_eps0.1.cas.h5" in NODE0 mode ...
+  Reading mesh ...
+      750528 cells,     2 cell zones ...
+         722880 hexahedral cells,  zone id: 2
+          27648 hexahedral cells,  zone id: 3
+     2299406 faces,    13 face zones ...
+           1728 quadrilateral symmetry faces,  zone id: 15
+            896 quadrilateral symmetry faces,  zone id: 14
+        2132210 quadrilateral interior faces,  zone id: 4
+          71552 quadrilateral interior faces,  zone id: 5
+          14400 quadrilateral wall faces,  zone id: 6
+          14400 quadrilateral wall faces,  zone id: 16
+           4608 quadrilateral wall faces,  zone id: 7
+           1152 quadrilateral wall faces,  zone id: 8
+           7200 quadrilateral wall faces,  zone id: 9
+           4316 quadrilateral symmetry faces,  zone id: 10
+          17280 quadrilateral symmetry faces,  zone id: 11
+          11808 quadrilateral pressure-outlet faces,  zone id: 12
+          17856 quadrilateral pressure-outlet faces,  zone id: 13
+      798131 nodes,     1 node zone  ...
+  Done.
+
+
+Building...
+     mesh
+	distributing mesh
+		pairs....,
+		parts....,
+		faces....,
+		nodes....,
+		shadow nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 10944/2343 = 4.67093
+     materials,
+     interface,
+     domains,
+	mixture
+     zones,
+	fin_interface-shadow
+	sym_z:015
+	sym_x:014
+	far_z
+	far_r
+	sym_z
+	sym_x
+	support_wall
+	end_wall
+	inner_wall
+	fin_interface
+	interior-solid
+	interior-fluid
+	housing
+	air
+     parallel,
+Done.
+
+Reading from LAPTOP-IOQEC19P:"C:\Users\user\ansys-work\exp03_run\cases\H30_t2_N24\H30_t2_N24_eps0.1.dat.h5" in NODE0 mode ...
+
+
+  Reading results.
+Parallel variables...
+Done.
+
+Mesh Size
+
+Level    Cells    Faces    Nodes   Partitions
+    0   750528  2299406   798131            4
+
+ 2 cell zones, 13 face zones.
+
+ Domain Extents:
+   x-coordinate: min (m) = -1.189345e-17, max (m) = 4.500000e-01
+   y-coordinate: min (m) = -4.500000e-01, max (m) = 4.500000e-01
+   z-coordinate: min (m) = 0.000000e+00, max (m) = 2.500000e-01
+ Volume statistics:
+   minimum volume (m3): 4.066271e-11
+   maximum volume (m3): 4.811347e-06
+     total volume (m3): 7.891558e-02
+ Face area statistics:
+   minimum face area (m2): 4.066271e-08
+   maximum face area (m2): 1.027287e-03
+ Checking mesh..........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  9.80468e-01 cell 42064 on zone 2 (ID: 644378 on partition: 3) at location ( 8.61799e-02, -2.16673e-02,  1.60627e-01)
+
+
+Maximum Aspect Ratio =  3.65402e+02 cell 172992 on zone 2 (ID: 687218 on partition: 3) at location ( 2.10385e-02, -3.43716e-02,  2.21722e-01)
+
+q-housing-cell-equiangle-skew-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                         housing         0.018209507
+
+q-housing-cell-equiangle-skew-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                         housing          0.00458653
+
+q-housing-cell-equiangle-skew-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                         housing        0.0087266039
+
+q-housing-aspect-ratio-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                         housing           54.537676
+
+q-housing-aspect-ratio-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                         housing           3.4340809
+
+q-housing-aspect-ratio-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                         housing           5.4767737
+
+q-housing-orthogonal-quality-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                         housing           0.9999784
+
+q-housing-orthogonal-quality-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                         housing          0.99262331
+
+q-housing-orthogonal-quality-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                         housing          0.99980758
+
+q-air-cell-equiangle-skew-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                             air         0.056999438
+
+q-air-cell-equiangle-skew-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                             air        0.0007233233
+
+q-air-cell-equiangle-skew-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                             air        0.0048195011
+
+q-air-aspect-ratio-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                             air            365.4024
+
+q-air-aspect-ratio-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                             air           1.7659118
+
+q-air-aspect-ratio-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                             air           10.594835
+
+q-air-orthogonal-quality-volume-max
+ -------------------
+                             Max                    
+-------------------------------- -------------------
+                             air          0.99999269
+
+q-air-orthogonal-quality-volume-min
+ -------------------
+                             Min                    
+-------------------------------- -------------------
+                             air          0.98046803
+
+q-air-orthogonal-quality-volume-average
+ -------------------
+                  Volume-Average                    
+-------------------------------- -------------------
+                             air          0.99366396
+Transcript Stop Time:  04:05:51, 03 Dec 2026 대한민국 표준시 
+Total Transcript Time: 1 Minute 5 Second.

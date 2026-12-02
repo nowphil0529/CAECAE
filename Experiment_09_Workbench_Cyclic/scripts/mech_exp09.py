@@ -29,6 +29,14 @@ try:
     P7
 except NameError:
     P7 = False
+# QUALITY mode: mesh every level, write the mesh metrics (min / max / average / std) to
+# mesh_quality_<tag>.csv and skip the solve; separate log name so the solved-run log is kept
+try:
+    QUALITY
+except NameError:
+    QUALITY = False
+QUALITY_METRICS = ("ElementQuality", "Skewness", "AspectRatio", "JacobianRatioGaussPoints", "JacobianRatio",
+                   "WarpingFactor", "ParallelDeviation", "MaximumCornerAngle", "OrthogonalQuality")
 FIN_MODE_RATIO = 3.0
 R_TIP = 40.0 + 0.9 * H_FIN
 # Student MAPDL limit is 128,000 nodes, and the cyclic solver builds a DUPLICATE sector (cosine + sine
@@ -46,7 +54,8 @@ LOG = []
 
 def log(msg):
     LOG.append(msg)
-    f = open(OUTDIR + (u"\\mech_log_p7_%s.txt" if P7 else u"\\mech_log_%s.txt") % TAG, "w")
+    name = u"\\mech_log_quality_%s.txt" if QUALITY else (u"\\mech_log_p7_%s.txt" if P7 else u"\\mech_log_%s.txt")
+    f = open(OUTDIR + name % TAG, "w")
     f.write(u"\n".join(LOG).encode("utf-8"))
     f.close()
 
@@ -224,6 +233,7 @@ try:
     else:
         summary_all = {}
 
+    qrows = []
     for lev in LEVELS:
         size, nz, nt, nw = LEVEL_DEF[lev]
         while True:
@@ -240,6 +250,26 @@ try:
             nz -= 10
             log("[%s] above the student node limit -> axial divisions reduced to %d" % (lev, nz))
 
+        if QUALITY:
+            for metric in QUALITY_METRICS:
+                if not hasattr(MeshMetricType, metric):
+                    log("[%s] metric %s not available in this release" % (lev, metric))
+                    continue
+                try:
+                    mesh.MeshMetric = getattr(MeshMetricType, metric)
+                    # the statistics come back as Quantity (angle metrics) or plain numbers
+                    st = [getattr(x, "Value", x) for x in (mesh.Minimum, mesh.Maximum, mesh.Average,
+                                                           mesh.StandardDeviation)]
+                    qrows.append("%s,%g,%d,%d,%s,%s,%s,%s,%s" % ((lev, size, mesh.Nodes, mesh.Elements, metric)
+                                                                 + tuple(st)))
+                    log("[%s] %s: min %s, max %s, avg %s, std %s (raw %r)" % ((lev, metric) + tuple(st)
+                                                                              + (mesh.Minimum,)))
+                except Exception:
+                    log("[%s] metric %s FAILED\n%s" % (lev, metric, traceback.format_exc()))
+            f = open(OUTDIR + u"\\mesh_quality_%s.csv" % TAG, "w")
+            f.write("level,element_size_mm,nodes,elements,metric,min,max,average,std\n" + "\n".join(qrows) + "\n")
+            f.close()
+            continue
         if mesh.Nodes > STUDENT_NODE_LIMIT:
             log("[%s] SKIPPED: %d nodes x 2 (duplicate cyclic sector) exceeds the student limit"
                 % (lev, mesh.Nodes))

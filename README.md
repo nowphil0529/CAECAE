@@ -66,7 +66,7 @@
 | [Experiment_06_Workbench_Modal](Experiment_06_Workbench_Modal/) | 추천안 360° 모달 교차 확인 | Workbench |
 | [Experiment_07_Thermal_Stress](Experiment_07_Thermal_Stress/) | 추천안 열응력·열변형, Static → Pre-stressed Modal | MAPDL + Workbench |
 | [Experiment_08_Sensitivity](Experiment_08_Sensitivity/) | 두께 보완 계산, 발열 50 W·주위 40 °C 민감도 | Fluent |
-| [Experiment_09_Workbench_Cyclic](Experiment_09_Workbench_Cyclic/) | 순환 대칭 조각 모델로 27개 설계 모달, 메시 수렴, 추천안 열응력 메시 연구, 핀 없는 원통 이론 검증 | Workbench |
+| [Experiment_09_Workbench_Cyclic](Experiment_09_Workbench_Cyclic/) | 순환 대칭 조각 모델로 27개 설계 모달, 메시 수렴, 메시 품질(skewness 등), 추천안 열응력 메시 연구, 핀 없는 원통 이론 검증 | Workbench |
 
 각 폴더의 `Experiment_0X_Report.md`에 목적, 조건, 결과, 검증, 한계가 정리돼 있습니다.
 

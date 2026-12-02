@@ -20,7 +20,9 @@ LEVELS = (System.Environment.GetEnvironmentVariable("EXP09_LEVELS") or "base").s
 IMAGES = (System.Environment.GetEnvironmentVariable("EXP09_IMAGES") or "0") == "1"
 #   EXP09_P7      1 = P7 run of the 27 designs: project saved in wb_project\p7, separate log/json names
 P7 = (System.Environment.GetEnvironmentVariable("EXP09_P7") or "0") == "1"
-PROJDIR = BASE + (u"\\wb_project\\p7" if P7 else u"\\wb_project")
+#   EXP09_QUALITY 1 = mesh metrics only, no solve (results\mesh_quality_<tag>.csv), project in wb_project\quality
+QUALITY = (System.Environment.GetEnvironmentVariable("EXP09_QUALITY") or "0") == "1"
+PROJDIR = BASE + (u"\\wb_project\\quality" if QUALITY else u"\\wb_project\\p7" if P7 else u"\\wb_project")
 LOGFILE = BASE + u"\\logs\\wb_journal_log.txt"
 
 
@@ -58,10 +60,10 @@ try:
     model1.Edit()
     log(u"mechanical opened")
     script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_exp09.py", System.Text.Encoding.UTF8)
-    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nLEVELS = %s\nDO_IMAGES = %s\nP7 = %s\n'
+    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nLEVELS = %s\nDO_IMAGES = %s\nP7 = %s\nQUALITY = %s\n'
             % (q(BASE + u"\\results"), q(BASE + u"\\images"), TAG,
                u"[" + u",".join([u'"%s"' % l.strip() for l in LEVELS]) + u"]", u"True" if IMAGES else u"False",
-               u"True" if P7 else u"False"))
+               u"True" if P7 else u"False", u"True" if QUALITY else u"False"))
     model1.SendCommand(Language="Python", Command=head + script)
     log(u"mechanical script finished")
     Save(Overwrite=True)
