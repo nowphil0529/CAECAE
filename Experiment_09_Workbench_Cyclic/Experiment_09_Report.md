@@ -57,6 +57,7 @@
 ## 5. 파일
 | 파일 | 내용 |
 |---|---|
+| `summary.html` | 결과 정리 페이지 (브라우저로 열기, `images/` 그림 사용) |
 | `scripts/sc_sector_geometry.py` | SpaceClaim 조각 형상 (H, t 파라미터, 끝면 핀 뿌리 호 새기기) |
 | `scripts/wb_geometry_exp09.wbjn` | Workbench에서 SpaceClaim을 열어 t1·t2·t3 조각 생성 |
 | `scripts/wb_exp09.wbjn`, `scripts/mech_exp09.py` | 재료 → 원통 좌표계 → Cyclic Region → 메시 → 고정 → 모달(HI 0~12, 6모드) → 결과·그림 |

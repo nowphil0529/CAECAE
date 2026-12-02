@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험 09 순환 대칭 조각 모델</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 해석 노트. 결론 먼저, 표는 값과 이유, 그림은 실제 ANSYS 화면.
+   IDEA: 약 상자 라벨처럼 칸이 나뉜 실험 기록지. 조각 1개 → 24개로 펼쳐지는 순환 대칭.
+   PICTURE: 첫 화면에 24개 조각으로 확장한 최저 모드 (실제 Mechanical 결과).
+   COLOUR and TYPE: 흰 바탕, 에메랄드(Workbench), 검정(MAPDL), 연분홍 칸. Schibsted Grotesk + Noto Sans KR.
+   LAYOUT: 머리 칸(제목·핵심 숫자 | 그림), 고정 목차, 절마다 목적→설정 표→그림→읽는 법→확인 질문. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mute:light-dark(#555c58,#9fb5aa);
+--em:light-dark(#00a86b,#2fd18f);--pink:light-dark(#ffd6e0,#3a1d26);--line:light-dark(#dfe4e1,#1d3a2d);--card:light-dark(#f4f7f5,#0a2218);--mapdl:light-dark(#0b0b0b,#e8f3ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:700;margin-top:1.4em}
+p{max-width:70ch}a{color:var(--em)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;border-bottom:1px solid var(--line)}
+.hero .txt{padding:clamp(28px,4vw,56px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero .pic{background:#2b2b2b;display:flex;align-items:center;justify-content:center}
+.hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.lead{font-size:17px;color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);padding:14px 16px;border-radius:6px}
+.kpi b{display:block;font:800 clamp(24px,3vw,32px)/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.ok{background:var(--em);color:#fff}.kpi.ok span{color:#e6fff4}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.toc a{flex:none;padding:10px 12px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:14px;min-height:44px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--card);outline:2px solid var(--em)}
+.concl{background:var(--pink)}
+.concl ol{margin:0;padding-left:1.3em;max-width:80ch}.concl li{margin:.45em 0}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.flow div{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card);font-size:14px}
+.flow b{display:block;color:var(--em);font-size:13px}
+table{border-collapse:collapse;width:100%;margin:12px 0 4px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--card)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:color-mix(in srgb,var(--em) 12%,transparent);font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+figure{margin:0;background:var(--card);border-radius:6px;overflow:hidden}
+figure img{width:100%;display:block;background:#2b2b2b;cursor:zoom-in}
+figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}figcaption b{color:var(--ink)}
+.wide{grid-column:1/-1}
+.read{border-left:4px solid var(--em);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
+details{border:1px solid var(--line);border-radius:6px;padding:0 14px;margin:8px 0;max-width:85ch}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+details p{margin:0 0 12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-height:1.5}
+.copy{float:right;min-height:36px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;font:inherit;font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.lb img{max-width:100%;max-height:100%}.lb.on{display:flex}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.gal{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <h1>순환 대칭 조각 1개로 24핀 하우징의 진동을 다시 풀었다</h1>
+    <p class="lead">실험 09 · Workbench Mechanical Cyclic Region · 추천 설계 H30·t2·N24 · ANSYS Student 2026 R1 · 2026-12-02</p>
+    <div class="kpis">
+      <div class="kpi ok"><b>1776.4 Hz</b><span>가장 낮은 핀 모드 (조화 지수 5)</span></div>
+      <div class="kpi"><b>+0.15 %</b><span>MAPDL 조각 1773.7 Hz 대비 (기준 0.5 %)</span></div>
+      <div class="kpi"><b>16,005</b><span>절점 (기본 메시, 15° 조각)</span></div>
+      <div class="kpi"><b>646.7 g</b><span>질량, 360° 환산 (실험 05와 같음)</span></div>
+    </div>
+  </div>
+  <div class="pic"><img src="images/wb_sector_mode_lowest.png" alt="24개 조각으로 확장한 최저 모드 진동 모양, 1776.4 Hz"></div>
+</header>
+
+<nav class="toc" aria-label="목차"><div class="scroll">
+  <a href="#concl">결론</a><a href="#flow">흐름</a><a href="#model">모델·대칭</a><a href="#mesh">메시·수렴</a><a href="#result">결과</a><a href="#trouble">문제와 해결</a><a href="#share">다른 노트북에서</a><a href="#files">파일</a>
+</div></nav>
+
+<section class="band concl" id="concl"><div class="wrap">
+  <h2>결론 먼저</h2>
+  <ol>
+    <li><b>Workbench 조각 결과가 MAPDL과 맞는다.</b> 최저 핀 모드 1776.4 Hz로 MAPDL 조각(1773.7 Hz)보다 +0.15 %, Workbench 360° 모델(1777.3 Hz)보다 −0.05 %. 조화 지수 0~12의 모드 78개 모두 MAPDL과 0.2 % 안.</li>
+    <li><b>두께 후보도 같은 결론.</b> t1 934.5 Hz(−0.20 %)는 기준 1040 Hz 미만으로 탈락, t3 2474.8 Hz(+0.02 %)는 충분하지만 841 g으로 t2보다 30 % 무겁다. 추천은 그대로 <b>t2</b>.</li>
+    <li><b>메시:</b> 길이 방향 40칸이면 충분(80칸과 차이 0.00 %). 단면은 2.5 → 1.25 → 0.625 mm에서 −0.50 %, −0.57 %로 계속 내려가 깔끔한 수렴은 아니지만, 크기가 0.5 % 수준이라 설계 판단(1040 Hz 대비 여유 약 70 %)에는 영향이 없다.</li>
+    <li><b>리포트용 Workbench 화면</b> 10장 확보: Cyclic Region, 고정 조건, 메시, 360° 확장 모드, 트리 화면, 360° CAD.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2>전체 흐름</h2>
+  <p>모두 스크립트로 돌렸다. SpaceClaim으로 조각을 만들고, Workbench 저널이 Mechanical을 열어 설정·계산·그림까지 처리한다.</p>
+  <div class="flow">
+    <div><b>P1</b>15° 조각 형상 (t1·t2·t3)</div>
+    <div><b>P2</b>Cyclic Region + 모달 HI 0~12</div>
+    <div><b>P3</b>메시 수렴 3단계 + 길이 확인</div>
+    <div><b>P4</b>두께 후보 t1·t3</div>
+    <div><b>P6</b>리포트 그림</div>
+    <div><b>정리</b>보고서 · 푸시 (exp09)</div>
+  </div>
+  <p style="font-size:14px;color:var(--mute)">P5(예응력 모달)는 선택 항목이라 하지 않았다.</p>
+</div></section>
+
+<section class="band" id="model"><div class="wrap">
+  <h2>모델과 대칭: 24개 중 1개만 푼다</h2>
+  <p><b>목적.</b> 핀 24개가 15° 간격으로 똑같이 반복되고 구속(양끝 벽 고정)도 같은 간격으로 반복된다. 그래서 15° 조각 하나에 순환 대칭 조건을 걸면 360° 전체와 같은 진동수를 얻는다. 거울 대칭과 달리 조화 지수 0~12를 모두 풀어서, 24개 핀이 위상을 달리하며 떠는 <b>모든 조합</b>을 계산한다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>값</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>조각</td><td>15° 부채꼴, θ −7.5° ~ +7.5°, 핀은 가운데(θ = 0°)</td><td>360/24 = 15°. 핀을 가운데 두면 잘린 면(Low/High)이 벽만 지나서 단순하다</td></tr>
+      <tr><td>하우징 · 핀</td><td>r 36~40 mm, 길이 100 mm · 핀 r 38→70 mm, 두께 t, 벽과 합침</td><td>실험 05·06과 같은 형상이어야 비교가 된다</td></tr>
+      <tr><td>질량 확인</td><td>조각 9.980×10⁻⁶ m³ × 24 × 2700 = <b>646.72 g</b></td><td>실험 05 646.66 g과 같으면 형상이 맞다는 뜻</td></tr>
+      <tr><td>재료</td><td>Al6061-T6: E 68.9 GPa, ν 0.33, ρ 2700 kg/m³</td><td>이전 실험과 같음</td></tr>
+      <tr><td>Cyclic Region</td><td>Low = θ −7.5° 면, High = θ +7.5° 면, 원통 좌표계(원점, z축)</td><td>Low → High가 z축 기준 + 방향 회전이어야 한다</td></tr>
+      <tr><td>Low/High 메시 일치</td><td>Mechanical이 자동으로 맞춤 (솔버가 <code>_CYCLICMAP</code> 절점 대응표 사용)</td><td>두 면 절점이 1:1로 맞아야 대칭 조건을 걸 수 있다. Match Control은 필요 없었다</td></tr>
+      <tr><td>경계조건</td><td><b>벽 끝면(z = 0, 100 mm)만 고정</b>, 핀 끝면 자유</td><td>엔드 실드가 벽만 잡는다. 실험 05에서 핀 끝면까지 고정한 실수가 있었다</td></tr>
+      <tr><td>벽 끝면 고르기</td><td>면 중심 반지름 &lt; 40 mm인 끝면</td><td>조각에서는 핀 끝면(60 mm²)이 벽 끝면(40 mm²)보다 커서 "가장 큰 면" 규칙(실험 06)이 틀린다</td></tr>
+      <tr><td>해석</td><td>Modal, 조화 지수 0~12, 지수마다 6개 모드</td><td>실험 05와 같은 조건</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gal">
+    <figure class="wide"><img src="images/wb_cyclic_region.png" alt="Cyclic Region High 면과 Low 면"><figcaption><b>Cyclic Region.</b> 왼쪽: High(+7.5°, 빨강), 오른쪽: Low(−7.5°, 파랑). 두 면이 서로 반대쪽을 향해서 한 시점에 같이 안 보이므로 두 시점을 나란히 붙였다.</figcaption></figure>
+    <figure><img src="images/wb_sector_geometry.png" alt="15도 조각 형상"><figcaption><b>조각 형상.</b> 벽 부채꼴 + 핀 1개. 끝면에 핀 뿌리 호가 새겨져 있다.</figcaption></figure>
+    <figure><img src="images/wb_sector_fixed_support.png" alt="벽 끝면만 고정"><figcaption><b>고정 조건.</b> 파란 면이 벽 끝면. 옆의 핀 끝면은 칠해지지 않았다(자유).</figcaption></figure>
+    <figure><img src="images/wb_cad_360.png" alt="360도 하우징 형상"><figcaption><b>360° 형상(실험 06).</b> 위 조각 24개를 돌려 붙이면 이 모양이 된다.</figcaption></figure>
+    <figure><img src="images/wb_tree_screen.png" alt="Mechanical 전체 화면"><figcaption><b>Mechanical 화면.</b> 트리: Cyclic Region → Mesh → Modal → Solution. 세부 창: Low/High 각 1면, 원통 좌표계.</figcaption></figure>
+  </div>
+  <details><summary>스스로 확인: 왜 조각 질량이 아니라 "조각 2개" 질량이 solve.out에 찍히나?</summary><p>순환 대칭 솔버는 각 조화 지수의 모드를 코사인·사인 두 성분으로 풀기 위해 조각을 한 벌 더 만든다. 그래서 TOTAL MASS = 53.89 g = 조각 26.95 g × 2. 같은 이유로 학생판 절점 한도(12.8만)가 조각 기준으로는 6.4만이 된다.</p></details>
+  <details><summary>스스로 확인: 거울 대칭(반쪽)으로 자르면 왜 안 되나?</summary><p>거울 대칭면은 그 면에 대해 대칭으로 떠는 모드만 허용한다. 핀 24개가 위상을 달리하며 떠는 모드(조화 지수 1~11)는 대칭도 반대칭도 아니어서 놓친다. 이 하우징의 최저 모드가 바로 조화 지수 5다.</p></details>
+</div></section>
+
+<section class="band" id="mesh" style="background:var(--card)"><div class="wrap">
+  <h2>메시: 2차 육면체, 핀 두께 2칸</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>설정</th><th>값</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>요소</td><td>2차 육면체 (SOLID186, 20절점), MultiZone</td><td>얇은 핀이 휘는 문제. 1차 요소는 두께 방향 칸이 적으면 너무 딱딱하게 계산한다(shear locking)</td></tr>
+      <tr><td>핀 두께</td><td>2칸</td><td>2차 요소는 2칸으로 휨을 표현한다 (실험 05 규칙)</td></tr>
+      <tr><td>단면</td><td>1.25 mm (벽 두께 4 mm는 2칸)</td><td>실험 05 MAPDL 규칙과 같게</td></tr>
+      <tr><td>길이</td><td>40칸 (2.5 mm)</td><td>핀 모드는 길이 방향으로 반 파장. 80칸과 차이 0.00 %</td></tr>
+      <tr><td>결과</td><td class="n">16,005 절점 · 2,800 요소</td><td>MAPDL 조각 16,372 절점과 비슷</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gal">
+    <figure><img src="images/wb_sector_mesh.png" alt="조각 메시 iso"><figcaption><b>조각 메시.</b> 모두 육면체. 길이 방향 40칸이 고르게 들어갔다.</figcaption></figure>
+    <figure><img src="images/wb_sector_mesh_front.png" alt="정면 확대 메시"><figcaption><b>정면(z축 방향) 확대.</b> 핀 두께 2칸, 벽 두께 2칸, 핀 뿌리에서 벽과 이어지는 모양.</figcaption></figure>
+  </div>
+  <h3>메시 수렴 (H30·t2·N24)</h3>
+  <div class="two">
+    <div>
+      <div class="fig" id="convFig" role="img" aria-label="절점 수에 따른 최저 진동수"></div>
+      <div class="legend"><span><i style="background:var(--em)"></i>단면 크기 3단계</span><span><i style="background:var(--mapdl);height:8px;width:8px;border-radius:50%"></i>길이 80칸 확인</span></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>단계</th><th class="n">단면 mm</th><th class="n">길이·두께 칸</th><th class="n">절점</th><th class="n">Hz</th><th class="n">변화</th></tr></thead>
+      <tbody>
+        <tr><td>성긴</td><td class="n">2.5</td><td class="n">20 · 2</td><td class="n">4,497</td><td class="n">1785.4</td><td class="n">—</td></tr>
+        <tr class="hl"><td>기본</td><td class="n">1.25</td><td class="n">40 · 2</td><td class="n">16,005</td><td class="n">1776.4</td><td class="n">−0.50 %</td></tr>
+        <tr><td>촘촘한</td><td class="n">0.625</td><td class="n">40* · 4</td><td class="n">53,201</td><td class="n">1766.4</td><td class="n">−0.57 %</td></tr>
+        <tr><td>길이 확인</td><td class="n">1.25</td><td class="n">80 · 2</td><td class="n">30,837</td><td class="n">1776.4</td><td class="n">0.00 %</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--mute)">* 계획은 80칸(105,441 절점)이었는데 학생판이 거부했다(조각 2벌 → 21만 절점). 그래서 40칸으로 두고 길이 영향은 "길이 확인" 단계로 따로 봤다.</p></div>
+  </div>
+  <div class="read"><b>읽는 법.</b> 길이 방향은 수렴했다. 단면은 메시를 줄일 때마다 약 0.5 %씩 일정하게 내려가서, 변화량이 줄어드는 전형적인 수렴 모양이 아니다. 실험 05 MAPDL에서도 1.6만 → 5.3만 절점에서 0.6 % 차이가 났으니 프로그램 문제는 아니다. 원인은 확인하지 않았고, 후보는 핀 뿌리 직각 모서리와 "고정된 벽 끝면 | 자유 핀 끝면" 경계다. 크기로는 가장 촘촘한 값(1766 Hz)을 써도 결론이 같다.</div>
+</div></section>
+
+<section class="band" id="result"><div class="wrap">
+  <h2>결과: 세 가지 방법이 0.2 % 안에서 같다</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>설계</th><th class="n">Workbench 조각</th><th class="n">MAPDL 조각 (실험 05)</th><th class="n">차이</th><th class="n">360° (실험 06)</th><th class="n">질량 360°</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td>H30·t1·N24</td><td class="n">934.5 Hz</td><td class="n">936.4 Hz</td><td class="n">−0.20 %</td><td class="n">—</td><td class="n">452.3 g</td><td>1040 Hz 미만 → 탈락</td></tr>
+      <tr class="hl"><td>H30·t2·N24</td><td class="n">1776.4 Hz</td><td class="n">1773.7 Hz</td><td class="n">+0.15 %</td><td class="n">1777.3 Hz</td><td class="n">646.7 g</td><td>통과 · 추천</td></tr>
+      <tr><td>H30·t3·N24</td><td class="n">2474.8 Hz</td><td class="n">2474.4 Hz</td><td class="n">+0.02 %</td><td class="n">—</td><td class="n">841.3 g</td><td>통과, 그러나 +30 % 무거움</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:14px;color:var(--mute)">세 설계 모두 가장 낮은 모드가 조화 지수 5. 질량은 solve.out TOTAL MASS(조각 2벌)에서 환산, 실험 05 값 452.26 / 646.66 / 841.06 g과 같다.</p>
+
+  <h3>조화 지수별 첫 번째 핀 모드 (t2)</h3>
+  <div class="fig" id="hiFig" role="img" aria-label="조화 지수별 첫 번째 핀 모드 진동수, Workbench와 MAPDL"></div>
+  <div class="legend"><span><i style="background:var(--em)"></i>Workbench 조각</span><span><i style="background:var(--mapdl)"></i>MAPDL 조각 (실험 05)</span></div>
+  <div class="read"><b>읽는 법.</b> 가로축 조화 지수 k는 이웃 핀끼리 위상이 k × 15°씩 어긋나며 떤다는 뜻이다. k = 5(75°씩)일 때 가장 낮다. 두 선의 모양이 같고 Workbench가 일정하게 2.7 Hz(약 0.15 %) 높다. 78개 모드 전체 차이는 t1 −0.20~−0.10 %, t2 +0.03~+0.16 %, t3 −0.02~+0.06 %.</div>
+
+  <div class="gal">
+    <figure class="wide"><img src="images/wb_sector_mode_lowest.png" alt="최저 모드 24조각 확장"><figcaption><b>최저 모드 1776.4 Hz (조화 지수 5), 24개 조각으로 확장.</b> 벽은 거의 안 움직이고(파랑) 핀 끝이 크게 휜다(빨강). 핀마다 색이 다른 것은 위상이 75°씩 달라서다. 변형 크기 숫자는 질량 정규화 값이라 상대 비교만 의미가 있다.</figcaption></figure>
+    <figure><img src="images/wb_sector_mode_lowest_front.png" alt="최저 모드 정면"><figcaption><b>같은 모드, z축 방향에서.</b> 조화 지수 5라서 둘레를 따라 핀 진폭이 5번 오르내리는 모양이다.</figcaption></figure>
+    <figure><img src="images/wb_tree_screen.png" alt="Mechanical 트리 화면"><figcaption><b>계산 후 Mechanical.</b> Solution 아래 결과, 오른쪽 아래 표에 조화 지수별 진동수.</figcaption></figure>
+  </div>
+  <details><summary>스스로 확인: Workbench 360° 모델(1777.3 Hz)과 조각(1776.4 Hz)이 왜 조금 다르나?</summary><p>360° 모델은 학생판 한도 때문에 단면 2 mm, 길이 20칸으로 더 성겼다. 위 수렴 표처럼 성긴 메시일수록 진동수가 높게 나오므로 방향도 맞는다.</p></details>
+  <details><summary>스스로 확인: 조화 지수 0과 12는 왜 짝(같은 진동수 2개)이 없나?</summary><p>k = 0은 모든 핀이 같은 위상, k = 12(= N/2)는 이웃끼리 정반대 위상이라 모양이 하나뿐이다. 1~11은 사인·코사인 두 모양이 같은 진동수를 갖는 짝으로 나온다.</p></details>
+</div></section>
+
+<section class="band" id="trouble" style="background:var(--card)"><div class="wrap">
+  <h2>겪은 문제와 해결</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead>
+    <tbody>
+      <tr><td>SpaceClaim "Cannot find license file"</td><td>사용자 이름이 한글 → TEMP 경로의 임시 라이선스 파일을 FlexNet이 못 읽음</td><td>실행 창에서 <code>$env:TEMP = 'C:\cfdwork\tmp'</code> (TMP도)</td></tr>
+      <tr><td>촘촘한 메시에서 솔버 정지</td><td>순환 대칭은 조각 2벌 → 조각 한도 6.4만 절점</td><td>촘촘한 단계를 길이 40칸으로, 길이 80칸은 따로 확인. Mechanical은 오류 창 없이 기다려서 직접 종료</td></tr>
+      <tr><td>벽 대신 핀 끝면이 고정될 위험</td><td>조각에서는 핀 끝면이 더 넓음</td><td>면 중심 반지름으로 선택</td></tr>
+      <tr><td>Workbench가 연 SpaceClaim에 두께 값 전달 안 됨</td><td>따로 뜬 프로세스라 환경변수를 못 봄</td><td>파라미터 파일로 전달</td></tr>
+      <tr><td>Mechanical 메시지 <code>Invalid "Geometry"</code></td><td>확인 못 함</td><td>계산·결과는 정상(RUN COMPLETED, MAPDL과 일치). 기록만 남김</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="share"><div class="wrap">
+  <h2>다른 노트북에서 이 자료 보기</h2>
+  <p>이 노트북의 결과는 GitHub 저장소 <code>nowphil0529/CAECAE</code>의 <b>exp09</b> 브랜치에 올라가 있다. 다른 노트북 저장소 폴더에서 아래만 하면 같은 파일(보고서, CSV, 그림, 스크립트)이 그대로 생긴다.</p>
+  <button class="copy" data-c="git1">Copy</button>
+<pre id="git1">git fetch origin
+git checkout exp09                       # 브랜치로 바꿔서 보기
+# 또는 지금 브랜치에 합치기:  git merge origin/exp09</pre>
+  <p>안 올라간 것: Workbench 프로젝트(<code>wb_project/</code>, 솔버 파일)와 실행 로그. 프로젝트를 GUI로 열어 보려면 다른 노트북에서 스크립트를 다시 돌리면 된다(약 30분).</p>
+</div></section>
+
+<section class="band" id="files" style="background:var(--card)"><div class="wrap">
+  <h2>파일 위치</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>파일</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><code>Experiment_09_Workbench_Cyclic/Experiment_09_Report.md</code></td><td>보고서</td></tr>
+      <tr><td><code>results/comparison.csv</code>, <code>mesh_convergence.csv</code>, <code>modes_vs_mapdl.csv</code></td><td>리포트 표</td></tr>
+      <tr><td><code>results/sector_modes_H30_t{1,2,3}_N24.csv</code></td><td>조화 지수별 진동수 (harmonic_index, mode, freq_Hz)</td></tr>
+      <tr><td><code>results/mechanical_results.json</code></td><td>단계별 절점·요소 수, 최저 모드, 질량</td></tr>
+      <tr><td><code>images/*.png</code></td><td>리포트 그림 10장</td></tr>
+      <tr><td><code>scripts/</code></td><td>SpaceClaim · Workbench 저널 · Mechanical 스크립트, 표 만들기</td></tr>
+      <tr><td><code>docs/03_troubleshooting.md</code></td><td>이번에 겪은 문제 추가</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:14px;color:var(--mute)">이 노트북 작업 폴더: <code>C:\cfdwork\fin-housing-cae</code> (영어 경로)</p>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-label="그림 크게 보기"><img alt=""></div>
+
+<script>
+{
+const HI=[[0,1792.893,1790.166],[1,1809.413,1806.612],[2,1814.411,1811.589],[3,1797.339,1794.569],[4,1781.038,1778.334],[5,1776.406,1773.740],[6,1779.022,1776.363],[7,1783.581,1780.915],[8,1787.812,1785.135],[9,1791.093,1788.406],[10,1793.358,1790.663],[11,1794.673,1791.974],[12,1795.103,1792.403]];
+const CONV=[[4497,1785.422],[16005,1776.406],[53201,1766.370]], AX=[30837,1776.415];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function chart(el,{xs,series,pts,xlab,ylab,xlog,xt}){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(svg);
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight,sm=W<520,m={l:sm?46:58,r:14,t:14,b:sm?38:46};
+    const all=series.flatMap(s=>s.y).concat(pts?pts.map(p=>p[1]):[]);
+    let y0=Math.min(...all),y1=Math.max(...all);const pad=(y1-y0)*.12;y0-=pad;y1+=pad;
+    const fx=xlog?(v=>Math.log10(v)):(v=>v);const xa=Math.min(...xs.map(fx),...(pts||[]).map(p=>fx(p[0]))),xb=Math.max(...xs.map(fx),...(pts||[]).map(p=>fx(p[0])));
+    const dx=(xb-xa)*.06;const X=v=>m.l+(fx(v)-xa+dx)/(xb-xa+2*dx)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+    const ink=css('--mute'),ln=css('--line');let s='';
+    const nt=sm?4:6;for(let i=0;i<=nt;i++){const v=y0+(y1-y0)*i/nt,y=Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${ln}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="12" fill="${ink}">${Math.round(v)}</text>`}
+    xt.forEach(v=>{s+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="${ink}">${xlog&&sm?(v/1000).toFixed(0)+'k':v.toLocaleString()}</text>`});
+    s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="${ink}">${xlab}</text><text transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${ink}">${ylab}</text>`;
+    series.forEach(se=>{const c=css(se.c);s+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${xs.map((x,i)=>X(x)+','+Y(se.y[i])).join(' ')}"/>`+xs.map((x,i)=>`<circle cx="${X(x)}" cy="${Y(se.y[i])}" r="4" fill="${c}"><title>${x}: ${se.y[i].toFixed(1)} Hz</title></circle>`).join('')});
+    (pts||[]).forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="none" stroke="${css('--mapdl')}" stroke-width="2"><title>${p[0]} 절점: ${p[1].toFixed(1)} Hz</title></circle>`});
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
+  const ro=new ResizeObserver(draw);ro.observe(el);
+  const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+chart(document.getElementById('hiFig'),{xs:HI.map(r=>r[0]),series:[{y:HI.map(r=>r[1]),c:'--em'},{y:HI.map(r=>r[2]),c:'--mapdl'}],xlab:'조화 지수 k',ylab:'Hz',xt:[0,2,4,6,8,10,12]});
+chart(document.getElementById('convFig'),{xs:CONV.map(r=>r[0]),series:[{y:CONV.map(r=>r[1]),c:'--em'}],pts:[AX],xlab:'절점 수 (로그)',ylab:'Hz',xlog:true,xt:[4497,16005,53201]});
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}}));
+}
+</script>
+</body>
+</html>
