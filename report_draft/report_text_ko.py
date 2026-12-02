@@ -105,7 +105,7 @@ KO = {
         "두께 방향 요소가 적을 때 굽힘 강성을 과대평가(전단 잠김)하는 1차 요소 대신 20절점 2차 육면체 요소(SOLID186)를 "
         "사용하였으며, 핀 두께 방향 2개, 단면 1.25 mm, 길이 방향 40개로 조각당 16,005개 절점이다(Fig. 5). 모든 "
         "설계에 같은 규칙을 적용하여 설계 간 비교가 공정하도록 하였다. 요소 품질은 추천 설계의 메시에서 확인하였다. "
-        "Fluent 메시의 최대 equiangle skewness는 0.057, 최소 orthogonal quality는 0.98이었고, Workbench 메시의 최대 "
+        "Fluent 메시의 최대 equiangle skewness는 0.057, 최소 orthogonal quality는 0.98이었고(분포는 Appendix E), Workbench 메시의 최대 "
         "skewness는 0.16, 최대 Jacobian ratio는 1.62였다. 두 메시 모두 skewness가 ANSYS 권장 기준에서 가장 좋은 "
         "구간(0.25 이하)에 들어, 형상을 결 따라 나눈 정렬 육면체 메시로 요소 찌그러짐이 거의 없음을 확인하였다. "
         "Workbench의 평균 element quality(0.63)가 1보다 낮은 것은 요소가 길이 방향으로 2.5 mm, 두께 방향으로 1 mm인 "

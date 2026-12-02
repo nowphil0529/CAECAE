@@ -543,7 +543,16 @@ doc.add_heading("Appendix D. Campbell diagram", level=2)
 figure([FIG / "D_campbell.png"], "Campbell diagram: excitation orders 2f_e and 4f_e vs fin modes of the H30·N24 "
                                    "candidates", width_cm=12)
 
-doc.add_heading("Appendix E. Scripts and computing environment", level=2)
+doc.add_heading("Appendix E. Mesh quality", level=2)
+figure([FIG / "F6c_fluent_mesh_quality.png"],
+       "Fluent mesh quality of the selected design (750,528 cells): orthogonal quality (min 0.98) and equiangle "
+       "skewness (max 0.057)", width_cm=14)
+figure([ROOT / "Experiment_09_Workbench_Cyclic" / "images" / "wb_mesh_skewness.png",
+        ROOT / "Experiment_09_Workbench_Cyclic" / "images" / "wb_mesh_element_quality.png"],
+       "Workbench sector mesh of the selected design (16,005 nodes) coloured by (a) skewness (max 0.16) and "
+       "(b) element quality (min 0.43, elongated along the length)", cols=2)
+
+doc.add_heading("Appendix F. Scripts and computing environment", level=2)
 text("E", ["ANSYS Student 2026 R1 (Fluent, Workbench Mechanical, SpaceClaim), Python 3.11 automation, laptop spec; "
        "repository link if the team decides to share it."])
 

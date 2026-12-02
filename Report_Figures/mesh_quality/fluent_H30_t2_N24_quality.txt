@@ -1,4 +1,4 @@
-Transcript Start Time:  04:04:46, 03 Dec 2026 대한민국 표준시 
+Transcript Start Time:  04:23:56, 03 Dec 2026 대한민국 표준시 
 Current Directory: "C:\Users\user\ansys-work\mesh_quality"
 
 Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
@@ -7,17 +7,17 @@ Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.ex
 -----------------------------------------------------------------------------------------
 ID    Hostname         Core  O.S.         PID    CPU Model Name                         
 -----------------------------------------------------------------------------------------
-n3    LAPTOP-IOQEC19P  4/12  Windows-x64  19432  12th Gen Intel(R) Core(TM) i5-1235U    
-n2    LAPTOP-IOQEC19P  3/12  Windows-x64  28016  12th Gen Intel(R) Core(TM) i5-1235U    
-n1    LAPTOP-IOQEC19P  2/12  Windows-x64  12264  12th Gen Intel(R) Core(TM) i5-1235U    
-n0*   LAPTOP-IOQEC19P  1/12  Windows-x64  28576  12th Gen Intel(R) Core(TM) i5-1235U    
-host  LAPTOP-IOQEC19P        Windows-x64  3840   12th Gen Intel(R) Core(TM) i5-1235U    
+n3    LAPTOP-IOQEC19P  4/12  Windows-x64  7576   12th Gen Intel(R) Core(TM) i5-1235U    
+n2    LAPTOP-IOQEC19P  3/12  Windows-x64  27208  12th Gen Intel(R) Core(TM) i5-1235U    
+n1    LAPTOP-IOQEC19P  2/12  Windows-x64  3528   12th Gen Intel(R) Core(TM) i5-1235U    
+n0*   LAPTOP-IOQEC19P  1/12  Windows-x64  22324  12th Gen Intel(R) Core(TM) i5-1235U    
+host  LAPTOP-IOQEC19P        Windows-x64  31180  12th Gen Intel(R) Core(TM) i5-1235U    
 
 MPI Option Selected: intel
 Selected system interconnect: default
 -----------------------------------------------------------------------------------------
 
-Cortex Process ID: 30904 
+Cortex Process ID: 19428 
 License Server Path: () 
 Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
 Done.
@@ -220,5 +220,51 @@ q-air-orthogonal-quality-volume-average
                   Volume-Average                    
 -------------------------------- -------------------
                              air          0.99366396
-Transcript Stop Time:  04:05:51, 03 Dec 2026 대한민국 표준시 
-Total Transcript Time: 1 Minute 5 Second.
+
+984 elements below 0.98046803 (0.1311077 %)
+1968 elements between 0.98046803 and 0.98144427 (0.2622154 %)
+984 elements between 0.98144427 and 0.9824205 (0.1311077 %)
+984 elements between 0.9824205 and 0.98339673 (0.1311077 %)
+984 elements between 0.98339673 and 0.98437296 (0.1311077 %)
+0 elements between 0.98437296 and 0.98534919 (0 %)
+3936 elements between 0.98534919 and 0.98632542 (0.5244308 %)
+2952 elements between 0.98632542 and 0.98730166 (0.3933231 %)
+1968 elements between 0.98730166 and 0.98827789 (0.2622154 %)
+4920 elements between 0.98827789 and 0.98925412 (0.6555385 %)
+5904 elements between 0.98925412 and 0.99023035 (0.7866462 %)
+18696 elements between 0.99023035 and 0.99120658 (2.4910463 %)
+19680 elements between 0.99120658 and 0.99218282 (2.622154 %)
+29904 elements between 0.99218282 and 0.99315905 (3.984395 %)
+21048 elements between 0.99315905 and 0.99413528 (2.8044257 %)
+35208 elements between 0.99413528 and 0.99511151 (4.6910975 %)
+37776 elements between 0.99511151 and 0.99608774 (5.0332566 %)
+33624 elements between 0.99608774 and 0.99706397 (4.480046 %)
+65112 elements between 0.99706397 and 0.99804021 (8.6754925 %)
+90864 elements between 0.99804021 and 0.99901644 (12.106677 %)
+372048 elements between 0.99901644 and 0.99999267 (49.571502 %)
+984 elements above 0.99999267 (0.1311077 %)
+
+492 elements below 0.00072332332 (0.06555385 %)
+193356 elements between 0.00072332332 and 0.003537129 (25.762663 %)
+63960 elements between 0.003537129 and 0.0063509347 (8.5220005 %)
+68448 elements between 0.0063509347 and 0.0091647404 (9.1199795 %)
+151872 elements between 0.0091647404 and 0.011978546 (20.235354 %)
+96768 elements between 0.011978546 and 0.014792352 (12.893323 %)
+57816 elements between 0.014792352 and 0.017606158 (7.7033768 %)
+16464 elements between 0.017606158 and 0.020419963 (2.1936557 %)
+12792 elements between 0.020419963 and 0.023233769 (1.7044001 %)
+12792 elements between 0.023233769 and 0.026047575 (1.7044001 %)
+10824 elements between 0.026047575 and 0.02886138 (1.4421847 %)
+7872 elements between 0.02886138 and 0.031675186 (1.0488616 %)
+3936 elements between 0.031675186 and 0.034488992 (0.5244308 %)
+7872 elements between 0.034488992 and 0.037302798 (1.0488616 %)
+8856 elements between 0.037302798 and 0.040116603 (1.1799693 %)
+7872 elements between 0.040116603 and 0.042930409 (1.0488616 %)
+6888 elements between 0.042930409 and 0.045744215 (0.9177539 %)
+4920 elements between 0.045744215 and 0.04855802 (0.6555385 %)
+4920 elements between 0.04855802 and 0.051371826 (0.6555385 %)
+6888 elements between 0.051371826 and 0.054185632 (0.9177539 %)
+3936 elements between 0.054185632 and 0.056999438 (0.5244308 %)
+984 elements above 0.056999438 (0.1311077 %)
+Transcript Stop Time:  04:24:55, 03 Dec 2026 대한민국 표준시 
+Total Transcript Time: 0 Minute 59 Second.

@@ -266,6 +266,25 @@ try:
                                                                               + (mesh.Minimum,)))
                 except Exception:
                     log("[%s] metric %s FAILED\n%s" % (lev, metric, traceback.format_exc()))
+            if lev == LEVELS[-1]:
+                # mesh coloured by element metric (Mechanical has no per-element metric API for a histogram);
+                # date line off as in mech_static_exp09.py
+                for holder_name in ("ViewOptions", "GlobalLegendSettings"):
+                    holder = getattr(ExtAPI.Graphics, holder_name, None)
+                    for a in (dir(holder) if holder else []):
+                        if "Date" in a or "Time" in a:
+                            try:
+                                setattr(holder, a, False)
+                            except Exception:
+                                pass
+                for style, name in ((MeshDisplayStyle.Skewness, u"wb_mesh_skewness.png"),
+                                    (MeshDisplayStyle.ElementQuality, u"wb_mesh_element_quality.png")):
+                    try:
+                        mesh.DisplayStyle = style
+                        export(mesh, name)
+                    except Exception:
+                        log("display style %s FAILED\n%s" % (name, traceback.format_exc()))
+                mesh.DisplayStyle = MeshDisplayStyle.GeometrySetting
             f = open(OUTDIR + u"\\mesh_quality_%s.csv" % TAG, "w")
             f.write("level,element_size_mm,nodes,elements,metric,min,max,average,std\n" + "\n".join(qrows) + "\n")
             f.close()
