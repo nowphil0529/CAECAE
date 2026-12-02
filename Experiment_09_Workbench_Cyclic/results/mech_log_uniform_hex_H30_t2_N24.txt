@@ -1,0 +1,38 @@
+tag H30_t2_N24, levels ['u0.75'], images False
+body: sector_H30_t2_N24|Sector, faces 13, edges 29, CAD volume 9.9969398878087974E-06 [m m m], CAD mass 0.02699173769708375 [kg]
+zmax 100 -> length unit factor 1 (1 = mm)
+  end face z=0: id 45, centroid r 54.99 mm, area 60.03
+  end face z=0: id 47, centroid r 37.89 mm, area 39.94
+  end face z=100: id 44, centroid r 37.89 mm, area 39.94
+  end face z=100: id 48, centroid r 54.99 mm, area 60.03
+wall end faces [47, 44], fin end faces [45, 48]
+low face 51, high face 52
+cylindrical CS origin (0 [m], 0 [m], 0 [m])
+API used: model.AddSymmetry().AddCyclicRegion(); LowBoundaryLocation / HighBoundaryLocation / CoordinateSystem
+mesh method MultiZone, element order quadratic
+fin thickness from geometry 2.000 mm; edge groups: axial 9, thickness 2, wall radial 4
+API used: AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual, Minimum/MaximumHarmonicIndex, HarmonicIndexInterval; MaximumModesToFind = 6
+[u0.75] size 0.75 mm, axial 67, thickness 3, wall 3 -> nodes 58656, elements 11457
+[u0.75] solving ...
+[u0.75] solve status: Done
+[u0.75] 78 frequencies read from C:\Users\user\Desktop\fin-housing-cae\Experiment_09_Workbench_Cyclic\wb_project\uniform_hex\exp09_H30_t2_N24_files\dp0\SYS\MECH\exp09_modes.csv
+[u0.75] fin modes (tip/wall ratio >= 3, tip nodes r > 67 mm): 0 of 78; lowest fin mode None
+[u0.75] solver TOTAL MASS 0.053893 t = 2 sectors -> 360 deg mass 646716.00 g
+[u0.75] solver warning: Element shape checking is currently inactive.  Issue SHPP,ON or
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solver warning: The Sparse Matrix Solver used by the Block Lanczos eigensolver is
+[u0.75] solve.out RUN COMPLETED: True
+[u0.75] uniform row: hex,0.75,67,3,3,58656,11457,1768.667,housing,,solved
+message [Error]: Invalid "Geometry"
+message [Info]: The distributed performance of this simulation on current hardware indicates that the solution time would benefit from using a GPU accelerator device. Consider using a GPU device, which may require additional HPC licenses, when running this simulation again.
+message [Warning]: During this solution, the elapsed time exceeded the CPU time by an excessive margin.  Often this indicates either a lack of physical memory (RAM) required to efficiently handle this simulation or it indicates a particularly slow hard drive configuration.  This simulation can be expected to run faster on identical hardware if additional RAM or a faster hard drive configuration is made available.  For more details, please see the Ansys Performance Guide which is part of the Ansys Help system.
+message [Info]: Warning: Possibly the hard sizing on edge(s) lying on periodic low surfaces cannot be held. Please set hard sizing on corresponding high surface edge(s) if not done already.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+DONE

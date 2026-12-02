@@ -35,6 +35,18 @@ try:
     QUALITY
 except NameError:
     QUALITY = False
+# UNIFORM mode (mesh convergence curve): levels "u<size>" scale every direction with the in-plane size
+# (reference 1.25 mm = 40 axial, 2 fin-thickness, 2 wall-radial divisions; divisions rounded half up,
+# at least 1); a level above the student node limit is skipped, never coarsened. ELEM = "hex" (MultiZone,
+# SOLID186) or "tet" (patch-conforming tetrahedra, SOLID187). Rows go to mesh_convergence_uniform.csv.
+try:
+    UNIFORM
+except NameError:
+    UNIFORM = False
+try:
+    ELEM
+except NameError:
+    ELEM = "hex"
 QUALITY_METRICS = ("ElementQuality", "Skewness", "AspectRatio", "JacobianRatioGaussPoints", "JacobianRatio",
                    "WarpingFactor", "ParallelDeviation", "MaximumCornerAngle", "OrthogonalQuality")
 FIN_MODE_RATIO = 3.0
@@ -49,12 +61,23 @@ STUDENT_NODE_LIMIT = 128000 // 2
 LEVEL_DEF = {"coarse": (2.5, 20, 2, 2), "base": (1.25, 40, 2, 2), "fine": (0.625, 40, 4, 4),
              "axial80": (1.25, 80, 2, 2)}
 
+
+
+def level_def(lev):
+    if not lev.startswith("u"):
+        return LEVEL_DEF[lev]
+    size = float(lev[1:])
+    div = lambda n: max(1, int(math.floor(n * 1.25 / size + 0.5)))
+    return size, div(40), div(2), div(2)
+
+
 LOG = []
 
 
 def log(msg):
     LOG.append(msg)
-    name = u"\\mech_log_quality_%s.txt" if QUALITY else (u"\\mech_log_p7_%s.txt" if P7 else u"\\mech_log_%s.txt")
+    name = (u"\\mech_log_uniform_" + ELEM + u"_%s.txt" if UNIFORM else u"\\mech_log_quality_%s.txt" if QUALITY
+            else (u"\\mech_log_p7_%s.txt" if P7 else u"\\mech_log_%s.txt"))
     f = open(OUTDIR + name % TAG, "w")
     f.write(u"\n".join(LOG).encode("utf-8"))
     f.close()
@@ -184,7 +207,8 @@ try:
     mesh.ElementOrder = ElementOrder.Quadratic
     method = mesh.AddAutomaticMethod()
     method.Location = sel([geo.Id])
-    method.Method = MethodType.MultiZone
+    method.Method = MethodType.AllTriAllTet if ELEM == "tet" else MethodType.MultiZone
+    log("mesh method %s, element order quadratic" % method.Method)
     bsz = mesh.AddSizing()
     bsz.Location = sel([geo.Id])
     lines = [e for e in geo.Edges if e.CurveType == GeoCurveTypeEnum.GeoCurveLine]
@@ -234,8 +258,16 @@ try:
         summary_all = {}
 
     qrows = []
+    upath = OUTDIR + u"\\mesh_convergence_uniform.csv"
+    uhead = "element,element_size_mm,axial_div,thickness_div,wall_div,nodes,elements,f_lowest_Hz,lowest_type,change_pct,status"
+    urows = []
+    if UNIFORM and os.path.exists(upath):       # keep every row this run does not redo (change_pct is per run)
+        redo = set((ELEM, "%g" % level_def(l)[0]) for l in LEVELS)
+        urows = [l for l in open(upath).read().splitlines()[1:]
+                 if l and tuple(l.split(",")[:2]) not in redo]
+    uprev = None
     for lev in LEVELS:
-        size, nz, nt, nw = LEVEL_DEF[lev]
+        size, nz, nt, nw = level_def(lev)
         while True:
             bsz.ElementSize = Quantity("%g [mm]" % size)
             bsz.Name = "Body sizing %g mm" % size
@@ -245,7 +277,7 @@ try:
             mesh.GenerateMesh()
             log("[%s] size %g mm, axial %d, thickness %d, wall %d -> nodes %d, elements %d"
                 % (lev, size, nz, nt, nw, mesh.Nodes, mesh.Elements))
-            if mesh.Nodes <= STUDENT_NODE_LIMIT or nz <= 20:
+            if mesh.Nodes <= STUDENT_NODE_LIMIT or nz <= 20 or UNIFORM:
                 break
             nz -= 10
             log("[%s] above the student node limit -> axial divisions reduced to %d" % (lev, nz))
@@ -292,8 +324,16 @@ try:
         if mesh.Nodes > STUDENT_NODE_LIMIT:
             log("[%s] SKIPPED: %d nodes x 2 (duplicate cyclic sector) exceeds the student limit"
                 % (lev, mesh.Nodes))
+            if UNIFORM:
+                urows.append("%s,%g,%d,%d,%d,%d,%d,,,,skipped (node limit)"
+                             % (ELEM, size, nz, nt, nw, mesh.Nodes, mesh.Elements))
+                open(upath, "w").write(uhead + "\n" + "\n".join(urows) + "\n")
             continue
         log("[%s] solving ..." % lev)
+        try:                                     # no stale frequency list from the previous level
+            os.remove(os.path.join(analysis.WorkingDir, "exp09_modes.csv"))
+        except Exception:
+            pass
         analysis.Solve(True)
         log("[%s] solve status: %s" % (lev, sol.Status))
         wd = analysis.WorkingDir
@@ -324,6 +364,19 @@ try:
                 log("[%s] solver warning: %s" % (lev, w.strip()))
             log("[%s] solve.out RUN COMPLETED: %s" % (lev, "RUN COMPLETED" in txt or "Run completed" in txt))
         low_row = min(rows, key=lambda r: r[2]) if rows else None
+        if UNIFORM:
+            if low_row:
+                chg = "%.3f" % ((low_row[2] / uprev - 1) * 100) if uprev else ""
+                urows.append("%s,%g,%d,%d,%d,%d,%d,%.3f,%s,%s,solved"
+                             % (ELEM, size, nz, nt, nw, mesh.Nodes, mesh.Elements, low_row[2],
+                                "fin" if low_row[3] >= FIN_MODE_RATIO else "housing", chg))
+                uprev = low_row[2]
+            else:
+                urows.append("%s,%g,%d,%d,%d,%d,%d,,,,solve failed (%s)"
+                             % (ELEM, size, nz, nt, nw, mesh.Nodes, mesh.Elements, sol.Status))
+            open(upath, "w").write(uhead + "\n" + "\n".join(urows) + "\n")
+            log("[%s] uniform row: %s" % (lev, urows[-1]))
+            continue
 
         # cross-check with Mechanical's own result for the lowest mode
         mech_f = None

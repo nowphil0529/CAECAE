@@ -335,7 +335,36 @@ def fig_mesh_quality():
     plt.close(fig)
 
 
+# ---- modal mesh convergence, every direction refined together (Experiment 09 mesh_convergence_uniform.csv)
+def fig_modal_convergence():
+    src = WB27.parent / "mesh_convergence_uniform.csv"
+    if not src.exists():
+        return
+    r = [x for x in rows(src) if x["status"] == "solved"]
+    fig, ax = plt.subplots(figsize=(5.6, 3.6))
+    for elem, label, c, m in (("hex", "Hexahedra (SOLID186)", "C0", "o"), ("tet", "Tetrahedra (SOLID187)", "C1", "^")):
+        s = sorted((int(x["nodes"]), float(x["f_lowest_Hz"]), float(x["element_size_mm"])) for x in r
+                   if x["element"] == elem)
+        if not s:
+            continue
+        ax.plot([p[0] for p in s], [p[1] for p in s], m + "-", color=c, label=label)
+        for n, f, size in s:
+            if elem == "hex" and abs(size - 1.25) < 1e-9:     # mesh used in the report
+                ax.plot(n, f, m, ms=11, mfc="none", mec="k", mew=1.2)
+                ax.annotate(f"Report mesh\n1.25 mm, {n:,} nodes", (n, f), textcoords="offset points",
+                            xytext=(0, -30), ha="center", fontsize=8.5)
+    ax.set_xscale("log")
+    ax.set_xlabel("Nodes per sector")
+    ax.set_ylabel("Lowest natural frequency [Hz]")
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo - 8, hi)                   # room for the report-mesh label under its point
+    ax.legend(fontsize=8.5)
+    fig.savefig(HERE / "F_modal_mesh_convergence.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_modal_convergence()
     fig_mesh_quality()
     fig_static_mesh()
     fig_section()

@@ -1,0 +1,54 @@
+tag H30_t2_N24, levels ['u1.5', 'u1.4'], images False
+body: sector_H30_t2_N24|Sector, faces 13, edges 29, CAD volume 9.9969398878087974E-06 [m m m], CAD mass 0.02699173769708375 [kg]
+zmax 100 -> length unit factor 1 (1 = mm)
+  end face z=0: id 45, centroid r 54.99 mm, area 60.03
+  end face z=0: id 47, centroid r 37.89 mm, area 39.94
+  end face z=100: id 44, centroid r 37.89 mm, area 39.94
+  end face z=100: id 48, centroid r 54.99 mm, area 60.03
+wall end faces [47, 44], fin end faces [45, 48]
+low face 51, high face 52
+cylindrical CS origin (0 [m], 0 [m], 0 [m])
+API used: model.AddSymmetry().AddCyclicRegion(); LowBoundaryLocation / HighBoundaryLocation / CoordinateSystem
+mesh method AllTriAllTet, element order quadratic
+fin thickness from geometry 2.000 mm; edge groups: axial 9, thickness 2, wall radial 4
+API used: AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual, Minimum/MaximumHarmonicIndex, HarmonicIndexInterval; MaximumModesToFind = 6
+[u1.5] size 1.5 mm, axial 33, thickness 2, wall 2 -> nodes 40083, elements 24844
+[u1.5] solving ...
+[u1.5] solve status: Done
+[u1.5] 78 frequencies read from C:\Users\user\Desktop\fin-housing-cae\Experiment_09_Workbench_Cyclic\wb_project\uniform_tet\exp09_H30_t2_N24_files\dp0\SYS\MECH\exp09_modes.csv
+[u1.5] fin modes (tip/wall ratio >= 3, tip nodes r > 67 mm): 0 of 78; lowest fin mode None
+[u1.5] solver TOTAL MASS 0.053893 t = 2 sectors -> 360 deg mass 646716.00 g
+[u1.5] solver warning: Element shape checking is currently inactive.  Issue SHPP,ON or
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solver warning: No NSORT data is available for the selected set.
+[u1.5] solve.out RUN COMPLETED: True
+[u1.5] uniform row: tet,1.5,33,2,2,40083,24844,1778.835,housing,,solved
+[u1.4] size 1.4 mm, axial 36, thickness 2, wall 2 -> nodes 51497, elements 31910
+[u1.4] solving ...
+[u1.4] solve status: Done
+[u1.4] 78 frequencies read from C:\Users\user\Desktop\fin-housing-cae\Experiment_09_Workbench_Cyclic\wb_project\uniform_tet\exp09_H30_t2_N24_files\dp0\SYS\MECH\exp09_modes.csv
+[u1.4] fin modes (tip/wall ratio >= 3, tip nodes r > 67 mm): 0 of 78; lowest fin mode None
+[u1.4] solver TOTAL MASS 0.053893 t = 2 sectors -> 360 deg mass 646716.00 g
+[u1.4] solver warning: Element shape checking is currently inactive.  Issue SHPP,ON or
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solver warning: No NSORT data is available for the selected set.
+[u1.4] solve.out RUN COMPLETED: True
+[u1.4] uniform row: tet,1.4,36,2,2,51497,31910,1776.050,housing,-0.157,solved
+message [Error]: Invalid "Geometry"
+message [Info]: The distributed performance of this simulation on current hardware indicates that the solution time would benefit from using a GPU accelerator device. Consider using a GPU device, which may require additional HPC licenses, when running this simulation again.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+DONE
