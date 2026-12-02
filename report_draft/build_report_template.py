@@ -4,8 +4,16 @@ The prose is written by the team: every section gets a grey guide box (what to w
 real figures and filled tables, and red [PENDING] markers where data are still missing.
 
     python build_report_template.py      -> report_draft/MSDE327_Report_Template.docx
+    python build_report_template.py ko   -> report_draft/MSDE327_Report_Draft_KO.docx (Korean draft text,
+                                            report_text_ko.py, in place of the guide boxes)
 """
+import csv
+import sys
 from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -17,10 +25,33 @@ from docx.shared import Cm, Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = HERE / "MSDE327_Report_Template.docx"
+DRAFT_KO = len(sys.argv) > 1 and sys.argv[1] == "ko"
+OUT = HERE / ("MSDE327_Report_Draft_KO.docx" if DRAFT_KO else "MSDE327_Report_Template.docx")
+if DRAFT_KO:
+    sys.path.insert(0, str(HERE))
+    from report_text_ko import KO
+EQ_DIR = HERE / "equations"
+EQS = {1: r"\nabla\cdot\left(k\,\nabla T\right)=0",
+       2: r"\rho\approx\rho_0\left[1-\beta\,(T-T_0)\right]",
+       3: r"Ra=\frac{g\,\beta\,\Delta T\,D^3}{\nu\,\alpha}",
+       4: r"q_{rad}=\varepsilon\,\sigma\left(T_s^4-T_\infty^4\right)",
+       5: r"[K]\{u\}=\{F_{th}\}",
+       6: r"\sigma=-E\,\alpha\,\Delta T",
+       7: r"\left([K]+[K_\sigma]-\omega^2[M]\right)\{\phi\}=\{0\}",
+       8: r"f_1=\frac{1.875^2}{2\pi}\,\frac{t}{H^2}\,\sqrt{\frac{E}{12\rho}}"}
 FIG = ROOT / "Report_Figures"
-E09 = ROOT / "Experiment_09_Workbench_Cyclic" / "images"
-E07 = ROOT / "Experiment_07_Thermal_Stress" / "images"
+E09 = E07 = FIG / "wb_clean"          # Mechanical images with the garbled date line removed (clean_wb_images.py)
+ALL27 = ROOT / "Experiment_09_Workbench_Cyclic" / "results" / "all27_summary.csv"
+wb27 = {}                               # (H, t, N) -> row, filled as the other laptop pushes P7 results
+if ALL27.exists():
+    with open(ALL27, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            wb27[(int(r["H"]), int(r["t"]), int(r["N"]))] = r
+
+
+def f27(h, t, n, digits=1):
+    r = wb27.get((h, t, n))
+    return f"{float(r['f_fin_Hz']):.{digits}f}" if r else "[PENDING: P7]"
 GREY, RED = RGBColor(0x59, 0x59, 0x59), RGBColor(0xC0, 0x00, 0x00)
 
 doc = Document()
@@ -63,6 +94,57 @@ def guide(points, title="Write here (team, in your own words)"):
         rr = q.add_run(pt)
         rr.font.size, rr.font.color.rgb = Pt(9), GREY
     doc.add_paragraph()
+
+
+def equation(n):
+    """Equation n rendered with matplotlib mathtext, centred, number on the right."""
+    EQ_DIR.mkdir(exist_ok=True)
+    png = EQ_DIR / f"eq{n}.png"
+    fig = plt.figure(figsize=(0.01, 0.01))
+    fig.text(0, 0, f"${EQS[n]}$", fontsize=15)
+    fig.savefig(png, dpi=300, bbox_inches="tight", pad_inches=0.03, transparent=True)
+    plt.close(fig)
+    t = doc.add_table(rows=1, cols=2)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    left, right = t.rows[0].cells
+    left.width, right.width = Cm(14.5), Cm(2)
+    p = left.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    from PIL import Image
+    h_px = Image.open(png).size[1]
+    p.add_run().add_picture(str(png), height=Cm(min(h_px / 300 * 2.54 * 0.75, 1.6)))
+    q = right.paragraphs[0]
+    q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    q.add_run(f"({n})")
+
+
+def body_paragraph(s):
+    p = doc.add_paragraph()
+    p.paragraph_format.first_line_indent = Cm(0.5) if not s[:2].rstrip(".").isdigit() else None
+    for i, part in enumerate(s.split("[PENDING")):
+        if i == 0:
+            p.add_run(part)
+        else:
+            tag, _, rest = part.partition("]")
+            r = p.add_run(f"[PENDING{tag}]")
+            r.bold, r.font.color.rgb = True, RED
+            p.add_run(rest)
+
+
+def text(key, points, title="Write here (team, in your own words)"):
+    """Korean draft paragraphs (ko mode) or the guide box (template mode)."""
+    if DRAFT_KO and key in KO:
+        for item in KO[key]:
+            if isinstance(item, tuple):
+                equation(item[1])
+            else:
+                body_paragraph(item)
+    else:
+        if points:
+            guide(points, title)
+        if key == "3":
+            for n in EQS:
+                equation(n)
 
 
 def pending(text):
@@ -151,7 +233,7 @@ def page_break():
 
 
 # ================= front page (guideline template)
-for text, size, bold in (("MSDE 327_ Computer Aided Engineering", 14, True), ("", 11, False),
+for line, size, bold in (("MSDE 327_ Computer Aided Engineering", 14, True), ("", 11, False),
                          ("Thermal and Modal Analysis of Heat-Sink Fin Design\nfor a Motor Housing", 20, True),
                          ("", 11, False), ("Team (  )", 12, False), ("", 11, False),
                          ("Registration No.  Student Name (team leader)\nRegistration No.  Student Name\n"
@@ -165,7 +247,7 @@ for text, size, bold in (("MSDE 327_ Computer Aided Engineering", 14, True), (""
                          ("3rd December 2026", 11, False)):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(text)
+    r = p.add_run(line)
     r.font.size, r.bold = Pt(size), bold
 pending("University logos (SeoulTech, Northumbria) as in the guideline front page; team number, names, IDs; "
         "check the subject title.")
@@ -177,7 +259,7 @@ page_break()
 
 # ================= 1 Summary
 doc.add_heading("1. Summary", level=1)
-guide(["One paragraph, written last (about 250 words). Keep the numbers exactly as below.",
+text("1", ["One paragraph, written last (about 250 words). Keep the numbers exactly as below.",
        "Problem: fin height H, thickness t and number N of an aluminium motor housing (3 levels each, 27 designs).",
        "Criteria: maximum temperature ≤ 80 °C, lowest fin natural frequency ≥ 1040 Hz, then minimum mass.",
        "Method: conjugate heat-transfer CFD (Fluent, 1/4 model) → static structural thermal stress → modal analysis "
@@ -193,14 +275,14 @@ page_break()
 # ================= 2 Introduction
 doc.add_heading("2. Introduction", level=1)
 doc.add_heading("2.1 Project background", level=2)
-guide(["Housing role: encloses the stator, carries the heat out, mounts the actuator; heat and vibration meet in one part.",
+text("2.1", ["Housing role: encloses the stator, carries the heat out, mounts the actuator; heat and vibration meet in one part.",
        "Fins: larger fins cool better but vibrate at lower frequency and add mass → heat and vibration conflict."])
 doc.add_heading("2.2 Identifying problem", level=2)
-guide(["Planning hand calculation with constant h = 15 W/(m²·K): baseline H20·t2·N16 ≈ 55 °C, apparently passing.",
+text("2.2", ["Planning hand calculation with constant h = 15 W/(m²·K): baseline H20·t2·N16 ≈ 55 °C, apparently passing.",
        "In natural convection h is not constant: closely spaced fins trap warm air and h drops.",
        "→ an analysis that computes h (air flow) instead of assuming it, plus a vibration check, is needed."])
 doc.add_heading("2.3 Project objectives", level=2)
-guide(["Find the lightest of the 27 designs meeting both criteria, and check its strength at operating temperature.",
+text("2.3", ["Find the lightest of the 27 designs meeting both criteria, and check its strength at operating temperature.",
        "Assumptions stated as such: 40 W loss, 25 °C still air, 6000 rpm / 4 pole pairs, 80 °C limit.",
        "1.3 margin: speed range 0–6000 rpm sweeps 0–800 Hz; stricter than the common ±20 % rule; "
        "dynamic amplification ≈ 2.4 at ratio 1.3."])
@@ -216,15 +298,15 @@ table(["Category", "Item", "Value", "Derivation / note"],
        ["", "Mass", "minimum", "among designs passing both"]],
       "Design conditions and acceptance criteria", widths=[2.6, 3.2, 5.4, 5.2])
 doc.add_heading("2.4 Methodology", level=2)
-guide(["Validate the model in three steps first, then thermal → static structural → pre-stressed modal (one-way).",
+text("2.4", ["Validate the model in three steps first, then thermal → static structural → pre-stressed modal (one-way).",
        "Tools: ANSYS Student 2026 R1 — Fluent (thermal CFD), Workbench Mechanical (static, modal, cyclic symmetry)."])
 figure([FIG / "F1_analysis_flow.png"], "Analysis flow: validation steps and the design analysis chain", width_cm=12)
 doc.add_heading("2.5 Structure of report", level=2)
-guide(["One or two sentences: Ch. 3 theory, Ch. 4 FE model and validation, Ch. 5 results and discussion, Ch. 6 conclusion."])
+text("2.5", ["One or two sentences: Ch. 3 theory, Ch. 4 FE model and validation, Ch. 5 results and discussion, Ch. 6 conclusion."])
 
 # ================= 3 Theory
 doc.add_heading("3. Theory", level=1)
-guide(["One equation + one or two sentences each; say which analysis uses it.",
+text("3", ["One equation + one or two sentences each; say which analysis uses it.",
        "Conjugate heat transfer: solid ∇·(k∇T) = 0; air continuity, momentum, energy with Boussinesq "
        "ρ ≈ ρ₀[1 − β(T − T₀)]; h is a result. Ra = gβΔTD³/(να) ≈ 4×10⁶–2×10⁷ < 10⁹ → laminar.",
        "Radiation: q = εσ(T_s⁴ − T∞⁴).",
@@ -235,12 +317,13 @@ guide(["One equation + one or two sentences each; say which analysis uses it.",
 # ================= 4 FE model
 doc.add_heading("4. Finite Element Model", level=1)
 doc.add_heading("4.1 3D model (CAD)", level=2)
-guide(["Extruded section defined by three numbers H, t, N; all geometries generated by script (SpaceClaim).",
+text("4.1", ["Extruded section defined by three numbers H, t, N; all geometries generated by script (SpaceClaim).",
        "First fin at the top; end caps, bearings and bolts not modelled (replaced by boundary conditions).",
        "Mass = wall 257.9 g + fin volume × 2.7 g/cm³ (H30·t2·N24: 646.7 g)."])
 figure([E09 / "wb_cad_360.png", FIG / "F2b_section_design_variables.png"],
        "(a) Workbench CAD model of H30·t2·N24, (b) cross-section and design variables")
 doc.add_heading("4.2 Material properties", level=2)
+text("4.2", [])
 table(["Material", "Property", "Value"],
       [["Al6061-T6", "E / ν / ρ", "68.9 GPa / 0.33 / 2700 kg/m³"],
        ["", "α / k", "23.6 × 10⁻⁶ K⁻¹ / 167 W/(m·K)"],
@@ -249,7 +332,7 @@ table(["Material", "Property", "Value"],
        ["", "β / ρ", "0.0033 K⁻¹ / 1.165 kg/m³"]],
       "Material properties [ref. ASM data sheet; Kim et al.]", widths=[3, 4, 8])
 doc.add_heading("4.3 Loads, boundary conditions and symmetry", level=2)
-guide(["Thermal: 1768 W/m² on inner surface; adiabatic end caps (conservative); pressure outlet r = 0.45 m at 25 °C; "
+text("4.3", ["Thermal: 1768 W/m² on inner surface; adiabatic end caps (conservative); pressure outlet r = 0.45 m at 25 °C; "
        "laminar Boussinesq; ε = 0.1.",
        "Static / modal: only the wall end faces fixed, fin end faces free; uniform 74.86 °C, stress-free 25 °C.",
        "Symmetry rule: use a plane only if geometry, load and gravity are all symmetric about it.",
@@ -262,7 +345,7 @@ figure([FIG / "fluent" / "H30_t2_N24_mesh_quarter_domain.png", E09 / "wb_cyclic_
        "(a) Fluent quarter domain with the two symmetry planes, (b) Workbench Cyclic Region (high/low faces), "
        "(c) fixed support on the wall end faces only", width_cm=15, cols=3)
 doc.add_heading("4.4 Mesh design and sensitivity", level=2)
-guide(["Order: element shape → size from physical lengths → distribute within the licence limit → convergence.",
+text("4.4", ["Order: element shape → size from physical lengths → distribute within the licence limit → convergence.",
        "Fluent: linear hexahedra (shapes fill with hexes, low numerical diffusion); ≥ 10 cells across the ≈ 8–9 mm "
        "boundary layer, ≤ 0.6 mm in fin gaps; 0.66–0.75 M cells; same rule for every design.",
        "Workbench: quadratic hexahedra SOLID186 (thin-fin bending; linear elements lock in shear), "
@@ -282,7 +365,7 @@ table(["Analysis", "Model", "Element / size", "Boundary conditions", "Mesh conve
         "[PENDING: Workbench mesh study — provisional MAPDL: mid-wall 0.3 %]"]],
       "Analysis models and mesh convergence", widths=[2.6, 2.6, 3.4, 4, 4])
 doc.add_heading("4.5 FE model validation", level=2)
-guide(["Three steps, each against a different reference.",
+text("4.5", ["Three steps, each against a different reference.",
        "Kim et al.: why this paper (same physics, full geometry, uncertainty); 2D first → −75 % → 3D; "
        "optimum N = 36 reproduced; heat rate always 9–33 % low → missing radiation → back-calculated ε 0.09–0.18 "
        "→ ε = 0.1 used for the housing."])
@@ -300,7 +383,7 @@ table(["Step", "Checked", "Reference", "Result"],
 # ================= 5 Results
 doc.add_heading("5. Analysis Results", level=1)
 doc.add_heading("5.1 Thermal analysis", level=2)
-guide(["Baseline 99.6 °C (fails 80 °C); R_th 1.86 K/W; mean h 6.0 W/(m²·K) vs assumed 15.",
+text("5.1", ["Baseline 99.6 °C (fails 80 °C); R_th 1.86 K/W; mean h 6.0 W/(m²·K) vs assumed 15.",
        "Housing nearly isothermal (≈ 2 K); the temperature drop sits in the air.",
        "Top fin gaps open upward → plume carries warm air away; side/bottom gaps trap warm air.",
        "13 designs: H 10→30 −52.9 K, N 8→24 −27.3 K, t 1→3 +1.0 K; diminishing returns.",
@@ -313,7 +396,7 @@ figure([FIG / "fluent" / "H20_t2_N16_eps0.1_T_housing_70-100C.png",
        "left baseline H20·t2·N16, right selected H30·t2·N24", width_cm=14, cols=2)
 figure([FIG / "F7_parametric_temperature.png"], "Effect of H, N and t on the maximum housing temperature")
 doc.add_heading("5.2 Modal analysis", level=2)
-guide(["All 27 designs, cyclic sector; lowest mode: fin tips bend circumferentially, wall almost still (HI 5 for N24).",
+text("5.2", ["All 27 designs, cyclic sector; lowest mode: fin tips bend circumferentially, wall almost still (HI 5 for N24).",
        "f ∝ t/H²; N has almost no effect; housing (shell) modes ≈ 7000–14500 Hz, far from 800 Hz.",
        "Only H30·t1 (≈ 935 Hz) is below 1040 Hz. Pre-stress changes the frequency by only +0.07 % (Workbench)."])
 pending("Body: short table or one sentence summarising the 27-design frequencies (full table in Appendix C) — "
@@ -321,7 +404,7 @@ pending("Body: short table or one sentence summarising the 27-design frequencies
 figure([E09 / "wb_sector_mode_lowest.png"],
        "Lowest fin mode of H30·t2·N24, 1776.4 Hz (harmonic index 5), sector expanded to 360°", width_cm=10)
 doc.add_heading("5.3 Design selection", level=2)
-guide(["Four steps: 80 °C needs H30·N24 → t hardly changes temperature (0.6 K) → t1 fails 1040 Hz → "
+text("5.3", ["Four steps: 80 °C needs H30·N24 → t hardly changes temperature (0.6 K) → t1 fails 1040 Hz → "
        "t2 passes and is 194 g lighter than t3.",
        "Versus baseline: −24.7 K, +216 g (+50 %).",
        "Optional: Campbell diagram (Appendix D) — H30·t1 crosses 4f_e near 3500 rpm; H30·t2 never crosses."])
@@ -333,7 +416,7 @@ table(["Design", "Max. temperature [°C]", "Lowest fin frequency [Hz]", "Mass [g
       widths=[3, 3.2, 3.6, 2, 4])
 figure([FIG / "F9_decision_map.png"], "Mass vs maximum temperature of the 13 CFD designs, by result", width_cm=10.5)
 doc.add_heading("5.4 Static structural analysis (thermal stress)", level=2)
-guide(["Uniform 74.86 °C, both wall ends fixed: the most restrictive case.",
+text("5.4", ["Uniform 74.86 °C, both wall ends fixed: the most restrictive case.",
        "Mid-wall von Mises ≈ 95 MPa → yield 276 MPa → safety factor ≈ 2.9; inner radius grows ≈ 66 μm at mid-length.",
        "Peak at the wall-end / fin-end corner grows with mesh refinement → stress singularity, not used; "
        "a fillet would remove it.",
@@ -343,7 +426,7 @@ figure([E07 / "wb_equivalent_stress.png", E07 / "wb_total_deformation.png"],
 pending("Mesh study of the static model in Workbench (mid-wall converges, corner keeps growing). "
         "Provisional MAPDL figure: Experiment_07_Thermal_Stress/images/mesh_peak_vs_mid.png (343 → 375 MPa, 96 → 95 MPa).")
 doc.add_heading("5.5 Discussion", level=2)
-guide(["Hand calculation vs analysis (figure): temperature rise underestimated 2–3 × (H30·N24: 40.8 vs 74.9 °C) "
+text("5.5", ["Hand calculation vs analysis (figure): temperature rise underestimated 2–3 × (H30·N24: 40.8 vs 74.9 °C) "
        "because h was fixed; fin frequency within ±3 % for thin tall fins, overestimated for thick short fins.",
        "Why t does not change temperature: fin efficiency ≈ 0.99, Biot ≈ 10⁻⁴ → t is chosen by vibration and mass.",
        "Diminishing returns of H and N: boundary layers merge between fins (same physics as N = 36 optimum in Kim).",
@@ -358,11 +441,12 @@ pending("Update figure (b) with the Workbench 27-design frequencies after P7.")
 doc.add_heading("6. Conclusion", level=1)
 table(["Criterion", "Baseline H20·t2·N16", "Selected H30·t2·N24"],
       [["Max. temperature ≤ 80 °C", "99.6 °C ✗", "74.9 °C ✓"],
-       ["Lowest fin frequency ≥ 1040 Hz", "[PENDING: Workbench P7] (MAPDL 3841 Hz) ✓", "1776 Hz ✓"],
+       ["Lowest fin frequency ≥ 1040 Hz", (f27(20, 2, 16, 0) + " Hz ✓") if (20, 2, 16) in wb27
+        else "[PENDING: Workbench P7] (MAPDL 3841 Hz) ✓", "1776 Hz ✓"],
        ["Mass", "431 g", "647 g (+216 g)"],
        ["Thermal stress (static)", "—", "≈ 95 MPa, SF ≈ 2.9"]],
       "Final assessment", widths=[5, 5.5, 5.5])
-guide(["Five numbered conclusions: validated model; H > N ≫ t for temperature; f ∝ t/H²; H30·t2·N24 is the "
+text("6", ["Five numbered conclusions: validated model; H > N ≫ t for temperature; f ∝ t/H²; H30·t2·N24 is the "
        "lightest design meeting both criteria and withstands the thermal stress; h = 15 assumption 2.5 × optimistic.",
        "Optional next steps: prototype thermal and tap tests, end-cap heat path, excitation harmonics."])
 
@@ -391,7 +475,7 @@ guide(["Appendices are outside the 12-page body [check with the tutor]. Then the
        "the GPT check."], title="Appendix note")
 
 doc.add_heading("Appendix A. Basis of the conditions and changes from the proposal", level=2)
-guide(["Why each condition was chosen (Table 1) and what changed from the proposal and why: CFD instead of a "
+text("A", ["Why each condition was chosen (Table 1) and what changed from the proposal and why: CFD instead of a "
        "constant h; paper validation instead of a prototype test; 13 thermal + 27 modal designs instead of 11; "
        "heat flux on the whole inner surface; harmonic analysis replaced by the Campbell diagram; "
        "bearing-seat criterion (66 °C) not assessed because end caps and bearings are not modelled [decide]."])
@@ -427,15 +511,21 @@ table(["Design", "Mass [g]", "Max. temperature [°C]", "Design", "Mass [g]", "Ma
        ["H20·t2·N24", "517", "92.9", "H30·t1·N24", "452", "74.9"],
        ["", "", "", "H30·t3·N24", "841", "75.5"]],
       "Maximum housing temperature of the 13 CFD designs (ε = 0.1)", size=8)
-pending("Table: lowest fin natural frequency and mass of all 27 designs (Workbench cyclic sector, Experiment 09 P7).")
-table(["Design (t = 2 mm)", "Hand calc. [°C]", "CFD [°C]", "Fin", "Hand calc. [Hz]", "ANSYS [Hz]"],
-      [["H10·N8", "89.8", "152.3", "H30·t1", "907", "934.5"],
-       ["H10·N16", "71.7", "135.8", "H30·t2", "1813", "1776.4"],
-       ["H10·N24", "61.5", "129.3", "H30·t3", "2720", "2474.8"],
-       ["H20·N8", "71.7", "120.2", "H20·t1", "2040", "[PENDING: P7]"],
-       ["H20·N16", "54.9", "99.6", "H20·t2", "4080", "[PENDING: P7]"],
-       ["H20·N24", "47.0", "92.9", "H20·t3", "6120", "[PENDING: P7]"],
-       ["H30·N8", "61.5", "103.2", "H10·t2", "16320", "[PENDING: P7]"],
+rows27 = []
+for h in (10, 20, 30):
+    for n in (8, 16, 24):
+        rows27.append([str(h), str(n)] + [f27(h, t, n) for t in (1, 2, 3)])
+table(["H [mm]", "N", "t = 1 mm", "t = 2 mm", "t = 3 mm"], rows27,
+      "Lowest fin natural frequency [Hz] of all 27 designs (Workbench cyclic sector, no pre-stress); "
+      "below 1040 Hz only for H = 30 mm, t = 1 mm", size=8)
+table(["Design (t = 2 mm)", "Hand calc. [°C]", "CFD [°C]", "Fin (N = 24)", "Hand calc. [Hz]", "ANSYS [Hz]"],
+      [["H10·N8", "89.8", "152.3", "H30·t1", "907", f27(30, 1, 24)],
+       ["H10·N16", "71.7", "135.8", "H30·t2", "1813", f27(30, 2, 24)],
+       ["H10·N24", "61.5", "129.3", "H30·t3", "2720", f27(30, 3, 24)],
+       ["H20·N8", "71.7", "120.2", "H20·t1", "2040", f27(20, 1, 24)],
+       ["H20·N16", "54.9", "99.6", "H20·t2", "4080", f27(20, 2, 24)],
+       ["H20·N24", "47.0", "92.9", "H20·t3", "6120", f27(20, 3, 24)],
+       ["H30·N8", "61.5", "103.2", "H10·t2", "16320", f27(10, 2, 24)],
        ["H30·N16", "47.0", "82.9", "", "", ""],
        ["H30·N24", "40.8", "74.9", "", "", ""]],
       "Planning hand calculation vs analysis (temperature: T = 25 + 40/(15A); frequency: f = 816 t/H²)", size=8)
@@ -445,7 +535,7 @@ figure([FIG / "D_campbell.png"], "Campbell diagram: excitation orders 2f_e and 4
                                    "candidates", width_cm=12)
 
 doc.add_heading("Appendix E. Scripts and computing environment", level=2)
-guide(["ANSYS Student 2026 R1 (Fluent, Workbench Mechanical, SpaceClaim), Python 3.11 automation, laptop spec; "
+text("E", ["ANSYS Student 2026 R1 (Fluent, Workbench Mechanical, SpaceClaim), Python 3.11 automation, laptop spec; "
        "repository link if the team decides to share it."])
 
 doc.save(OUT)
