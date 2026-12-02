@@ -1,6 +1,6 @@
 # Python Script, API Version = V261
 # -*- coding: utf-8 -*-
-# SpaceClaim: ONE 15 deg cyclic-symmetry sector (1/24) of the finned housing, same geometry as the MAPDL
+# SpaceClaim: ONE 360/N deg cyclic-symmetry sector (1/N; N = 24 -> 15 deg, P7 also N = 8, 16) of the finned housing, same geometry as the MAPDL
 # sector of Experiment 05 (housing_modal.inp) and the 360 deg model of Experiment 06:
 #   tube RIN 36 / ROUT 40 mm, length 100 mm along z; one fin = rectangle from the wall mid-radius (38 mm)
 #   to ROUT + H, thickness t, centred on theta = 0 (the +x axis); sector theta = -7.5 .. +7.5 deg.
@@ -20,20 +20,24 @@ ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Pa
     System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
 BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
 
-PARAMS = BASE + u"\\logs\\sc_params.txt"     # "H,t" in mm, written by wb_geometry_exp09.wbjn
+PARAMS = BASE + u"\\logs\\sc_params.txt"     # "H,t[,N]" (mm, mm, fins), written by wb_geometry_exp09.wbjn
+NF = 24
 if System.IO.File.Exists(PARAMS):
-    H_MM, T_MM = [float(v) for v in System.IO.File.ReadAllText(PARAMS).strip().split(",")]
+    vals = [float(v) for v in System.IO.File.ReadAllText(PARAMS).strip().split(",")]
+    H_MM, T_MM = vals[0], vals[1]
+    if len(vals) > 2:
+        NF = int(vals[2])
 else:
     H_MM = float(System.Environment.GetEnvironmentVariable("EXP09_H") or "30")
     T_MM = float(System.Environment.GetEnvironmentVariable("EXP09_T") or "2")
-NF = 24
+    NF = int(System.Environment.GetEnvironmentVariable("EXP09_N") or "24")
 TAG = u"H%g_t%g_N%d" % (H_MM, T_MM, NF)
 OUT = BASE + u"\\geometry\\sector_" + TAG + u".scdoc"
 LOG = BASE + u"\\logs\\sc_geometry_log.txt"
 
 RIN, ROUT, L = 0.036, 0.040, 0.100
 HF, TF = H_MM / 1000.0, T_MM / 1000.0
-HALF = math.pi / NF            # half sector angle (7.5 deg)
+HALF = math.pi / NF            # half sector angle (7.5 deg for N = 24)
 DENS = 2700.0
 
 
@@ -47,7 +51,7 @@ def build():
     # tube
     body = Body.ExtrudeProfile(CircleProfile(plane, ROUT, PointUV.Create(0, 0), 0), L)
     body.Subtract(List[Body]([Body.ExtrudeProfile(CircleProfile(plane, RIN, PointUV.Create(0, 0), 0), L)]))
-    # cut to the 15 deg sector with a wedge (apex on the axis, far edge well outside the fin tip)
+    # cut to the 360/N deg sector with a wedge (apex on the axis, far edge well outside the fin tip)
     R = 0.2
     pts = List[Point]([Point.Create(0, 0, 0),
                        Point.Create(R * math.cos(-HALF), R * math.sin(-HALF), 0),

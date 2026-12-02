@@ -17,7 +17,20 @@ import re
 import traceback
 
 NMODES = 6
-HI_MAX = 12
+# design from the tag "H<h>_t<t>_N<n>": sector = 360/N deg, harmonic index 0..N/2 (P7: N = 8, 16, 24)
+_m = re.match(r"H([0-9.]+)_t([0-9.]+)_N([0-9]+)", TAG)
+H_FIN, T_FIN, NF = float(_m.group(1)), float(_m.group(2)), int(_m.group(3))
+HI_MAX = NF // 2
+HALF_DEG = 180.0 / NF
+# P7 mode (27 designs): separate log / json names so the P1-P6 files are not overwritten, and every
+# mode gets a fin / housing label: fin-tip max |U| (nodes r > 40 + 0.9 H mm) / wall max |U| (r <= 40 mm)
+# >= 3 -> fin mode (same 3.0 threshold as Experiment 05)
+try:
+    P7
+except NameError:
+    P7 = False
+FIN_MODE_RATIO = 3.0
+R_TIP = 40.0 + 0.9 * H_FIN
 # Student MAPDL limit is 128,000 nodes, and the cyclic solver builds a DUPLICATE sector (cosine + sine
 # parts), so the sector mesh itself must stay below 64,000 nodes. The planned fine level
 # (0.625 mm, 80 axial, 4 thickness = 105,441 nodes) was refused ("would be exceeded by creation of the
@@ -33,7 +46,7 @@ LOG = []
 
 def log(msg):
     LOG.append(msg)
-    f = open(OUTDIR + u"\\mech_log_%s.txt" % TAG, "w")
+    f = open(OUTDIR + (u"\\mech_log_p7_%s.txt" if P7 else u"\\mech_log_%s.txt") % TAG, "w")
     f.write(u"\n".join(LOG).encode("utf-8"))
     f.close()
 
@@ -67,26 +80,40 @@ def export(obj, name, view=ViewOrientationType.Iso, fit=True):
 
 
 APDL_POST = """
-! Exp09: list every (harmonic index, mode) frequency of the cyclic modal result
+! Exp09: list every (harmonic index, mode) frequency of the cyclic modal result, with the
+! fin-tip / wall displacement ratio (max |U| of nodes r > %(rtip)g mm over max |U| of nodes r <= 40 mm,
+! sector + duplicate sector nodes, global cylindrical CSYS 1, solver units mm)
 /POST1
+/CYCEXPAND,,OFF
 SET,LIST
-*DIM,E9R,ARRAY,%(n)d,3
+*DIM,E9R,ARRAY,%(n)d,4
 E9I = 0
 *DO,E9L,1,%(nls)d
 *DO,E9S,1,%(nm)d
 E9I = E9I+1
 SET,E9L,E9S
 *GET,E9F,ACTIVE,0,SET,FREQ
+CSYS,1
+NSEL,S,LOC,X,%(rtip)g,1000
+NSORT,U,SUM,0,1
+*GET,E9UF,SORT,0,MAX
+NSEL,S,LOC,X,0,40.001
+NSORT,U,SUM,0,1
+*GET,E9UW,SORT,0,MAX
+NUSORT
+ALLSEL,ALL
+CSYS,0
 E9R(E9I,1) = E9L-1
 E9R(E9I,2) = E9S
 E9R(E9I,3) = E9F
+E9R(E9I,4) = E9UF/MAX(E9UW,1E-30)
 *ENDDO
 *ENDDO
 *CFOPEN,exp09_modes,csv
-*VWRITE,E9R(1,1),E9R(1,2),E9R(1,3)
-(F6.0,',',F6.0,',',F16.6)
+*VWRITE,E9R(1,1),E9R(1,2),E9R(1,3),E9R(1,4)
+(F6.0,',',F6.0,',',F16.6,',',F14.4)
 *CFCLOS
-""" % {"n": (HI_MAX + 1) * NMODES, "nls": HI_MAX + 1, "nm": NMODES}
+""" % {"n": (HI_MAX + 1) * NMODES, "nls": HI_MAX + 1, "nm": NMODES, "rtip": R_TIP}
 
 
 try:
@@ -121,9 +148,9 @@ try:
         if abs(c[2] - zmax / 2) > 1e-3 * zmax:
             continue
         th = math.degrees(math.atan2(c[1], c[0]))
-        if abs(th + 7.5) < 0.2:
+        if abs(th + HALF_DEG) < 0.2:
             low = f
-        elif abs(th - 7.5) < 0.2:
+        elif abs(th - HALF_DEG) < 0.2:
             high = f
     log("low face %s, high face %s" % (low.Id if low else None, high.Id if high else None))
 
@@ -139,7 +166,7 @@ try:
     cyc.LowBoundaryLocation = sel([low.Id])
     cyc.HighBoundaryLocation = sel([high.Id])
     cyc.CoordinateSystem = cs
-    cyc.Name = "Cyclic Region (low -7.5 deg, high +7.5 deg)"
+    cyc.Name = "Cyclic Region (low -%g deg, high +%g deg)" % (HALF_DEG, HALF_DEG)
     log("API used: model.AddSymmetry().AddCyclicRegion(); LowBoundaryLocation / HighBoundaryLocation / "
         "CoordinateSystem")
 
@@ -191,7 +218,7 @@ try:
     tdef.Name = "Total Deformation - lowest mode"
 
     summary = {"tag": TAG, "levels": {}}
-    jpath = OUTDIR + u"\\mechanical_results.json"
+    jpath = OUTDIR + (u"\\all27_results.json" if P7 else u"\\mechanical_results.json")
     if os.path.exists(jpath):
         summary_all = json.loads(open(jpath).read())
     else:
@@ -226,9 +253,13 @@ try:
         if os.path.exists(p):
             for line in open(p).read().splitlines():
                 parts = [x.strip() for x in line.split(",")]
-                if len(parts) == 3:
-                    rows.append((int(float(parts[0])), int(float(parts[1])), float(parts[2])))
+                if len(parts) == 4:
+                    rows.append((int(float(parts[0])), int(float(parts[1])), float(parts[2]), float(parts[3])))
         log("[%s] %d frequencies read from %s" % (lev, len(rows), p))
+        fins = [r for r in rows if r[3] >= FIN_MODE_RATIO]
+        low_fin = min(fins, key=lambda r: r[2]) if fins else None
+        log("[%s] fin modes (tip/wall ratio >= %g, tip nodes r > %g mm): %d of %d; lowest fin mode %s"
+            % (lev, FIN_MODE_RATIO, R_TIP, len(fins), len(rows), low_fin))
         mass = None
         so = os.path.join(wd, "solve.out")
         if os.path.exists(so):
@@ -239,7 +270,7 @@ try:
                 # solver units are NMM (tonne); the cyclic solver carries two copies of the sector
                 # (cosine and sine parts), so TOTAL MASS = 2 sectors
                 log("[%s] solver TOTAL MASS %g t = 2 sectors -> 360 deg mass %.2f g"
-                    % (lev, mass, mass * 1e6 / 2 * 24))
+                    % (lev, mass, mass * 1e6 / 2 * NF))
             for w in re.findall(r"\*\*\* WARNING \*\*\*.*?\n(.*?)\n", txt)[:10]:
                 log("[%s] solver warning: %s" % (lev, w.strip()))
             log("[%s] solve.out RUN COMPLETED: %s" % (lev, "RUN COMPLETED" in txt or "Run completed" in txt))
@@ -266,16 +297,22 @@ try:
         res = {"element_size_mm": size, "axial_div": nz, "thickness_div": nt, "wall_radial_div": nw,
                "nodes": int(mesh.Nodes), "elements": int(mesh.Elements),
                "solver_total_mass_raw": mass,
-               "mass_360_g": (mass * 1e6 / 2 * 24) if mass else None,
+               "mass_360_g": (mass * 1e6 / 2 * NF) if mass else None,
                "solver_working_dir": wd,
-               "lowest": {"harmonic_index": low_row[0], "mode": low_row[1], "freq_Hz": low_row[2]} if low_row else None,
+               "fin_mode_rule": "fin-tip (r > %g mm) / wall (r <= 40 mm) max |U| ratio >= %g" % (R_TIP, FIN_MODE_RATIO),
+               "lowest": {"harmonic_index": low_row[0], "mode": low_row[1], "freq_Hz": low_row[2],
+                          "tip_wall_ratio": low_row[3],
+                          "type": "fin" if low_row[3] >= FIN_MODE_RATIO else "housing"} if low_row else None,
+               "lowest_fin": {"harmonic_index": low_fin[0], "mode": low_fin[1], "freq_Hz": low_fin[2],
+                              "tip_wall_ratio": low_fin[3]} if low_fin else None,
                "lowest_mechanical_result_Hz": mech_f,
-               "modes": [{"harmonic_index": r[0], "mode": r[1], "freq_Hz": r[2]} for r in rows]}
+               "modes": [{"harmonic_index": r[0], "mode": r[1], "freq_Hz": r[2], "tip_wall_ratio": r[3],
+                          "type": "fin" if r[3] >= FIN_MODE_RATIO else "housing"} for r in rows]}
         summary["levels"][lev] = res
-        f = open(OUTDIR + u"\\sector_modes_%s_%s.csv" % (TAG, lev), "w")
-        f.write("harmonic_index,mode,freq_Hz\n")
+        f = open(OUTDIR + ((u"\\sector_modes_%s.csv" % TAG) if P7 else (u"\\sector_modes_%s_%s.csv" % (TAG, lev))), "w")
+        f.write("harmonic_index,mode,freq_Hz,tip_wall_ratio,type\n")
         for r in sorted(rows):
-            f.write("%d,%d,%.4f\n" % r)
+            f.write("%d,%d,%.4f,%.4f,%s\n" % (r + ("fin" if r[3] >= FIN_MODE_RATIO else "housing",)))
         f.close()
         summary_all[TAG] = summary
         f = open(jpath, "w")

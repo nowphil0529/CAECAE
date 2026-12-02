@@ -18,6 +18,9 @@ BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
 TAG = System.Environment.GetEnvironmentVariable("EXP09_TAG") or "H30_t2_N24"
 LEVELS = (System.Environment.GetEnvironmentVariable("EXP09_LEVELS") or "base").split(",")
 IMAGES = (System.Environment.GetEnvironmentVariable("EXP09_IMAGES") or "0") == "1"
+#   EXP09_P7      1 = P7 run of the 27 designs: project saved in wb_project\p7, separate log/json names
+P7 = (System.Environment.GetEnvironmentVariable("EXP09_P7") or "0") == "1"
+PROJDIR = BASE + (u"\\wb_project\\p7" if P7 else u"\\wb_project")
 LOGFILE = BASE + u"\\logs\\wb_journal_log.txt"
 
 
@@ -47,16 +50,18 @@ try:
     geometry1 = system1.GetContainer(ComponentName="Geometry")
     geometry1.SetFile(FilePath=BASE + u"\\geometry\\sector_" + TAG + u".stp")
     log(u"geometry attached")
-    Save(FilePath=BASE + u"\\wb_project\\exp09_" + TAG + u".wbpj", Overwrite=True)
+    System.IO.Directory.CreateDirectory(PROJDIR)
+    Save(FilePath=PROJDIR + u"\\exp09_" + TAG + u".wbpj", Overwrite=True)
 
     system1.GetComponent(Name="Model").Refresh()
     model1 = system1.GetContainer(ComponentName="Model")
     model1.Edit()
     log(u"mechanical opened")
     script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_exp09.py", System.Text.Encoding.UTF8)
-    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nLEVELS = %s\nDO_IMAGES = %s\n'
+    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nLEVELS = %s\nDO_IMAGES = %s\nP7 = %s\n'
             % (q(BASE + u"\\results"), q(BASE + u"\\images"), TAG,
-               u"[" + u",".join([u'"%s"' % l.strip() for l in LEVELS]) + u"]", u"True" if IMAGES else u"False"))
+               u"[" + u",".join([u'"%s"' % l.strip() for l in LEVELS]) + u"]", u"True" if IMAGES else u"False",
+               u"True" if P7 else u"False"))
     model1.SendCommand(Language="Python", Command=head + script)
     log(u"mechanical script finished")
     Save(Overwrite=True)
