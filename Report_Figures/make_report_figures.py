@@ -45,6 +45,15 @@ for r in rows(ROOT / "Experiment_05_Modal/results/modal_summary.csv"):
 for key, (m, T) in list(thermal.items()):
     thermal[key] = (modal[key]["mass"], T)
 
+# Workbench cyclic-sector fin frequencies (Experiment 09 P7, no pre-stress) replace the MAPDL values when present
+WB27 = ROOT / "Experiment_09_Workbench_Cyclic" / "results" / "all27_summary.csv"
+if not WB27.exists():                    # project folder layout: the repo copy sits on the Desktop
+    WB27 = Path.home() / "Desktop" / "fin-housing-cae" / WB27.relative_to(ROOT)
+if WB27.exists():
+    for r in rows(WB27):
+        key = (int(r["H"]), int(r["t"]), int(r["N"]))
+        modal[key]["f_pre"] = modal[key]["f_free"] = float(r["f_fin_Hz"])
+
 
 # ---- F7: one-factor parametric study of the maximum housing temperature
 def fig_parametric():
@@ -106,7 +115,7 @@ def fig_hand_vs_analysis():
     a1.set_ylabel("Maximum housing temperature [°C]")
     a1.set_title("(a) Temperature (t = 2 mm)", fontsize=9)
     a1.legend(fontsize=7, ncol=2)
-    # (b) fin frequency: f = 816 t / H^2 (SI) vs ANSYS, N = 24, no pre-stress
+    # (b) fin frequency: f = 816 t / H^2 (SI) vs ANSYS (Workbench cyclic sector), N = 24, no pre-stress
     hc = [h / 10 for h in range(100, 301)]
     for t, c in zip((1, 2, 3), ("C0", "C1", "C2")):
         a2.plot(hc, [816 * (t / 1000) / (h / 1000) ** 2 for h in hc], "--", color=c, label=f"Hand calc., t = {t} mm")
