@@ -1,0 +1,22 @@
+run dump: tag H30_t2_N24_R1, R 1 mm, levels ['R4'], cases ['one_end'], images False
+body: faces 15, edges 35, CAD volume 10105.148034915217 [mm mm mm]
+  face id 54: GeoSurfacePlane, centroid (37.888, 0.000, 100.000) mm, r 37.888 mm, area 40.0062 mm2
+  face id 55: GeoSurfacePlane, centroid (54.748, 0.000, 0.000) mm, r 54.748 mm, area 61.0453 mm2
+  face id 56: GeoSurfaceCylinder, centroid (39.805, -3.586, 50.000) mm, r 39.966 mm, area 328.3071 mm2
+  face id 57: GeoSurfacePlane, centroid (55.476, 1.000, 50.000) mm, r 55.485 mm, area 2904.8813 mm2
+  face id 58: GeoSurfacePlane, centroid (37.888, 0.000, 0.000) mm, r 37.888 mm, area 40.0062 mm2
+  face id 59: GeoSurfacePlane, centroid (54.748, 0.000, 100.000) mm, r 54.748 mm, area 61.0453 mm2
+  face id 60: GeoSurfaceCylinder, centroid (39.805, 3.586, 50.000) mm, r 39.966 mm, area 328.3071 mm2
+  face id 61: GeoSurfaceCylinder, centroid (35.846, 2.349, 50.000) mm, r 35.923 mm, area 470.9025 mm2
+  face id 62: GeoSurfacePlane, centroid (37.675, -4.960, 50.000) mm, r 38.000 mm, area 400.0003 mm2
+  face id 63: GeoSurfacePlane, centroid (37.675, 4.960, 50.000) mm, r 38.000 mm, area 400.0003 mm2
+  face id 64: GeoSurfacePlane, centroid (55.476, -1.000, 50.000) mm, r 55.485 mm, area 2904.8813 mm2
+  face id 65: GeoSurfacePlane, centroid (70.000, 0.000, 50.000) mm, r 70.000 mm, area 200.0000 mm2
+  face id 66: GeoSurfaceCylinder, centroid (40.452, 1.476, 50.000) mm, r 40.479 mm, area 137.9287 mm2
+  face id 67: GeoSurfaceCylinder, centroid (40.452, -1.476, 50.000) mm, r 40.479 mm, area 137.9287 mm2
+  face id 68: GeoSurfaceCylinder, centroid (35.846, -2.349, 50.000) mm, r 35.923 mm, area 470.9025 mm2
+FAILED
+Traceback (most recent call last):
+  File "C:\cfdwork\fin-housing-cae\Experiment_10_Stress_Concentration\wb_project\B\exp10_B_dump_files\dp0\global\MECH\e9c9ef6d-c88a-4f88-a174-a53f7dcca4d6.py", line 254, in <module>
+    raise Exception("face dump only")
+Exception: face dump only

@@ -1,0 +1,62 @@
+run p3p4_R2: tag H30_t2_N24_R1, R 1 mm, levels ['R2'], cases ['fixed', 'relaxed'], images True
+body: faces 15, edges 35, CAD volume 10105.148034915217 [mm mm mm]
+  face id 54: GeoSurfacePlane, centroid (37.888, 0.000, 100.000) mm, r 37.888 mm, area 40.0062 mm2
+  face id 55: GeoSurfacePlane, centroid (54.748, 0.000, 0.000) mm, r 54.748 mm, area 61.0453 mm2
+  face id 56: GeoSurfaceCylinder, centroid (39.805, -3.586, 50.000) mm, r 39.966 mm, area 328.3071 mm2
+  face id 57: GeoSurfacePlane, centroid (55.476, 1.000, 50.000) mm, r 55.485 mm, area 2904.8813 mm2
+  face id 58: GeoSurfacePlane, centroid (37.888, 0.000, 0.000) mm, r 37.888 mm, area 40.0062 mm2
+  face id 59: GeoSurfacePlane, centroid (54.748, 0.000, 100.000) mm, r 54.748 mm, area 61.0453 mm2
+  face id 60: GeoSurfaceCylinder, centroid (39.805, 3.586, 50.000) mm, r 39.966 mm, area 328.3071 mm2
+  face id 61: GeoSurfaceCylinder, centroid (35.846, 2.349, 50.000) mm, r 35.923 mm, area 470.9025 mm2
+  face id 62: GeoSurfacePlane, centroid (37.675, -4.960, 50.000) mm, r 38.000 mm, area 400.0003 mm2
+  face id 63: GeoSurfacePlane, centroid (37.675, 4.960, 50.000) mm, r 38.000 mm, area 400.0003 mm2
+  face id 64: GeoSurfacePlane, centroid (55.476, -1.000, 50.000) mm, r 55.485 mm, area 2904.8813 mm2
+  face id 65: GeoSurfacePlane, centroid (70.000, 0.000, 50.000) mm, r 70.000 mm, area 200.0000 mm2
+  face id 66: GeoSurfaceCylinder, centroid (40.452, 1.476, 50.000) mm, r 40.479 mm, area 137.9287 mm2
+  face id 67: GeoSurfaceCylinder, centroid (40.452, -1.476, 50.000) mm, r 40.479 mm, area 137.9287 mm2
+  face id 68: GeoSurfaceCylinder, centroid (35.846, -2.349, 50.000) mm, r 35.923 mm, area 470.9025 mm2
+exact targets: wall end 39.7935 mm2, fin end 60.3982 mm2 (fillet section 0.1950 mm2 each)
+SpaceClaim exact end-face areas (last build): [[60.3982, 39.7935], [39.7935, 60.3982]]
+  SpaceClaim wall 39.7935 (target 39.7935), fin 60.3982 (target 60.3982): ok
+  SpaceClaim wall 39.7935 (target 39.7935), fin 60.3982 (target 60.3982): ok
+  end face z=0: id 55, centroid r 54.75 mm, Mechanical (tessellated) area 61.0453 mm2 -> fin
+  end face z=0: id 58, centroid r 37.89 mm, Mechanical (tessellated) area 40.0062 mm2 -> wall
+  end face z=100: id 54, centroid r 37.89 mm, Mechanical (tessellated) area 40.0062 mm2 -> wall
+  end face z=100: id 59, centroid r 54.75 mm, Mechanical (tessellated) area 61.0453 mm2 -> fin
+wall end faces [58, 54] (z=0: [58]), fin end faces [55, 59]
+  cylinder face id 56: centroid r 39.966 mm, y -3.586 mm, area 328.307 mm2
+  cylinder face id 60: centroid r 39.966 mm, y 3.586 mm, area 328.307 mm2
+  cylinder face id 61: centroid r 35.923 mm, y 2.349 mm, area 470.902 mm2
+  cylinder face id 66: centroid r 40.479 mm, y 1.476 mm, area 137.929 mm2
+  cylinder face id 67: centroid r 40.479 mm, y -1.476 mm, area 137.929 mm2
+  cylinder face id 68: centroid r 35.923 mm, y -2.349 mm, area 470.902 mm2
+fillet faces [66, 67], expected area each 152.200 mm2 (arc 1.5220 mm x 100 mm)
+low face 62, high face 63
+MultiZone properties: ['FreeFaceMeshType', 'FreeMeshType', 'MappedSweptType', 'RefineSurfaceMesh', 'RestrictNodeMovementsToSurface', 'SourceLocation', 'SourceTargetSelection', 'StackerFreeFaceMeshType', 'SurfaceMeshMethod', 'UseMultiZoneFreezeInflationLayers']
+MultiZone SurfaceMeshMethod = 0 (2 = Pave), SourceTargetSelection = 0 (automatic)
+edge groups: {'axial': 11, 'fillet': 4, 'wall': 4, 'thickness': 2}; circle edge lengths mm [1.522, 3.284, 3.904, 4.7124]
+edge sizing behaviour: wall Hard, fillet Hard
+analysis 'Static fixed': BC 'Fixed - wall end faces z = 0, 100 (fin ends and fillet sections free)', X (radial) 
+analysis 'Static relaxed': BC 'Wall end faces z = 0, 100: tangential + axial fixed, radial free (cylindrical CS)', X (radial) Free
+[R2] mesh object state Solved
+[R2] mesh attempt 1 messages: [] -> ok
+[R2] fillet arc 3 divisions (0.5073 mm), sphere radius 1.6 mm size 0.5 mm, body 1.25 mm, axial 20, thickness 4, wall 8 -> nodes 23018, elements 4700
+image B_mesh_fillet_end_p3p4_R2_R2.png
+[R2] fixed: solving ...
+[R2] fixed: status Done, solve.out completed True, warnings ['Element shape checking is currently inactive.  Issue SHPP,ON or', 'The Distributed Sparse Matrix Solver is running in out-of-core memory']
+[R2] fixed: APDL {'bore_radial_mm': 0.065633497999999998, 'wall_mid_between_fins_MPa': 95.505735, 'fillet_mid_max_MPa': 89.635768, 'overall_max_x_mm': 39.996171, 'corner_max_MPa': 280.67436, 'fillet_all_max_MPa': 266.50933, 'fillet_max_2_98_z_mm': 95.0, 'overall_max_y_mm': -0.55347919000000001, 'fin_end_axial_mm': 0.077545029000000001, 'solver_nodes': 46036.0, 'wall_end_axial_mm': 0.0, 'fillet_max_z_mm': 0.0, 'wall_mid_max_MPa': 95.505735, 'fillet_max_2_98_MPa': 125.09013, 'fin_mid_max_MPa': 89.328419, 'overall_max_z_mm': 0.0, 'fillet_all_max_z_mm': 0.0, 'fin_mid_r41_max_MPa': 76.835229, 'overall_max_MPa': 280.67436, 'end_section_max_MPa': 280.67436, 'fillet_max_MPa': 266.50933}
+[R2] fixed: Mechanical (base sector) {'seqv_unavg': {'min': 0.20636600661189503, 'max': 340.88862730533475, 'unit': 'MPa'}, 'seqv_avg': {'min': 0.29326184561536806, 'max': 280.6743644635564, 'unit': 'MPa'}, 'fillet_unavg': {'min': 46.355877524102233, 'max': 301.81947993336854, 'unit': 'MPa'}, 'usum': {'min': 0.0, 'max': 0.11114798371076945, 'unit': 'mm'}}
+[R2] relaxed: solving ...
+[R2] relaxed: status Done, solve.out completed True, warnings ['Element shape checking is currently inactive.  Issue SHPP,ON or', 'The Distributed Sparse Matrix Solver is running in out-of-core memory']
+[R2] relaxed: APDL {'bore_radial_mm': 0.067211225999999999, 'wall_mid_between_fins_MPa': 87.809906, 'fillet_mid_max_MPa': 88.061521, 'overall_max_x_mm': 40.101885, 'corner_max_MPa': 229.798, 'fillet_all_max_MPa': 240.10433, 'fillet_max_2_98_z_mm': 5.0, 'overall_max_y_mm': 1.472098, 'fin_end_axial_mm': 0.065594222999999993, 'solver_nodes': 46036.0, 'wall_end_axial_mm': 0.0, 'fillet_max_z_mm': 0.0, 'wall_mid_max_MPa': 87.809906, 'fillet_max_2_98_MPa': 136.87315, 'fin_mid_max_MPa': 88.061521, 'overall_max_z_mm': 0.0, 'fillet_all_max_z_mm': 0.0, 'fin_mid_r41_max_MPa': 73.096376, 'overall_max_MPa': 240.10433, 'end_section_max_MPa': 240.10433, 'fillet_max_MPa': 240.10433}
+[R2] relaxed: Mechanical (base sector) {'seqv_unavg': {'min': 0.19089046925349615, 'max': 312.0141573552994, 'unit': 'MPa'}, 'seqv_avg': {'min': 0.19198820935003763, 'max': 240.10433445700039, 'unit': 'MPa'}, 'fillet_unavg': {'min': 45.020138221209081, 'max': 272.50383510265766, 'unit': 'MPa'}, 'usum': {'min': 0.031193928793072701, 'max': 0.11454510897274327, 'unit': 'mm'}}
+message [Error]: Invalid "Geometry"
+message [Warning]: Not enough constraints appear to be applied to prevent rigid body motion.  This may lead to solution warnings or errors.  Check results carefully.
+message [Info]: Warning: Possibly the hard sizing on edge(s) lying on periodic low surfaces cannot be held. Please set hard sizing on corresponding high surface edge(s) if not done already.
+message [Info]: MultiZone Mesh Method has an automatic source and target face selection. Right-click the message and click Show Problematic Geometry to view the automatically selected source and target faces.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+image B_fixed_R2_seqv_corner.png
+image B_fixed_R2_fillet_unavg_mid.png
+image B_relaxed_R2_seqv_corner.png
+image B_relaxed_R2_fillet_unavg_mid.png
+DONE

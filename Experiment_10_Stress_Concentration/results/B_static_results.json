@@ -1,0 +1,445 @@
+{
+ "H30_t2_N24_R1": {
+  "fixed": {
+   "R2": {
+    "apdl": {
+     "bore_radial_mm": 0.065633498,
+     "corner_max_MPa": 280.67436,
+     "end_section_max_MPa": 280.67436,
+     "fillet_all_max_MPa": 266.50933,
+     "fillet_all_max_z_mm": 0.0,
+     "fillet_max_2_98_MPa": 125.09013,
+     "fillet_max_2_98_z_mm": 95.0,
+     "fillet_max_MPa": 266.50933,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 89.635768,
+     "fin_end_axial_mm": 0.077545029,
+     "fin_mid_max_MPa": 89.328419,
+     "fin_mid_r41_max_MPa": 76.835229,
+     "fin_mid_sz_MPa": 0.0,
+     "overall_max_MPa": 280.67436,
+     "overall_max_x_mm": 39.996171,
+     "overall_max_y_mm": -0.55347919,
+     "overall_max_z_mm": 0.0,
+     "solver_nodes": 46036.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 95.505735,
+     "wall_mid_max_MPa": 95.505735,
+     "wall_mid_sr_MPa": -0.013815459,
+     "wall_mid_st_MPa": 17.981674,
+     "wall_mid_sz_MPa": -80.086575
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 4700,
+    "fillet_arc_div": 3,
+    "fillet_element_mm": 0.5073321574747448,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 301.81947993336854,
+      "min": 46.35587752410223,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 280.6743644635564,
+      "min": 0.29326184555633955,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 340.88862730533475,
+      "min": 0.2063660066184215,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.11114798371076945,
+      "min": 0.0,
+      "unit": "mm"
+     }
+    },
+    "nodes": 23018,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "Requested data is not stored for node 20168."
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R2_comp_files\\dp0\\SYS\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   },
+   "R3": {
+    "apdl": {
+     "bore_radial_mm": 0.06563215,
+     "corner_max_MPa": 277.81274,
+     "end_section_max_MPa": 310.58484,
+     "fillet_all_max_MPa": 310.58484,
+     "fillet_all_max_z_mm": 0.0,
+     "fillet_max_2_98_MPa": 119.92371,
+     "fillet_max_2_98_z_mm": 95.0,
+     "fillet_max_MPa": 310.58484,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 90.991099,
+     "fin_end_axial_mm": 0.077543851,
+     "fin_mid_max_MPa": 90.991099,
+     "fin_mid_r41_max_MPa": 77.163332,
+     "overall_max_MPa": 310.58484,
+     "overall_max_x_mm": 40.012919,
+     "overall_max_y_mm": 1.6540993,
+     "overall_max_z_mm": 0.0,
+     "solver_nodes": 63628.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 95.502865,
+     "wall_mid_max_MPa": 95.502865
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 6700,
+    "fillet_arc_div": 5,
+    "fillet_element_mm": 0.30439929448484687,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 309.8484896084057,
+      "min": 43.81684930325566,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 310.58484305799584,
+      "min": 0.2927154304903962,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 333.18344956578295,
+      "min": 0.20535022552243204,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.11114573284107998,
+      "min": 0.0,
+      "unit": "mm"
+     }
+    },
+    "nodes": 31814,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "The Distributed Sparse Matrix Solver is running in out-of-core memory"
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R3_files\\dp0\\SYS\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   },
+   "R4": {
+    "apdl": {
+     "bore_radial_mm": 0.065630366,
+     "corner_max_MPa": 284.94125,
+     "end_section_max_MPa": 309.42935,
+     "fillet_all_max_MPa": 309.42935,
+     "fillet_all_max_z_mm": 100.0,
+     "fillet_max_2_98_MPa": 120.65968,
+     "fillet_max_2_98_z_mm": 95.0,
+     "fillet_max_MPa": 309.42876,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 91.122013,
+     "fin_end_axial_mm": 0.077544802,
+     "fin_mid_max_MPa": 91.122013,
+     "fin_mid_r41_max_MPa": 77.185444,
+     "overall_max_MPa": 309.42935,
+     "overall_max_x_mm": 39.996585,
+     "overall_max_y_mm": 1.7021252,
+     "overall_max_z_mm": 100.0,
+     "solver_nodes": 81386.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 95.484553,
+     "wall_mid_max_MPa": 95.484553
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 8720,
+    "fillet_arc_div": 6,
+    "fillet_element_mm": 0.2536660787373724,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 313.32262690819095,
+      "min": 48.57551534410182,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 309.4293535208985,
+      "min": 0.2927711953816984,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 344.03402195821053,
+      "min": 0.20496188738737556,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.11114190322698951,
+      "min": 0.0,
+      "unit": "mm"
+     }
+    },
+    "nodes": 40693,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "The Distributed Sparse Matrix Solver is running in out-of-core memory"
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R4_files\\dp0\\SYS\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   }
+  },
+  "one_end": {
+   "R4": {
+    "apdl": {
+     "bore_radial_mm": 0.042361058,
+     "corner_max_MPa": 8.4989635e-05,
+     "end_section_max_MPa": 0.049461742,
+     "fillet_all_max_MPa": 0.00034462749,
+     "fillet_all_max_z_mm": 2.5,
+     "fillet_max_2_98_MPa": 0.00034462749,
+     "fillet_max_2_98_z_mm": 2.5,
+     "fillet_max_MPa": 0.00034462749,
+     "fillet_max_z_mm": 2.5,
+     "fillet_mid_max_MPa": 1.2359397e-05,
+     "fin_end_axial_mm": 0.11766961,
+     "fin_mid_max_MPa": 7.187852e-06,
+     "fin_mid_r41_max_MPa": 7.187852e-06,
+     "overall_max_MPa": 0.049461742,
+     "overall_max_x_mm": 37.674948,
+     "overall_max_y_mm": 4.9596655,
+     "overall_max_z_mm": 0.0,
+     "solver_nodes": 37386.0,
+     "wall_end_axial_mm": 0.1176696,
+     "wall_mid_between_fins_MPa": 3.8305577e-06,
+     "wall_mid_max_MPa": 3.8305577e-06
+    },
+    "axial_div": 40,
+    "body_size_mm": 1.25,
+    "elements": 3280,
+    "fillet_arc_div": 6,
+    "fillet_element_mm": 0.2536660787373724,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 0.0003850880411368576,
+      "min": 2.1176329022480222e-06,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 0.025983909239910806,
+      "min": 2.8226131313489237e-09,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 0.05378899160621354,
+      "min": 2.8226131313489237e-09,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.1436388734862271,
+      "min": 0.04236102476716041,
+      "unit": "mm"
+     }
+    },
+    "nodes": 18693,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or"
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p4b_files\\dp0\\SYS\\MECH\\",
+    "thickness_div": 2,
+    "wall_div": 2
+   }
+  },
+  "relaxed": {
+   "R2": {
+    "apdl": {
+     "bore_radial_mm": 0.067211226,
+     "corner_max_MPa": 229.798,
+     "end_section_max_MPa": 240.10433,
+     "fillet_all_max_MPa": 240.10433,
+     "fillet_all_max_z_mm": 0.0,
+     "fillet_max_2_98_MPa": 136.87315,
+     "fillet_max_2_98_z_mm": 5.0,
+     "fillet_max_MPa": 240.10433,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 88.061521,
+     "fin_end_axial_mm": 0.065594223,
+     "fin_mid_max_MPa": 88.061521,
+     "fin_mid_r41_max_MPa": 73.096376,
+     "fin_mid_sz_MPa": 0.0,
+     "overall_max_MPa": 240.10433,
+     "overall_max_x_mm": 40.101885,
+     "overall_max_y_mm": 1.472098,
+     "overall_max_z_mm": 0.0,
+     "solver_nodes": 46036.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 87.809906,
+     "wall_mid_max_MPa": 87.809906,
+     "wall_mid_sr_MPa": -0.0074269691,
+     "wall_mid_st_MPa": 24.256071,
+     "wall_mid_sz_MPa": -69.705893
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 4700,
+    "fillet_arc_div": 3,
+    "fillet_element_mm": 0.5073321574747448,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 272.50383510265766,
+      "min": 45.02013822120908,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 240.1043344570004,
+      "min": 0.19198820934332478,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 312.0141573552994,
+      "min": 0.19089046919942582,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.11454510897274327,
+      "min": 0.0311939287930727,
+      "unit": "mm"
+     }
+    },
+    "nodes": 23018,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "*GET is listing an unprocessed component of a cyclic symmetry",
+     "Requested data is not stored for node 20168."
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R2_comp_files\\dp0\\SYS-1\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   },
+   "R3": {
+    "apdl": {
+     "bore_radial_mm": 0.067209735,
+     "corner_max_MPa": 226.92031,
+     "end_section_max_MPa": 248.22623,
+     "fillet_all_max_MPa": 239.16921,
+     "fillet_all_max_z_mm": 0.0,
+     "fillet_max_2_98_MPa": 136.78546,
+     "fillet_max_2_98_z_mm": 5.0,
+     "fillet_max_MPa": 239.16921,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 89.855408,
+     "fin_end_axial_mm": 0.065597743,
+     "fin_mid_max_MPa": 89.855408,
+     "fin_mid_r41_max_MPa": 73.31048,
+     "overall_max_MPa": 248.22623,
+     "overall_max_x_mm": 40.02449,
+     "overall_max_y_mm": 1.560377,
+     "overall_max_z_mm": 0.0,
+     "solver_nodes": 63628.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 87.813358,
+     "wall_mid_max_MPa": 87.813358
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 6700,
+    "fillet_arc_div": 5,
+    "fillet_element_mm": 0.30439929448484687,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 247.90550812509173,
+      "min": 47.18126587946288,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 248.226231441269,
+      "min": 0.12416633341910326,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 301.0799020152848,
+      "min": 0.12371957564645791,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.11454205361139709,
+      "min": 0.031187780201435093,
+      "unit": "mm"
+     }
+    },
+    "nodes": 31814,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "The Distributed Sparse Matrix Solver is running in out-of-core memory"
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R3_files\\dp0\\SYS-1\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   },
+   "R4": {
+    "apdl": {
+     "bore_radial_mm": 0.067207198,
+     "corner_max_MPa": 244.47599,
+     "end_section_max_MPa": 244.47599,
+     "fillet_all_max_MPa": 228.43232,
+     "fillet_all_max_z_mm": 100.0,
+     "fillet_max_2_98_MPa": 139.2268,
+     "fillet_max_2_98_z_mm": 95.0,
+     "fillet_max_MPa": 228.43214,
+     "fillet_max_z_mm": 0.0,
+     "fillet_mid_max_MPa": 89.863385,
+     "fin_end_axial_mm": 0.065602907,
+     "fin_mid_max_MPa": 89.863385,
+     "fin_mid_r41_max_MPa": 73.323038,
+     "overall_max_MPa": 244.47599,
+     "overall_max_x_mm": 39.988714,
+     "overall_max_y_mm": -0.95013847,
+     "overall_max_z_mm": 100.0,
+     "solver_nodes": 81386.0,
+     "wall_end_axial_mm": 0.0,
+     "wall_mid_between_fins_MPa": 87.798606,
+     "wall_mid_max_MPa": 87.798606
+    },
+    "axial_div": 20,
+    "body_size_mm": 1.25,
+    "elements": 8720,
+    "fillet_arc_div": 6,
+    "fillet_element_mm": 0.2536660787373724,
+    "mechanical": {
+     "fillet_unavg": {
+      "max": 234.4374965850469,
+      "min": 49.28457424295881,
+      "unit": "MPa"
+     },
+     "seqv_avg": {
+      "max": 244.47598929312895,
+      "min": 0.2708421103849402,
+      "unit": "MPa"
+     },
+     "seqv_unavg": {
+      "max": 309.50625282694375,
+      "min": 0.2687969419079825,
+      "unit": "MPa"
+     },
+     "usum": {
+      "max": 0.1145372901931368,
+      "min": 0.031176064163446426,
+      "unit": "mm"
+     }
+    },
+    "nodes": 40693,
+    "solver_warnings": [
+     "Element shape checking is currently inactive.  Issue SHPP,ON or",
+     "The Distributed Sparse Matrix Solver is running in out-of-core memory"
+    ],
+    "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\B\\exp10_B_p3p4_R4_files\\dp0\\SYS-1\\MECH\\",
+    "thickness_div": 4,
+    "wall_div": 8
+   }
+  }
+ }
+}
