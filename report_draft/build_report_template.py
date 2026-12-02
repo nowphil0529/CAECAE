@@ -351,19 +351,25 @@ text("4.4", ["Order: element shape → size from physical lengths → distribute
        "Workbench: quadratic hexahedra SOLID186 (thin-fin bending; linear elements lock in shear), "
        "2 elements through fin thickness, 1.25 mm in-plane, 40 along the length; 16,005 nodes per sector.",
        "Mesh error (≈ 1 K, ≤ 0.6 %) is far below the margins (5.1 K, 70 %).",
+       "Quality (Fluent report quality, Mechanical Mesh Metric): Fluent max equiangle skewness 0.057, min orthogonal "
+       "quality 0.98; Workbench max skewness 0.16, Jacobian ratio ≤ 1.62 (all ≤ 0.25 'excellent' skewness band).",
        "Modal convergence is monotonic but not asymptotic (−0.50 %, −0.57 %): say so honestly."])
 figure([FIG / "fluent" / "H30_t2_N24_mesh_midplane.png", E09 / "wb_sector_mesh_front.png"],
        "(a) Fluent mesh on the mid-length plane, (b) Workbench sector mesh, 2 elements through the fin thickness",
        cols=2)
-table(["Analysis", "Model", "Element / size", "Boundary conditions", "Mesh convergence"],
+table(["Analysis", "Model", "Element / size", "Boundary conditions", "Mesh quality", "Mesh convergence"],
       [["Thermal (Fluent)", "1/4 (x = 0, z = 0)", "Linear hex, 0.66–0.75 M cells",
-        "1768 W/m²; adiabatic ends; outlet r 0.45 m; ε 0.1", "0.32 M → 0.71 M cells: ΔT_rise 1.1 % (≈ 1 K)"],
+        "1768 W/m²; adiabatic ends; outlet r 0.45 m; ε 0.1",
+        "Skewness max 0.057; orthogonal quality min 0.98",
+        "0.32 M → 0.71 M cells: ΔT_rise 1.1 % (≈ 1 K)"],
        ["Modal (Workbench)", "1/24 cyclic, HI 0–12", "SOLID186, 1.25 mm, 16,005 nodes",
-        "Wall ends fixed, fin ends free", "4,497 / 16,005 / 53,201 nodes: 1785.4 / 1776.4 / 1766.4 Hz"],
+        "Wall ends fixed, fin ends free",
+        "Skewness max 0.16; Jacobian ratio max 1.62; element quality avg 0.63",
+        "4,497 / 16,005 / 53,201 nodes: 1785.4 / 1776.4 / 1766.4 Hz"],
        ["Static (Workbench)", "1/24 cyclic", "SOLID186, 1.25 mm, 16,005 nodes",
-        "74.86 °C uniform, ref. 25 °C; wall ends fixed",
+        "74.86 °C uniform, ref. 25 °C; wall ends fixed", "Same mesh as modal",
         "4,497 / 16,005 / 53,201 nodes: mid-wall 95.97 / 95.74 / 95.61 MPa (−0.24 %, −0.14 %)"]],
-      "Analysis models and mesh convergence", widths=[2.6, 2.6, 3.4, 4, 4])
+      "Analysis models, mesh quality and mesh convergence", widths=[2.2, 2.2, 2.8, 3.3, 3, 3.3])
 doc.add_heading("4.5 FE model validation", level=2)
 text("4.5", ["Three steps, each against a different reference.",
        "Kim et al.: why this paper (same physics, full geometry, uncertainty); 2D first → −75 % → 3D; "

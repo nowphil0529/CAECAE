@@ -1,0 +1,46 @@
+tag H30_t2_N24, levels ['coarse', 'fine', 'base'], images False
+body: sector_H30_t2_N24|Sector, faces 13, edges 29, CAD volume 9.9969398878087974E-06 [m m m], CAD mass 0.02699173769708375 [kg]
+zmax 100 -> length unit factor 1 (1 = mm)
+  end face z=0: id 45, centroid r 54.99 mm, area 60.03
+  end face z=0: id 47, centroid r 37.89 mm, area 39.94
+  end face z=100: id 44, centroid r 37.89 mm, area 39.94
+  end face z=100: id 48, centroid r 54.99 mm, area 60.03
+wall end faces [47, 44], fin end faces [45, 48]
+low face 51, high face 52
+cylindrical CS origin (0 [m], 0 [m], 0 [m])
+API used: model.AddSymmetry().AddCyclicRegion(); LowBoundaryLocation / HighBoundaryLocation / CoordinateSystem
+fin thickness from geometry 2.000 mm; edge groups: axial 9, thickness 2, wall radial 4
+API used: AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual, Minimum/MaximumHarmonicIndex, HarmonicIndexInterval; MaximumModesToFind = 6
+[coarse] size 2.5 mm, axial 20, thickness 2, wall 2 -> nodes 4497, elements 760
+[coarse] ElementQuality: min 0.190502726998, max 0.604412923293, avg 0.373515130171, std 0.111387532904 (raw '0.19050272699785975')
+[coarse] Skewness: min 0.000299132721884, max 0.160417672341, avg 0.0279796133208, std 0.0452285483483 (raw '0.00029913272188412341')
+[coarse] AspectRatio: min 2.4819, max 11.087, avg 4.90139381579, std 1.84677633807 (raw '2.4819')
+[coarse] JacobianRatioGaussPoints: min 0.6855, max 0.99997, avg 0.962015434211, std 0.082899078678 (raw '0.6855')
+[coarse] JacobianRatio: min 1.0, max 1.6161, avg 1.06587986842, std 0.155098288026 (raw '1')
+[coarse] WarpingFactor: min 2.0277e-07, max 9.2631e-05, avg 3.48832695e-05, std 3.84985085121e-05 (raw '2.0277E-07')
+[coarse] ParallelDeviation: min 0.0096284, max 7.8345, avg 1.52175519605, std 2.51564337678 (raw '0.0096284')
+[coarse] MaximumCornerAngle: min 90.027, max 104.44, avg 92.4801631579, std 4.00013168817 (raw '90.027 [deg]')
+[coarse] metric OrthogonalQuality not available in this release
+[fine] size 0.625 mm, axial 40, thickness 4, wall 4 -> nodes 53201, elements 10880
+[fine] ElementQuality: min 0.168675688233, max 0.375184781118, avg 0.250446092661, std 0.0558666320696 (raw '0.16867568823286483')
+[fine] Skewness: min 6.27850719122e-05, max 0.158426261569, avg 0.0187785142754, std 0.0358563174821 (raw '6.278507191218579E-05')
+[fine] AspectRatio: min 4.1833, max 11.087, avg 5.06523178309, std 0.920982837483 (raw '4.1833')
+[fine] JacobianRatioGaussPoints: min 0.80849, max 0.99999, avg 0.986641650735, std 0.0350687307491 (raw '0.80849')
+[fine] JacobianRatio: min 1.0, max 1.3091, avg 1.01944449449, std 0.0539172129868 (raw '1')
+[fine] WarpingFactor: min 2.3121e-18, max 1.2209e-05, avg 9.31996980426e-07, std 7.23547828911e-07 (raw '2.3121E-18')
+[fine] ParallelDeviation: min 0.00042956, max 3.9293, avg 0.426403108188, std 0.928136208773 (raw '0.00042956')
+[fine] MaximumCornerAngle: min 90.006, max 104.26, avg 91.6691900735, std 3.17772943954 (raw '90.006 [deg]')
+[fine] metric OrthogonalQuality not available in this release
+[base] size 1.25 mm, axial 40, thickness 2, wall 2 -> nodes 16005, elements 2800
+[base] ElementQuality: min 0.43278741053, max 0.758763886048, avg 0.62773055841, std 0.0567785060746 (raw '0.43278741053001862')
+[base] Skewness: min 0.000309357101489, max 0.160417672341, avg 0.020988172738, std 0.0387965989791 (raw '0.00030935710148909449')
+[base] AspectRatio: min 2.2102, max 5.5435, avg 2.597259, std 0.535813839488 (raw '2.2102')
+[base] JacobianRatioGaussPoints: min 0.6855, max 0.99967, avg 0.974954975, std 0.0636641589283 (raw '0.6855')
+[base] JacobianRatio: min 1.0004, max 1.6161, avg 1.04160121429, std 0.11816877167 (raw '1.0004')
+[base] WarpingFactor: min 9.563e-20, max 1.1526e-05, avg 1.89935435597e-07, std 5.18293839871e-07 (raw '9.563E-20')
+[base] ParallelDeviation: min 0.027462, max 7.8345, avg 0.825018762857, std 1.83393685491 (raw '0.027462')
+[base] MaximumCornerAngle: min 90.028, max 104.44, avg 91.8497057143, std 3.40446932223 (raw '90.028 [deg]')
+[base] metric OrthogonalQuality not available in this release
+message [Info]: Warning: Possibly the hard sizing on edge(s) lying on periodic low surfaces cannot be held. Please set hard sizing on corresponding high surface edge(s) if not done already.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+DONE
