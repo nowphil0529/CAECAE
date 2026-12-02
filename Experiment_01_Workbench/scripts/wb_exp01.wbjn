@@ -1,0 +1,60 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 01 (single fin, steady-state thermal).
+# Run:  RunWB2.exe -I -R wb_exp01.wbjn   (-I keeps the GUI visible)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+# repo root: FIN_CAE_ROOT, or <Desktop>\fin-housing-cae (Desktop resolved by Windows,
+# so it also works when the Desktop is redirected, e.g. to OneDrive)
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_01_Workbench"
+LOGFILE = BASE + u"\\logs\\wb_journal_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    template1 = GetTemplate(TemplateName="Steady-State Thermal", Solver="ANSYS")
+    system1 = template1.CreateSystem()
+    system1.DisplayText = "Exp01 single fin"
+    log(u"system created")
+
+    # ---- Engineering Data: Al6061, k = 167 W/(m K)
+    engineeringData1 = system1.GetContainer(ComponentName="Engineering Data")
+    matl1 = engineeringData1.CreateMaterial(Name="Al6061_k167")
+    prop1 = matl1.CreateProperty(Name="Thermal Conductivity", Behavior="Isotropic",
+                                 Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    prop1.SetData(Variables=["Thermal Conductivity"], Values=[["167 [W m^-1 C^-1]"]])
+    log(u"material created")
+
+    # ---- Geometry from SpaceClaim
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    GEOM = System.Environment.GetEnvironmentVariable("EXP01_WB_GEOM") or u"fin_20x2x100.stp"
+    geometry1.SetFile(FilePath=BASE + u"\\geometry\\" + GEOM)
+    log(u"geometry file: " + GEOM)
+    log(u"geometry attached")
+
+    Save(FilePath=BASE + u"\\wb_project\\exp01_wb.wbpj", Overwrite=True)
+    log(u"project saved")
+
+    # ---- Mechanical: mesh, BCs, solve, results
+    modelComponent1 = system1.GetComponent(Name="Model")
+    modelComponent1.Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_exp01.py", System.Text.Encoding.UTF8)
+    script = u'OUTDIR = u"' + BASE.replace(u"\\", u"\\\\") + u'\\\\results"\n' + script
+    model1.SendCommand(Language="Python", Command=script)
+    log(u"mechanical script finished")
+
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

@@ -1,0 +1,45 @@
+{
+  "T_min": {
+    "value": 59.273151397705078, 
+    "unit": "C"
+  }, 
+  "tip_face_id": 27, 
+  "T_tip_face_max": {
+    "value": 59.318264007568359, 
+    "unit": "C"
+  }, 
+  "T_tip_face_average": {
+    "value": 59.306949437563965, 
+    "unit": "C"
+  }, 
+  "reaction_root_T": [
+    "Heat", 
+    {
+      "value": 2.2171919125873267, 
+      "unit": "W"
+    }
+  ], 
+  "T_max": {
+    "value": 60.0, 
+    "unit": "C"
+  }, 
+  "solver_working_dir": "C:\\Users\\user\\Desktop\\2026-2\\CAE\\\ubaa8\ud130\ud558\uc6b0\uc9d5_\ubc29\uc5f4\ud540_\uc5f4\ud574\uc11d_\ubaa8\ub2ec\ud574\uc11d\\Experiment_01_Workbench\\wb_project\\exp01_wb_files\\dp0\\SYS\\MECH\\", 
+  "mesh_elements": 25600, 
+  "T_tip_face_min": {
+    "value": 59.273151397705078, 
+    "unit": "C"
+  }, 
+  "T_root_face_average": {
+    "value": 60.0, 
+    "unit": "C"
+  }, 
+  "root_face_id": 29, 
+  "reaction_convection": [
+    "Heat", 
+    {
+      "value": -2.2171919115644414, 
+      "unit": "W"
+    }
+  ], 
+  "mesh_nodes": 29889
+}

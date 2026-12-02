@@ -1,0 +1,11 @@
+body: fin_20x2x100|솔리드, faces 6, edges 12
+root face id 29 centroid [0.0, 0.99999999999999989, 50.0]
+tip face id 27 centroid [20.0, 0.99999999999999989, 50.0]
+edge sizing thickness: 8 divisions, lengths [2.0, 2.0, 2.0, 2.0]
+edge sizing length: 40 divisions, lengths [20.0, 20.0, 20.0, 20.0]
+edge sizing width: 80 divisions, lengths [100.0, 100.0, 100.0, 100.0]
+mesh: nodes 29889, elements 25600
+BCs applied: temperature on 1 face, convection on 5 faces
+solving ...
+solve status: SolveRequiredPartialResultsAvailable
+DONE

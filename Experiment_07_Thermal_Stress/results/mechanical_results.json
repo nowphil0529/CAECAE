@@ -1,0 +1,66 @@
+{
+  "modal_dir": "C:\\Users\\user\\Desktop\\2026-2\\CAE\\\ubaa8\ud130\ud558\uc6b0\uc9d5_\ubc29\uc5f4\ud540_\uc5f4\ud574\uc11d_\ubaa8\ub2ec\ud574\uc11d\\Experiment_07_Thermal_Stress\\wb_project\\exp07_wb_files\\dp0\\SYS\\MECH\\", 
+  "modal_prestressed": [
+    {
+      "freq_Hz": 1778.6062146628906, 
+      "name": "Total Deformation - mode 1", 
+      "mode": 1
+    }, 
+    {
+      "freq_Hz": 1778.8456818781958, 
+      "name": "Total Deformation - mode 2", 
+      "mode": 2
+    }, 
+    {
+      "freq_Hz": 2200.8105567813054, 
+      "name": "Total Deformation - mode 25", 
+      "mode": 25
+    }
+  ], 
+  "static": {
+    "uz_max": {
+      "value": 7.7741191489621997e-05, 
+      "unit": "m"
+    }, 
+    "uz_min": {
+      "value": -7.7741191489621997e-05, 
+      "unit": "m"
+    }, 
+    "probe_bore_mid": {
+      "TotalDeformation": {
+        "value": 6.5527267337015573e-05, 
+        "unit": "m"
+      }, 
+      "ZAxisDeformation": {
+        "value": -3.1192924885680139e-13, 
+        "unit": "m"
+      }, 
+      "XAxisDeformation": {
+        "value": 6.552726699737832e-05, 
+        "unit": "m"
+      }, 
+      "YAxisDeformation": {
+        "value": -6.6716565605416632e-09, 
+        "unit": "m"
+      }
+    }, 
+    "seqv_max": {
+      "value": 272886695.44092232, 
+      "unit": "Pa"
+    }, 
+    "sz_max": {
+      "value": 65608678.0, 
+      "unit": "Pa"
+    }, 
+    "sz_min": {
+      "value": -350062048.0, 
+      "unit": "Pa"
+    }, 
+    "usum_max": {
+      "value": 0.00011119879695900335, 
+      "unit": "m"
+    }
+  }, 
+  "static_dir": "C:\\Users\\user\\Desktop\\2026-2\\CAE\\\ubaa8\ud130\ud558\uc6b0\uc9d5_\ubc29\uc5f4\ud540_\uc5f4\ud574\uc11d_\ubaa8\ub2ec\ud574\uc11d\\Experiment_07_Thermal_Stress\\wb_project\\exp07_wb_files\\dp0\\SYS-1\\MECH\\", 
+  "mesh_nodes": 125904
+}

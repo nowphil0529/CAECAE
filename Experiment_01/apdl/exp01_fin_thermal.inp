@@ -1,0 +1,200 @@
+! =====================================================================
+! Experiment 01 - Single Al6061 rectangular fin, steady-state thermal
+! ANSYS Mechanical APDL 2026 R1 (Student), batch mode
+!
+! Units : SI (m, W, W/(m*K), W/(m^2*K)). Temperatures in degC.
+!         (Linear conduction + convection only, so degC and K give
+!          identical temperature differences; no radiation.)
+!
+! Geometry (global Cartesian):
+!   x : fin length, root at x = 0, tip at x = FINL
+!   y : fin thickness, 0 .. FINT
+!   z : fin width (motor axial direction), 0 .. FINW
+!
+! Mesh-division parameters must be defined BEFORE this file is read
+! (see run/<mesh>/driver.inp):
+!   NDT = number of elements through thickness (y)
+!   NDL = number of elements along fin length  (x)
+!   NDW = number of elements along fin width   (z)
+!   MKIMG = 1 to write PNG images (batch), 0 to plot on screen (GUI)
+!
+! Boundary conditions:
+!   root face (x = 0)            : fixed temperature TROOT
+!   other 5 faces (tip, 2 large  : convection HCONV to TAMB
+!   faces, 2 narrow side faces)
+!   (no face carries both conditions)
+! =====================================================================
+/PREP7
+/UNITS,SI
+/TITLE,Exp01 - single Al6061 fin - steady-state thermal
+
+! ---------------- parameters ----------------
+FINL  = 0.020        ! fin length root->tip [m]
+FINT  = 0.002        ! fin thickness [m]
+FINW  = 0.100        ! fin width [m]
+KCOND = 167.0        ! thermal conductivity Al6061 [W/(m K)]
+HCONV = 15.0         ! natural convection coefficient [W/(m^2 K)]
+TROOT = 60.0         ! root temperature [degC]
+TAMB  = 25.0         ! ambient (bulk) temperature [degC]
+TOL   = 1.0E-7       ! coordinate selection tolerance [m]
+
+! ---------------- element & material ----------------
+ET,1,SOLID70         ! 8-node 3D thermal solid (DOF: TEMP)
+MP,KXX,1,KCOND       ! isotropic: KYY, KZZ default to KXX
+
+! ---------------- geometry ----------------
+BLOCK,0,FINL,0,FINT,0,FINW
+
+! ---------------- mapped hex mesh ----------------
+LSEL,S,LOC,X,FINL/2-TOL,FINL/2+TOL   ! 4 lines parallel to x
+LESIZE,ALL,,,NDL
+LSEL,S,LOC,Y,FINT/2-TOL,FINT/2+TOL   ! 4 lines parallel to y
+LESIZE,ALL,,,NDT
+LSEL,S,LOC,Z,FINW/2-TOL,FINW/2+TOL   ! 4 lines parallel to z
+LESIZE,ALL,,,NDW
+LSEL,ALL
+MSHAPE,0,3D          ! hexahedral
+MSHKEY,1             ! mapped
+VMESH,ALL
+
+*GET,NNODE,NODE,0,COUNT
+*GET,NELEM,ELEM,0,COUNT
+
+! ---------------- boundary conditions ----------------
+! (1) fixed temperature on the root area (transferred to its nodes)
+ASEL,S,LOC,X,-TOL,TOL                ! root area (centroid at x = 0)
+DA,ALL,TEMP,TROOT
+NSEL,S,LOC,X,-TOL,TOL
+*GET,NROOTN,NODE,0,COUNT
+NSEL,ALL
+
+! (2) convection on every external area except the root area
+ASEL,S,LOC,X,-TOL,TOL
+ASEL,INVE                            ! -> the remaining 5 areas
+*GET,NCONVA,AREA,0,COUNT
+SFA,ALL,,CONV,HCONV,TAMB
+ASEL,ALL
+
+! record of applied loads (goes to the .out log)
+DALIST
+SFALIST
+ALIST
+FINISH
+
+! ---------------- solution ----------------
+/SOLU
+ANTYPE,STATIC        ! steady-state thermal
+SOLVE
+FINISH
+
+! ---------------- post-processing ----------------
+/POST1
+SET,LAST
+ALLSEL,ALL
+
+! max / min nodal temperature
+NSORT,TEMP,,0
+*GET,TMAX,SORT,0,MAX
+*GET,TMIN,SORT,0,MIN
+NUSORT
+
+! root-centre and tip-centre nodes (y = t/2, z = w/2; NDT, NDW even)
+NRC  = NODE(0,FINT/2,FINW/2)
+NTC  = NODE(FINL,FINT/2,FINW/2)
+TRC  = TEMP(NRC)
+TTC  = TEMP(NTC)
+*GET,XTC,NODE,NTC,LOC,X
+*GET,YTC,NODE,NTC,LOC,Y
+*GET,ZTC,NODE,NTC,LOC,Z
+
+! simple arithmetic mean of tip-face nodal temperatures
+! (area-weighted mean is computed in post-processing)
+NSEL,S,LOC,X,FINL-TOL,FINL+TOL
+*GET,NTIPN,NODE,0,COUNT
+TSUM = 0
+ND   = 0
+*DO,I,1,NTIPN
+  ND   = NDNEXT(ND)
+  TSUM = TSUM + TEMP(ND)
+*ENDDO
+TTIPAVG = TSUM/NTIPN
+
+! total reaction heat flow at the fixed-temperature root nodes
+NSEL,S,LOC,X,-TOL,TOL
+FSUM
+QROOT = 0
+ND    = 0
+*DO,I,1,NROOTN
+  ND = NDNEXT(ND)
+  *GET,RQ,NODE,ND,RF,HEAT
+  QROOT = QROOT + RQ
+*ENDDO
+ALLSEL,ALL
+
+! ---------------- write summary ----------------
+*CFOPEN,summary,txt
+*VWRITE,NDT,NDL,NDW
+('mesh_div_t_l_w = ',3F8.0)
+*VWRITE,NNODE
+('n_nodes = ',F12.0)
+*VWRITE,NELEM
+('n_elements = ',F12.0)
+*VWRITE,NROOTN
+('n_root_nodes_fixed_T = ',F12.0)
+*VWRITE,NCONVA
+('n_convection_areas = ',F12.0)
+*VWRITE,TMAX
+('T_max_C = ',F18.10)
+*VWRITE,TMIN
+('T_min_C = ',F18.10)
+*VWRITE,TRC
+('T_root_center_C = ',F18.10)
+*VWRITE,TTC
+('T_tip_center_C = ',F18.10)
+*VWRITE,XTC,YTC,ZTC
+('tip_center_xyz_m = ',3E16.8)
+*VWRITE,TTIPAVG
+('T_tip_face_nodal_mean_C = ',F18.10)
+*VWRITE,QROOT
+('Q_root_reaction_W = ',E20.12)
+*CFCLOS
+
+! ---------------- export all nodal temperatures ----------------
+*GET,NMAX,NODE,0,NUM,MAXD
+! (array names must not be DOF labels such as AX/AY/AZ)
+*DIM,VID,ARRAY,NMAX
+*DIM,VMSK,ARRAY,NMAX
+*DIM,VCX,ARRAY,NMAX
+*DIM,VCY,ARRAY,NMAX
+*DIM,VCZ,ARRAY,NMAX
+*DIM,VTMP,ARRAY,NMAX
+*VFILL,VID(1),RAMP,1,1
+*VGET,VMSK(1),NODE,1,NSEL
+*VGET,VCX(1),NODE,1,LOC,X
+*VGET,VCY(1),NODE,1,LOC,Y
+*VGET,VCZ(1),NODE,1,LOC,Z
+*VGET,VTMP(1),NODE,1,TEMP
+*CFOPEN,nodal_temperature,csv
+*VWRITE
+('node,selected,x_m,y_m,z_m,T_C')
+*VWRITE,VID(1),VMSK(1),VCX(1),VCY(1),VCZ(1),VTMP(1)
+(F10.0,',',F4.0,',',E17.9,',',E17.9,',',E17.9,',',F18.12)
+*CFCLOS
+
+! ---------------- images ----------------
+! MKIMG = 1 (batch): write PNG files.  MKIMG = 0 (GUI): keep plots on screen.
+/VIEW,1,1,1,1
+/ANG,1
+/PLOPTS,INFO,3
+/CONTOUR,1,9
+*IF,MKIMG,EQ,1,THEN
+  /SHOW,PNG,,0
+  PNGR,COMP,1,-1
+  /GFILE,1200
+  EPLOT              ! -> file000.png : mesh
+  PLNSOL,TEMP        ! -> file001.png : temperature contour
+  /SHOW,CLOSE
+*ELSE
+  PLNSOL,TEMP
+*ENDIF
+FINISH

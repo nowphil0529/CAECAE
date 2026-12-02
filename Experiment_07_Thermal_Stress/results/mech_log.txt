@@ -1,0 +1,19 @@
+analyses: static 'Static Structural', modal 'Modal'; mesh nodes 125904
+removing modal support 'Fixed - wall end faces (fin ends free)' (supports now come from the static analysis)
+distributed solve off
+environment (reference) temperature: 25 [C]
+static BCs: fixed 2 faces, thermal condition 74.86 [C]
+solving static ...
+static status: RestartRequired
+modal pre-stress environment: Pre-Stress (Static Structural)
+solving pre-stressed modal ...
+modal status: SolveRequired
+message [Error]: An unknown error occurred during solution.  Check the Solver Output on the Solution Information object for possible causes.
+message [Warning]: You have performed a pre-stress modal analysis with large deflection effects turned off in the static analysis.  For a more accurate modal solution, we recommend turning on large deflection effects.  Check results carefully.
+message [Warning]: During this solution, the elapsed time exceeded the CPU time by an excessive margin.  Often this indicates either a lack of physical memory (RAM) required to efficiently handle this simulation or it indicates a particularly slow hard drive configuration.  This simulation can be expected to run faster on identical hardware if additional RAM or a faster hard drive configuration is made available.  For more details, please see the Ansys Performance Guide which is part of the Ansys Help system.
+message [Info]: The solution was executed using restart information
+message [Error]: An unknown error occurred during solution.  Check the Solver Output on the Solution Information object for possible causes.
+message [Info]: MultiZone Mesh Method has an automatic source and target face selection. Right-click the message and click Show Problematic Geometry to view the automatically selected source and target faces.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+results json written
+DONE

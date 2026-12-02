@@ -1,0 +1,176 @@
+! =====================================================================
+! Experiment 05 - finned motor housing, (pre-stressed) modal analysis
+! ANSYS Mechanical APDL 2026 R1 (Student), batch mode
+!
+! Units : SI (m, kg, s, Pa, Hz, degC)
+! Geometry: one sector of 360/NF degrees centred on a fin (fin along +x), extruded
+!   along z over the housing length. Wall RIN..ROUT, fin ROUT..ROUT+HF, thickness TF.
+! Model  : FULL = 0 -> cyclic symmetry (CYCLIC), all harmonic indices 0..NF/2
+!          FULL = 1 -> sector copied NF times and merged (360 deg check model)
+! BC     : housing wall end faces (z = 0 and z = L, RIN <= r <= ROUT) fully fixed
+!          (end-shield contact); the fin end faces are free
+! Prestress (PRESTR = 1): uniform temperature TOP, stress-free at TREF = 25 degC,
+!   static solution with the same BC, then modal with stress stiffening (PSTRES).
+!
+! Parameters defined BEFORE this file is read (driver.inp):
+!   HF, TF, NF, FULL, PRESTR, TOP, NZ (axial divisions), ESZ (in-plane element size)
+! Output: modes.csv (set, harmonic index, freq, fin-tip / wall displacement ratio)
+! =====================================================================
+/PREP7
+/UNITS,SI
+/TITLE,Exp05 - finned housing modal
+
+RIN   = 0.036
+ROUT  = 0.040
+HL    = 0.100        ! housing length [m]
+EMOD  = 68.9E9
+NUPR  = 0.33
+DENS  = 2700
+ALPHA = 23.6E-6
+TREF0 = 25.0
+NMODE = 6            ! modes per harmonic index
+ANG   = 360/NF
+PI    = ACOS(-1)
+TOL   = 1.0E-7
+
+ET,1,MESH200,7       ! 8-node quad (meshing only)
+ET,2,SOLID186
+MP,EX,1,EMOD
+MP,PRXY,1,NUPR
+MP,DENS,1,DENS
+MP,ALPX,1,ALPHA
+
+! ---- 2D sector: wall annulus sector + fin rectangle (fin root overlaps the wall)
+CYL4,0,0,RIN,-ANG/2,ROUT,ANG/2
+RECTNG,(RIN+ROUT)/2,ROUT+HF,-TF/2,TF/2
+AADD,ALL
+
+! ---- line divisions: 2 elements across the fin thickness and the wall radial edges
+*GET,NLMAX,LINE,0,NUM,MAXD
+*DO,I,1,NLMAX
+  *IF,LSINQR(I,1),GT,0,THEN
+    *GET,LL,LINE,I,LENG
+    *IF,ABS(LL-TF),LT,1E-6,THEN
+      LESIZE,I,,,2
+    *ELSEIF,ABS(LL-(ROUT-RIN)),LT,1E-6
+      LESIZE,I,,,2
+    *ENDIF
+  *ENDIF
+*ENDDO
+ESIZE,ESZ
+TYPE,1
+MSHAPE,0,2D
+MSHKEY,0
+AMESH,ALL
+
+! ---- extrude to 3D hexes along z
+TYPE,2
+MAT,1
+EXTOPT,ESIZE,NZ
+EXTOPT,ACLEAR,1
+VEXT,ALL,,,0,0,HL
+ESEL,S,TYPE,,1
+EDELE,ALL
+ALLSEL,ALL
+
+*IF,FULL,EQ,1,THEN
+  CSYS,1
+  VGEN,NF,ALL,,,0,ANG,0
+  CSYS,0
+  NUMMRG,NODE
+  NUMMRG,KP
+*ELSE
+  CYCLIC
+*ENDIF
+*GET,NNODE,NODE,0,COUNT
+*GET,NELEM,ELEM,0,COUNT
+
+! ---- BC: housing wall end faces fixed (end-shield contact); fin end faces stay free
+NSEL,S,LOC,Z,-TOL,TOL
+NSEL,A,LOC,Z,HL-TOL,HL+TOL
+CSYS,1
+NSEL,R,LOC,X,RIN-1E-5,ROUT+1E-5
+CSYS,0
+D,ALL,ALL,0
+ALLSEL,ALL
+FINISH
+
+! ---- optional prestress: uniform operating temperature
+*IF,PRESTR,EQ,1,THEN
+  /SOLU
+  ANTYPE,STATIC
+  PSTRES,ON
+  TREF,TREF0
+  BFUNIF,TEMP,TOP
+  SOLVE
+  FINISH
+*ENDIF
+
+/SOLU
+ANTYPE,MODAL
+*IF,PRESTR,EQ,1,THEN
+  PSTRES,ON
+*ENDIF
+*IF,FULL,EQ,1,THEN
+  MODOPT,LANB,NMODE*(NF/2+1)
+  MXPAND,NMODE*(NF/2+1)
+*ELSE
+  MODOPT,LANB,NMODE
+  MXPAND,NMODE
+  CYCOPT,HINDEX,0,NF/2,1
+*ENDIF
+SOLVE
+FINISH
+SAVE                 ! housing.db: lets view_modes.py / the MAPDL GUI re-open the model
+
+! ---- post: frequencies and fin-tip / wall displacement ratio of every mode
+/POST1
+/CYCEXPAND,,OFF
+! sets are addressed by load step / substep (NSET addressing and SET,NEXT fail on the
+! cyclic result file, and KIMG cannot be combined with NSET):
+!   cyclic: load step LS = harmonic index + 1, substeps 1..NMODE
+!   full  : load step 1, substeps 1..NMODE*(NF/2+1)
+*IF,FULL,EQ,1,THEN
+  NLS = 1
+  NSB = NMODE*(NF/2+1)
+*ELSE
+  NLS = NF/2+1
+  NSB = NMODE
+*ENDIF
+NSET = NLS*NSB
+*DIM,RES,ARRAY,NSET,4
+RFIN = ROUT+HF-1E-5
+*DO,I,1,NSET
+  UFIN = 0
+  UWAL = 0
+  LSI = 1+NINT((I-1-MOD(I-1,NSB))/NSB)
+  SBI = 1+MOD(I-1,NSB)
+  ! (degenerate HI > 0 pairs are stored as two separate sets: no KIMG needed)
+  HIX = LSI-1
+  SET,LSI,SBI
+  CSYS,1
+  NSEL,S,LOC,X,RFIN,ROUT+HF+1E-5
+  NSORT,U,SUM,0,1
+  *GET,UFIN,SORT,0,MAX
+  NSEL,S,LOC,X,RIN-1E-5,ROUT+1E-5
+  NSORT,U,SUM,0,1
+  *GET,UWAL,SORT,0,MAX
+  NUSORT
+  ALLSEL,ALL
+  CSYS,0
+  *GET,FQ,ACTIVE,0,SET,FREQ
+  RES(I,1) = I
+  RES(I,2) = FQ
+  RES(I,3) = UFIN/MAX(UWAL,1E-30)
+  RES(I,4) = HIX*(1-FULL) - FULL
+*ENDDO
+*CFOPEN,modes,csv
+*VWRITE,NNODE,NELEM
+('# n_nodes,n_elements = ',F10.0,',',F10.0)
+*VWRITE
+('set,freq_Hz,fin_to_wall_disp_ratio,harmonic_index')
+*VWRITE,RES(1,1),RES(1,2),RES(1,3),RES(1,4)
+(F6.0,',',F16.6,',',F14.4,',',F6.0)
+*CFCLOS
+SET,LIST
+FINISH

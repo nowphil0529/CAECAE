@@ -1,0 +1,62 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 07: thermal stress of H30 / t2 / N24 (full 360 deg) and the
+# pre-stressed modal analysis that follows from it.
+# Opens the Experiment 06 project, saves it as a NEW project in Experiment_07 (Experiment 06 stays
+# untouched), adds the thermal expansion coefficient, adds a Static Structural system sharing the
+# geometry and mesh, and links its solution to the Modal system as pre-stress.
+# Run:  RunWB2.exe -I -R wb_exp07.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+# repo root: FIN_CAE_ROOT, or <Desktop>\fin-housing-cae
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+SRC = ROOT + u"\\Experiment_06_Workbench_Modal\\wb_project\\exp06_wb.wbpj"
+BASE = ROOT + u"\\Experiment_07_Thermal_Stress"
+LOGFILE = BASE + u"\\logs\\wb_journal_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    Open(FilePath=SRC)
+    Save(FilePath=BASE + u"\\wb_project\\exp07_wb.wbpj", Overwrite=True)
+    log(u"Experiment 06 project saved as Experiment 07 project")
+
+    modal = GetSystem(Name="SYS")
+    ed = modal.GetContainer(ComponentName="Engineering Data")
+    matl = ed.GetMaterial(Name="Al6061_T6")
+    p = matl.CreateProperty(Name="Coefficient of Thermal Expansion", Definition="Secant", Behavior="Isotropic",
+                            Qualifiers={"Definition": "Secant", "Behavior": "Isotropic"})
+    p.SetData(SheetName="Coefficient of Thermal Expansion",
+              SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"},
+              Variables=["Coefficient of Thermal Expansion"], Values=[["2.36E-05 [C^-1]"]])
+    log(u"thermal expansion coefficient added")
+
+    static = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem(
+        ComponentsToShare=[modal.GetComponent(Name="Engineering Data"), modal.GetComponent(Name="Geometry"),
+                           modal.GetComponent(Name="Model")],
+        Position="Left", RelativeTo=modal)
+    static.DisplayText = "Exp07 thermal stress (74.86 C)"
+    static.GetComponent(Name="Solution").TransferData(TargetComponent=modal.GetComponent(Name="Setup"))
+    modal.DisplayText = "Exp07 pre-stressed modal"
+    log(u"static system added and linked to modal as pre-stress")
+    Save(Overwrite=True)
+
+    modal.GetComponent(Name="Model").Refresh()
+    model1 = modal.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_exp07.py", System.Text.Encoding.UTF8)
+    script = u'OUTDIR = u"' + BASE.replace(u"\\", u"\\\\") + u'\\\\results"\n' + script
+    model1.SendCommand(Language="Python", Command=script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

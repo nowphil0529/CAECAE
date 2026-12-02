@@ -1,0 +1,19 @@
+{
+  "mesh_elements": 22480, 
+  "modes": [
+    {
+      "freq_Hz": 1777.3458999052443, 
+      "mode": 1
+    }, 
+    {
+      "freq_Hz": 1777.5822292644802, 
+      "mode": 2
+    }, 
+    {
+      "freq_Hz": 2176.18924170002, 
+      "mode": 25
+    }
+  ], 
+  "solver_working_dir": "C:\\Users\\user\\Desktop\\2026-2\\CAE\\\ubaa8\ud130\ud558\uc6b0\uc9d5_\ubc29\uc5f4\ud540_\uc5f4\ud574\uc11d_\ubaa8\ub2ec\ud574\uc11d\\Experiment_06_Workbench_Modal\\wb_project\\exp06_wb_files\\dp0\\SYS\\MECH\\", 
+  "mesh_nodes": 125904
+}

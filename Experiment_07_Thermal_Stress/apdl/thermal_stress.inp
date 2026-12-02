@@ -1,0 +1,241 @@
+! =====================================================================
+! Experiment 07 - finned motor housing, thermal stress and deformation (static)
+! ANSYS Mechanical APDL 2026 R1 (Student), batch mode
+!
+! Units : SI (m, kg, s, Pa, degC)
+! Geometry and mesh: same as Experiment 05 (housing_modal.inp): one 360/NF sector centred
+!   on a fin, cyclic symmetry, SOLID186 hexes extruded along z.
+! Load  : uniform operating temperature TOP, stress-free at TREF = 25 degC
+!   (Experiment 04: temperature differences inside the housing are below 1 K)
+! BC (wall end faces only, RIN <= r <= ROUT; fin end faces always free):
+!   BC = 1  A: both ends fully fixed          (Experiment 05 prestress condition, worst case)
+!   BC = 2  B: z = 0 fully fixed, z = L free  (housing free to grow axially and radially)
+!   BC = 3  C: both ends axial + tangential fixed, radial free
+!              (pure axial restraint: analytic stress = -E alpha dT in the wall)
+!
+! Parameters defined BEFORE this file is read (driver.inp):
+!   HF, TF, NF, TOP, BC, NZ, ESZ, NOFIN (1 = plain tube without fins, for the analytic check)
+! NSORT is called with KABS = 1 (absolute values) except for the signed axial stress.
+! Output: summary.csv, PNG plots (full 360 deg via /CYCEXPAND)
+! =====================================================================
+/PREP7
+/UNITS,SI
+/TITLE,Exp07 - finned housing thermal stress
+
+RIN   = 0.036
+ROUT  = 0.040
+HL    = 0.100
+EMOD  = 68.9E9
+NUPR  = 0.33
+DENS  = 2700
+ALPHA = 23.6E-6
+TREF0 = 25.0
+ANG   = 360/NF
+TOL   = 1.0E-7
+
+ET,1,MESH200,7
+ET,2,SOLID186
+MP,EX,1,EMOD
+MP,PRXY,1,NUPR
+MP,DENS,1,DENS
+MP,ALPX,1,ALPHA
+
+CYL4,0,0,RIN,-ANG/2,ROUT,ANG/2
+*IF,NOFIN,EQ,0,THEN
+  RECTNG,(RIN+ROUT)/2,ROUT+HF,-TF/2,TF/2
+  AADD,ALL
+*ENDIF
+
+*GET,NLMAX,LINE,0,NUM,MAXD
+*DO,I,1,NLMAX
+  *IF,LSINQR(I,1),GT,0,THEN
+    *GET,LL,LINE,I,LENG
+    *IF,ABS(LL-TF),LT,1E-6,THEN
+      LESIZE,I,,,2
+    *ELSEIF,ABS(LL-(ROUT-RIN)),LT,1E-6
+      LESIZE,I,,,2
+    *ENDIF
+  *ENDIF
+*ENDDO
+ESIZE,ESZ
+TYPE,1
+MSHAPE,0,2D
+MSHKEY,0
+AMESH,ALL
+
+TYPE,2
+MAT,1
+EXTOPT,ESIZE,NZ
+EXTOPT,ACLEAR,1
+VEXT,ALL,,,0,0,HL
+ESEL,S,TYPE,,1
+EDELE,ALL
+ALLSEL,ALL
+CYCLIC
+*GET,NNODE,NODE,0,COUNT
+*GET,NELEM,ELEM,0,COUNT
+
+! ---- boundary conditions on the wall end faces
+*IF,BC,EQ,1,THEN
+  NSEL,S,LOC,Z,-TOL,TOL
+  NSEL,A,LOC,Z,HL-TOL,HL+TOL
+  CSYS,1
+  NSEL,R,LOC,X,RIN-1E-5,ROUT+1E-5
+  CSYS,0
+  D,ALL,ALL,0
+*ELSEIF,BC,EQ,2
+  NSEL,S,LOC,Z,-TOL,TOL
+  CSYS,1
+  NSEL,R,LOC,X,RIN-1E-5,ROUT+1E-5
+  CSYS,0
+  D,ALL,ALL,0
+*ELSE
+  NSEL,S,LOC,Z,-TOL,TOL
+  NSEL,A,LOC,Z,HL-TOL,HL+TOL
+  CSYS,1
+  NSEL,R,LOC,X,RIN-1E-5,ROUT+1E-5
+  NROTAT,ALL          ! nodal axes cylindrical: UX radial, UY tangential, UZ axial
+  CSYS,0
+  D,ALL,UZ,0
+  D,ALL,UY,0
+*ENDIF
+ALLSEL,ALL
+FINISH
+
+/SOLU
+ANTYPE,STATIC
+TREF,TREF0
+BFUNIF,TEMP,TOP
+SOLVE
+FINISH
+SAVE
+
+! ---- post: base sector (all sectors identical for this cyclic-symmetric load)
+/POST1
+/CYCEXPAND,,OFF
+SET,LAST
+RSYS,0
+ALLSEL,ALL
+NSORT,S,EQV,0,1
+*GET,SMAX,SORT,0,MAX
+*GET,NSM,SORT,0,IMAX
+NUSORT
+XS = NX(NSM)
+YS = NY(NSM)
+ZS = NZ(NSM)
+RS = SQRT(XS*XS+YS*YS)
+
+! wall at mid-length (away from the end restraints)
+CSYS,1
+NSEL,S,LOC,Z,HL/2-TOL,HL/2+TOL
+NSEL,R,LOC,X,RIN-1E-5,ROUT+1E-5
+NSORT,S,EQV,0,1
+*GET,SMIDMX,SORT,0,MAX
+*GET,SMIDMN,SORT,0,MIN
+NSORT,S,Z,0,0
+*GET,SZMDMX,SORT,0,MAX
+*GET,SZMDMN,SORT,0,MIN
+NUSORT
+
+! fins (r >= ROUT + 1 mm), all z
+SFINMX = 0
+SFINMD = 0
+*IF,NOFIN,EQ,0,THEN
+  NSEL,S,LOC,X,ROUT+1E-3,ROUT+HF+1E-5
+  NSORT,S,EQV,0,1
+  *GET,SFINMX,SORT,0,MAX
+  NUSORT
+  ! fins at mid-length
+  NSEL,R,LOC,Z,HL/2-TOL,HL/2+TOL
+  NSORT,S,EQV,0,1
+  *GET,SFINMD,SORT,0,MAX
+  NUSORT
+*ENDIF
+
+! displacements: radial (cylindrical results) at the bore, axial at z = L
+RSYS,1
+*DIM,UR,ARRAY,3
+*DO,K,1,3
+  ZK = (K-1)*HL/2
+  NSEL,S,LOC,X,RIN-1E-6,RIN+1E-6
+  NSEL,R,LOC,Z,ZK-TOL,ZK+TOL
+  NSORT,U,X,0,1
+  *GET,UR(K),SORT,0,MAX
+  NUSORT
+*ENDDO
+NSEL,S,LOC,Z,HL-TOL,HL+TOL
+NSORT,U,Z,0,1
+*GET,UZL,SORT,0,MAX
+NUSORT
+ALLSEL,ALL
+NSORT,U,SUM,0,1
+*GET,UMAX,SORT,0,MAX
+NUSORT
+CSYS,0
+RSYS,0
+
+*CFOPEN,summary,csv
+*VWRITE
+('bc,n_nodes,n_elements,T_op_C,seqv_max_Pa,seqv_max_r_m,seqv_max_z_m,seqv_wall_mid_max_Pa,seqv_wall_mid_min_Pa,sz_wall_mid_max_Pa,sz_wall_mid_min_Pa,seqv_fin_max_Pa,seqv_fin_mid_max_Pa,ur_bore_z0_m,ur_bore_mid_m,ur_bore_zL_m,uz_end_m,usum_max_m')
+*VWRITE,BC,NNODE,NELEM,TOP,SMAX,RS,ZS,SMIDMX,SMIDMN,SZMDMX,SZMDMN,SFINMX,SFINMD,UR(1),UR(2),UR(3),UZL,UMAX
+(F3.0,',',F8.0,',',F8.0,',',F8.3,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6,',',E14.6)
+*CFCLOS
+
+! ---- profiles along z in the wall mid-radius (r = 38 mm): under a fin (theta = 0)
+!      and midway between fins (theta = ANG/2, sector edge) -> profile.csv
+!      PATH results are interpolated with the element shape functions (radial displacement
+!      in cylindrical results axes, RSYS,1)
+RM = (RIN+ROUT)/2
+TH = ANG/2*ACOS(-1)/180
+NDV = 200
+ALLSEL,ALL
+RSYS,1
+PATH,UNDER,2,30,NDV
+PPATH,1,,RM,0,0
+PPATH,2,,RM,0,HL
+PDEF,SZ,S,Z
+PDEF,SEQV,S,EQV
+PDEF,UR,U,X
+*DIM,PA,ARRAY,NDV+1,7
+PAGET,PA,TABLE
+PATH,BETWEEN,2,30,NDV
+PPATH,1,,RM*COS(TH),RM*SIN(TH),0
+PPATH,2,,RM*COS(TH),RM*SIN(TH),HL
+PDEF,SZ,S,Z
+PDEF,SEQV,S,EQV
+PDEF,UR,U,X
+*DIM,PB,ARRAY,NDV+1,7
+PAGET,PB,TABLE
+RSYS,0
+*CFOPEN,profile,csv
+*VWRITE
+('line,z_m,sz_Pa,seqv_Pa,ur_m')
+*VWRITE,PA(1,3),PA(1,5),PA(1,6),PA(1,7)
+('under_fin,',E14.6,',',E14.6,',',E14.6,',',E14.6)
+*VWRITE,PB(1,3),PB(1,5),PB(1,6),PB(1,7)
+('between_fins,',E14.6,',',E14.6,',',E14.6,',',E14.6)
+*CFCLOS
+ALLSEL,ALL
+
+! ---- pictures, full 360 deg, white background
+/RGB,INDEX,100,100,100,0
+/RGB,INDEX,0,0,0,15
+/CYCEXPAND,,ON
+/VIEW,1,1,1,1
+/ANG,1
+/PLOPTS,INFO,3
+/SHOW,PNG,,0
+PNGR,COMP,1,-1
+/GFILE,1000
+/TITLE,von Mises stress [Pa]
+PLNSOL,S,EQV
+/TITLE,Total displacement [m] (deformed shape exaggerated)
+PLNSOL,U,SUM,2
+RSYS,1
+/TITLE,Radial displacement [m]
+PLNSOL,U,X
+/TITLE,Axial stress [Pa]
+PLNSOL,S,Z
+RSYS,0
+/SHOW,CLOSE
+FINISH

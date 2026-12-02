@@ -1,0 +1,58 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 06 (Modal of the recommended housing H30 / t2 / N24, full 360 deg).
+# Run:  RunWB2.exe -I -R wb_exp06.wbjn   (-I keeps the GUI visible)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+# repo root: FIN_CAE_ROOT, or <Desktop>\fin-housing-cae
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_06_Workbench_Modal"
+LOGFILE = BASE + u"\\logs\\wb_journal_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    template1 = GetTemplate(TemplateName="Modal", Solver="ANSYS")
+    system1 = template1.CreateSystem()
+    system1.DisplayText = "Exp06 housing H30 t2 N24 modal"
+    log(u"system created")
+
+    # ---- Engineering Data: Al6061-T6 (proposal values)
+    engineeringData1 = system1.GetContainer(ComponentName="Engineering Data")
+    matl1 = engineeringData1.CreateMaterial(Name="Al6061_T6")
+    p = matl1.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = matl1.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                             Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    log(u"material created")
+
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.SetFile(FilePath=BASE + u"\\geometry\\housing_H30_t2_N24.stp")
+    log(u"geometry attached")
+
+    Save(FilePath=BASE + u"\\wb_project\\exp06_wb.wbpj", Overwrite=True)
+    log(u"project saved")
+
+    modelComponent1 = system1.GetComponent(Name="Model")
+    modelComponent1.Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_exp06.py", System.Text.Encoding.UTF8)
+    script = u'OUTDIR = u"' + BASE.replace(u"\\", u"\\\\") + u'\\\\results"\n' + script
+    model1.SendCommand(Language="Python", Command=script)
+    log(u"mechanical script finished")
+
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

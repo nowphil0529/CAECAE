@@ -1,0 +1,15 @@
+body: housing_H30_t2_N24|Housing, faces 147, edges 339, volume 246875.255595 (geometry units: mm)
+body volume 0.00024687525559515992 [m m m], mass 0.66656319010693177 [kg]
+z=0: 25 planar faces, wall area 1.0282e+03 m2, next 6.0025e+01 m2
+z=100: 25 planar faces, wall area 1.0282e+03 m2, next 6.0025e+01 m2
+edge sizing along z: 97 edges, 20 divisions
+edge sizing fin thickness: 48 edges, 2 divisions
+mesh: nodes 125904, elements 22480
+solving ...
+solve status: SolveRequired
+after EvaluateAllResults: SolveRequired
+message [Error]: An unknown error occurred during solution.  Check the Solver Output on the Solution Information object for possible causes.
+message [Info]: MultiZone Mesh Method has an automatic source and target face selection. Right-click the message and click Show Problematic Geometry to view the automatically selected source and target faces.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+results json written
+DONE
