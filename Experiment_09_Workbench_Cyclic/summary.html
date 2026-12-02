@@ -39,7 +39,8 @@ nav.toc a{flex:none;padding:10px 12px;border-radius:4px;text-decoration:none;col
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--card);outline:2px solid var(--em)}
 .concl{background:var(--pink)}
 .concl ol{margin:0;padding-left:1.3em;max-width:80ch}.concl li{margin:.45em 0}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.dots{min-height:300px}
 .flow div{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card);font-size:14px}
 .flow b{display:block;color:var(--em);font-size:13px}
 table{border-collapse:collapse;width:100%;margin:12px 0 4px;font-size:15px}
@@ -62,27 +63,27 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .lb img{max-width:100%;max-height:100%}.lb.on{display:flex}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.gal{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 
 <header class="hero">
   <div class="txt">
-    <h1>순환 대칭 조각 1개로 24핀 하우징의 진동을 다시 풀었다</h1>
-    <p class="lead">실험 09 · Workbench Mechanical Cyclic Region · 추천 설계 H30·t2·N24 · ANSYS Student 2026 R1 · 2026-12-02</p>
+    <h1>순환 대칭 조각 1개로 27개 설계의 진동과 열응력을 다시 풀었다</h1>
+    <p class="lead">실험 09 · Workbench Mechanical Cyclic Region · 추천 설계 H30·t2·N24 · ANSYS Student 2026 R1 · 2026-12-02 ~ 12-03</p>
     <div class="kpis">
-      <div class="kpi ok"><b>1776.4 Hz</b><span>가장 낮은 핀 모드 (조화 지수 5)</span></div>
-      <div class="kpi"><b>+0.15 %</b><span>MAPDL 조각 1773.7 Hz 대비 (기준 0.5 %)</span></div>
-      <div class="kpi"><b>16,005</b><span>절점 (기본 메시, 15° 조각)</span></div>
-      <div class="kpi"><b>646.7 g</b><span>질량, 360° 환산 (실험 05와 같음)</span></div>
+      <div class="kpi ok"><b>1776.4 Hz</b><span>추천 설계 가장 낮은 핀 모드 (MAPDL +0.15 %)</span></div>
+      <div class="kpi"><b>24 / 27</b><span>설계가 MAPDL과 0.5 % 안 (전체 −0.48 ~ +0.74 %)</span></div>
+      <div class="kpi"><b>95.7 MPa</b><span>열응력, 벽 중앙 (수렴, MAPDL 95.7)</span></div>
+      <div class="kpi"><b>0.000 %</b><span>핀 없는 원통: 이론값과 차이</span></div>
     </div>
   </div>
   <div class="pic"><img src="images/wb_sector_mode_lowest.png" alt="24개 조각으로 확장한 최저 모드 진동 모양, 1776.4 Hz"></div>
 </header>
 
 <nav class="toc" aria-label="목차"><div class="scroll">
-  <a href="#concl">결론</a><a href="#flow">흐름</a><a href="#model">모델·대칭</a><a href="#mesh">메시·수렴</a><a href="#result">결과</a><a href="#trouble">문제와 해결</a><a href="#share">다른 노트북에서</a><a href="#files">파일</a>
+  <a href="#concl">결론</a><a href="#flow">흐름</a><a href="#model">모델·대칭</a><a href="#mesh">메시·수렴</a><a href="#result">결과</a><a href="#all27">27개 설계</a><a href="#static">열응력</a><a href="#trouble">문제와 해결</a><a href="#share">다른 노트북에서</a><a href="#files">파일</a>
 </div></nav>
 
 <section class="band concl" id="concl"><div class="wrap">
@@ -91,7 +92,10 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
     <li><b>Workbench 조각 결과가 MAPDL과 맞는다.</b> 최저 핀 모드 1776.4 Hz로 MAPDL 조각(1773.7 Hz)보다 +0.15 %, Workbench 360° 모델(1777.3 Hz)보다 −0.05 %. 조화 지수 0~12의 모드 78개 모두 MAPDL과 0.2 % 안.</li>
     <li><b>두께 후보도 같은 결론.</b> t1 934.5 Hz(−0.20 %)는 기준 1040 Hz 미만으로 탈락, t3 2474.8 Hz(+0.02 %)는 충분하지만 841 g으로 t2보다 30 % 무겁다. 추천은 그대로 <b>t2</b>.</li>
     <li><b>메시:</b> 길이 방향 40칸이면 충분(80칸과 차이 0.00 %). 단면은 2.5 → 1.25 → 0.625 mm에서 −0.50 %, −0.57 %로 계속 내려가 깔끔한 수렴은 아니지만, 크기가 0.5 % 수준이라 설계 판단(1040 Hz 대비 여유 약 70 %)에는 영향이 없다.</li>
-    <li><b>리포트용 Workbench 화면</b> 10장 확보: Cyclic Region, 고정 조건, 메시, 360° 확장 모드, 트리 화면, 360° CAD.</li>
+    <li><b>27개 설계 전부(P7):</b> 핀 모드가 MAPDL과 −0.48 ~ +0.74 %, 24개는 0.5 % 안. 핀/몸통 모드 구분과 가장 낮은 모드의 조화 지수가 27개 모두 실험 05와 같고, 탈락은 H30·t1(934~935 Hz) 3개뿐 → 설계 결론 그대로.</li>
+    <li><b>0.5 %를 넘은 3개</b>(H20·t3·N8 +0.70 %, H10·t3·N8 +0.50 %, H10·t3·N16 +0.74 %)는 차이가 조화 지수와 상관없이 거의 일정 → 대칭 결합이 아니라 <b>단면 메시 방식 차이</b>로 본다. 조건은 바꾸지 않았다.</li>
+    <li><b>열응력(P8):</b> 벽 중앙 von Mises 95.97 → 95.74 → 95.61 MPa로 수렴(MAPDL 95.7 → 95.3). 끝 모서리 243 → 301 → 344 MPa는 계속 커지는 응력 특이점. 핀 없는 원통은 이론값(−81.074 MPa, 56.340 μm)과 같다.</li>
+    <li><b>리포트용 Workbench 화면</b> 13장: Cyclic Region, 고정 조건, 메시, 360° 확장 모드, 트리 화면, 360° CAD, 열응력 3장(날짜 줄 없음).</li>
   </ol>
 </div></section>
 
@@ -104,7 +108,8 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
     <div><b>P3</b>메시 수렴 3단계 + 길이 확인</div>
     <div><b>P4</b>두께 후보 t1·t3</div>
     <div><b>P6</b>리포트 그림</div>
-    <div><b>정리</b>보고서 · 푸시 (exp09)</div>
+    <div><b>P7</b>27개 설계 모달 (N 8·16·24)</div>
+    <div><b>P8</b>정적 열응력 + 원통 검증</div>
   </div>
   <p style="font-size:14px;color:var(--mute)">P5(예응력 모달)는 선택 항목이라 하지 않았다.</p>
 </div></section>
@@ -199,6 +204,58 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
   <details><summary>스스로 확인: 조화 지수 0과 12는 왜 짝(같은 진동수 2개)이 없나?</summary><p>k = 0은 모든 핀이 같은 위상, k = 12(= N/2)는 이웃끼리 정반대 위상이라 모양이 하나뿐이다. 1~11은 사인·코사인 두 모양이 같은 진동수를 갖는 짝으로 나온다.</p></details>
 </div></section>
 
+<section class="band" id="all27" style="background:var(--card)"><div class="wrap">
+  <h2>27개 설계: 핀 모드가 MAPDL과 −0.48 ~ +0.74 %</h2>
+  <p><b>목적.</b> 리포트의 27개 진동수 표(H 10·20·30 × t 1·2·3 × N 8·16·24)를 Workbench 숫자로 바꾼다. 조각은 360°/N(N8 = 45°, N16 = 22.5°, N24 = 15°), 조화 지수 0 ~ N/2, 지수마다 6개 모드. 메시·경계조건은 위와 같고 예응력은 없다. 설계당 2.5~2.8분.</p>
+  <p><b>모드 구분.</b> 모드마다 (핀 끝 최대 변위) / (벽 최대 변위)를 계산해 3 이상이면 핀 모드, 아니면 몸통 모드. 핀 끝 = r &gt; 40 + 0.9H mm 절점, 벽 = r ≤ 40 mm 절점. Solution 안의 APDL 명령 조각으로 계산했다. 이 구분은 27개 설계의 모든 조화 지수에서 실험 05와 같았다.</p>
+  <h3>MAPDL 대비 차이 (가장 낮은 핀 모드)</h3>
+  <div class="fig dots" id="diffFig" role="img" aria-label="27개 설계의 Workbench와 MAPDL 핀 모드 차이 퍼센트"></div>
+  <div class="legend"><span><i style="background:var(--em);height:8px;width:8px;border-radius:50%"></i>t1</span><span><i style="background:var(--mapdl);height:8px;width:8px;border-radius:50%"></i>t2</span><span><i style="background:#e0115f;height:8px;width:8px;border-radius:50%"></i>t3</span></div>
+  <div class="read"><b>읽는 법.</b> 점 하나가 설계 하나다. t1은 Workbench가 조금 낮고(−0.19 ~ −0.48 %), t2·t3는 높다(+0.02 ~ +0.74 %). 0.5 %를 넘은 3개는 모두 t3다. H20·t3·N8은 조화 지수 0~4 전부 +0.70 ~ +0.82 %로 거의 일정한데, 대칭 결합이 문제라면 조화 지수마다 차이가 달라졌을 것이다. 그래서 원인은 핀 단면 메시로 본다. 두 모델은 규칙(1.25 mm, 핀 두께 2칸, 길이 40칸)은 같지만 MAPDL은 단면 사각형 메시를 길이 방향으로 밀어낸 것이고, Workbench는 MultiZone이 단면을 따로 나눈다. 위 메시 수렴에서도 기본 → 촘촘한 메시 변화가 0.57 %였다. 촘촘한 메시로 다시 계산해 확인하지는 않았다.</div>
+  <div class="scroll"><table id="t27">
+    <thead><tr><th>설계</th><th class="n">절점</th><th class="n">핀 모드 WB</th><th class="n">MAPDL</th><th class="n">차이</th><th>가장 낮은 모드</th><th class="n">질량 g</th><th>1040 Hz</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p style="font-size:14px;color:var(--mute)">H10은 핀 모드보다 몸통이 찌그러지는 모드(조화 지수 2, 7029~7214 Hz)가 먼저 나온다. 몸통 모드는 MAPDL과 +0.03 ~ +0.31 %. 질량은 27개 모두 MAPDL보다 0~0.19 g 무겁다. 파일: <code>results/all27_summary.csv</code>, <code>all27_hi_vs_mapdl.csv</code>.</p>
+</div></section>
+
+<section class="band" id="static"><div class="wrap">
+  <h2>열응력: 벽 중앙은 수렴, 끝 모서리는 특이점</h2>
+  <p><b>목적.</b> 리포트의 정적 해석 숫자(메시 수렴, 응력 특이점, 설정 검증)를 Workbench로 확보한다. 같은 15° 조각 + Cyclic Region에 Static Structural. 하우징 전체 74.86 °C, 응력이 없는 기준 온도 25 °C, α = 23.6×10⁻⁶ /K. MAPDL 실험 07과 같은 조건이다.</p>
+  <h3>P8-1. H30·t2·N24, 벽 끝면 전체 고정 (실험 07 A)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>단계</th><th class="n">절점</th><th class="n">벽 중앙 MPa</th><th class="n">핀 중앙 MPa</th><th class="n">끝 모서리 MPa</th><th class="n">안쪽 반경 변위 μm</th><th class="n">핀 끝 축방향 μm</th></tr></thead>
+    <tbody>
+      <tr><td>성긴 2.5 mm</td><td class="n">4,497</td><td class="n">95.97</td><td class="n">72.76</td><td class="n">243.5</td><td class="n">65.57</td><td class="n">77.71</td></tr>
+      <tr class="hl"><td>기본 1.25 mm</td><td class="n">16,005</td><td class="n">95.74</td><td class="n">77.40</td><td class="n">301.5</td><td class="n">65.57</td><td class="n">77.69</td></tr>
+      <tr><td>촘촘한 0.625 mm</td><td class="n">53,201</td><td class="n">95.61</td><td class="n">79.56 (r ≥ 41: 76.61)</td><td class="n">344.1</td><td class="n">65.54</td><td class="n">77.65</td></tr>
+      <tr><td>MAPDL 실험 07 A</td><td class="n">16,372 → 46,071</td><td class="n">95.7 → 95.3</td><td class="n">77.4</td><td class="n">343 → 375</td><td class="n">65.6</td><td class="n">77.6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="read"><b>읽는 법.</b> 벽 중앙은 메시를 줄여도 −0.24 %, −0.14 %만 변해서 수렴했고, MAPDL과 0.3 % 안이다. 변위도 약 0.1 % 차이. 끝 모서리(고정된 벽 끝면과 자유로운 핀 끝면이 만나는 곳)는 +24 %, +14 %로 계속 커진다. 날카로운 모서리에서 이론상 응력이 무한대가 되는 특이점이라, 대표 응력은 벽 중앙 값(약 96 MPa)을 쓴다. 촘촘한 메시의 핀 중앙은 고르는 범위에 따라 다르다: TASK 정의(r &gt; 40 mm)는 79.56, 실험 07 정의(r ≥ 41 mm)는 76.61 MPa.</div>
+  <div class="gal">
+    <figure><img src="images/wb_static_sector_seqv.png" alt="열응력 von Mises 24조각 확장"><figcaption><b>von Mises, 24개 조각으로 확장 (기본 메시).</b> 벽은 대부분 67~134 MPa 구간(하늘색·청록), 핀은 대부분 34 MPa 아래(파랑). 최대(빨강)는 끝면 모서리.</figcaption></figure>
+    <figure><img src="images/wb_static_corner_zoom.png" alt="끝 모서리 확대"><figcaption><b>최대 위치 확대.</b> 고정된 벽 끝면 바깥 모서리, 핀 뿌리 바로 옆(r = 40 mm, z = 100 mm). 메시를 줄일수록 핀 뿌리 쪽으로 다가가며 값이 커진다.</figcaption></figure>
+  </div>
+  <h3>P8-2. 설정 검증: 핀 없는 원통 (실험 07 C)</h3>
+  <div class="two">
+    <div>
+      <p>벽만 있는 15° 조각. 양끝면은 원통 좌표계로 축·원주 방향만 막고 반경 방향은 자유. 이러면 축방향으로만 막힌 원통이라 손계산 답이 있다: σz = −EαΔT, 다른 응력 0, 반경 변위 (1 + ν)αΔT·r.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>값</th><th class="n">Workbench</th><th class="n">이론</th></tr></thead>
+        <tbody>
+          <tr><td>축방향 응력 σz (최소 / 최대)</td><td class="n">−81.0744 / −81.0743 MPa</td><td class="n">−81.074 MPa</td></tr>
+          <tr><td>반경 · 원주 응력 최대 크기</td><td class="n">0.00003 MPa 이하</td><td class="n">0</td></tr>
+          <tr><td>안쪽 면 반경 변위</td><td class="n">56.340 μm</td><td class="n">56.340 μm</td></tr>
+          <tr><td>바깥 면 반경 변위</td><td class="n">62.600 μm</td><td class="n">62.600 μm</td></tr>
+        </tbody>
+      </table></div>
+      <div class="read"><b>읽는 법.</b> 조각 전체에서 응력이 한 값이고 이론과 같다. 재료(α, 기준 온도), 온도 하중, Cyclic Region, 원통 좌표계 구속이 모두 맞게 들어갔다는 확인이다.</div>
+    </div>
+    <figure><img src="images/wb_static_tube_sz.png" alt="원통 축방향 응력"><figcaption><b>원통 축방향 응력.</b> 범례 최소와 최대가 모두 −81.074 MPa.</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band" id="trouble" style="background:var(--card)"><div class="wrap">
   <h2>겪은 문제와 해결</h2>
   <div class="scroll"><table class="stack">
@@ -209,17 +266,20 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
       <tr><td>벽 대신 핀 끝면이 고정될 위험</td><td>조각에서는 핀 끝면이 더 넓음</td><td>면 중심 반지름으로 선택</td></tr>
       <tr><td>Workbench가 연 SpaceClaim에 두께 값 전달 안 됨</td><td>따로 뜬 프로세스라 환경변수를 못 봄</td><td>파라미터 파일로 전달</td></tr>
       <tr><td>Mechanical 메시지 <code>Invalid "Geometry"</code></td><td>확인 못 함</td><td>계산·결과는 정상(RUN COMPLETED, MAPDL과 일치). 기록만 남김</td></tr>
+      <tr><td>H10에서 핀 모드와 몸통 모드가 섞임 (P7)</td><td>몸통 모드(약 7000 Hz)가 핀 모드보다 먼저 나옴</td><td>APDL 명령 조각에서 모드마다 핀 끝 / 벽 최대 변위 비 계산, 3 이상 = 핀 모드</td></tr>
+      <tr><td>원통 형상 만들 때 SpaceClaim이 11초 만에 꺼짐 (P8)</td><td>확인 못 함 (스크립트 로그 없음)</td><td>같은 명령 다시 실행하니 정상</td></tr>
+      <tr><td>그림 위 날짜 "오후"가 □□로 깨짐</td><td>한국어 Windows</td><td><code>GlobalLegendSettings.ShowDateAndTime = False</code> (P8 그림부터)</td></tr>
+      <tr><td>푸시 거절 (원래 노트북의 커밋과 겹침)</td><td>두 노트북이 같은 main에 올림</td><td><code>git fetch</code> → <code>git merge origin/main</code> → 다시 푸시. 실험 09 파일과 겹친 적은 없음</td></tr>
     </tbody>
   </table></div>
 </div></section>
 
 <section class="band" id="share"><div class="wrap">
   <h2>다른 노트북에서 이 자료 보기</h2>
-  <p>이 노트북의 결과는 GitHub 저장소 <code>nowphil0529/CAECAE</code>의 <b>exp09</b> 브랜치에 올라가 있다. 다른 노트북 저장소 폴더에서 아래만 하면 같은 파일(보고서, CSV, 그림, 스크립트)이 그대로 생긴다.</p>
+  <p>이 노트북의 결과는 GitHub 저장소 <code>nowphil0529/CAECAE</code>의 <b>main</b>(과 같은 내용의 <b>exp09</b>) 브랜치에 올라가 있다. 다른 노트북 저장소 폴더에서 아래만 하면 같은 파일(보고서, CSV, 그림, 스크립트)이 그대로 생긴다.</p>
   <button class="copy" data-c="git1">Copy</button>
-<pre id="git1">git fetch origin
-git checkout exp09                       # 브랜치로 바꿔서 보기
-# 또는 지금 브랜치에 합치기:  git merge origin/exp09</pre>
+<pre id="git1">git checkout main
+git pull origin main</pre>
   <p>안 올라간 것: Workbench 프로젝트(<code>wb_project/</code>, 솔버 파일)와 실행 로그. 프로젝트를 GUI로 열어 보려면 다른 노트북에서 스크립트를 다시 돌리면 된다(약 30분).</p>
 </div></section>
 
@@ -230,9 +290,12 @@ git checkout exp09                       # 브랜치로 바꿔서 보기
     <tbody>
       <tr><td><code>Experiment_09_Workbench_Cyclic/Experiment_09_Report.md</code></td><td>보고서</td></tr>
       <tr><td><code>results/comparison.csv</code>, <code>mesh_convergence.csv</code>, <code>modes_vs_mapdl.csv</code></td><td>리포트 표</td></tr>
-      <tr><td><code>results/sector_modes_H30_t{1,2,3}_N24.csv</code></td><td>조화 지수별 진동수 (harmonic_index, mode, freq_Hz)</td></tr>
+      <tr><td><code>results/sector_modes_&lt;설계&gt;.csv</code> (27개)</td><td>조화 지수별 진동수, 핀 끝/벽 변위 비, 모드 종류</td></tr>
+      <tr><td><code>results/all27_summary.csv</code>, <code>all27_hi_vs_mapdl.csv</code></td><td>P7 27개 요약, 조화 지수별 MAPDL 비교</td></tr>
+      <tr><td><code>results/static_mesh_study.csv</code>, <code>static_tube_check.csv</code>, <code>static_results.json</code></td><td>P8 열응력 메시 연구, 원통 검증</td></tr>
+      <tr><td><code>scripts/run_p7.ps1</code>, <code>make_all27.py</code>, <code>run_p8.ps1</code>, <code>wb_static_exp09.wbjn</code>, <code>mech_static_exp09.py</code>, <code>make_static.py</code></td><td>P7·P8 실행과 표 만들기</td></tr>
       <tr><td><code>results/mechanical_results.json</code></td><td>단계별 절점·요소 수, 최저 모드, 질량</td></tr>
-      <tr><td><code>images/*.png</code></td><td>리포트 그림 10장</td></tr>
+      <tr><td><code>images/*.png</code></td><td>리포트 그림 13장</td></tr>
       <tr><td><code>scripts/</code></td><td>SpaceClaim · Workbench 저널 · Mechanical 스크립트, 표 만들기</td></tr>
       <tr><td><code>docs/03_troubleshooting.md</code></td><td>이번에 겪은 문제 추가</td></tr>
     </tbody>
@@ -267,6 +330,25 @@ function chart(el,{xs,series,pts,xlab,ylab,xlog,xt}){
 }
 chart(document.getElementById('hiFig'),{xs:HI.map(r=>r[0]),series:[{y:HI.map(r=>r[1]),c:'--em'},{y:HI.map(r=>r[2]),c:'--mapdl'}],xlab:'조화 지수 k',ylab:'Hz',xt:[0,2,4,6,8,10,12]});
 chart(document.getElementById('convFig'),{xs:CONV.map(r=>r[0]),series:[{y:CONV.map(r=>r[1]),c:'--em'}],pts:[AX],xlab:'절점 수 (로그)',ylab:'Hz',xlog:true,xt:[4497,16005,53201]});
+const D27=[['H30_t1_N8',30,1,8,23173,934.15,936.42,-0.243,'fin',934.15,936.42,322.66],['H30_t1_N16',30,1,16,17797,934.96,936.75,-0.191,'fin',934.96,936.75,387.46],['H30_t1_N24',30,1,24,16005,934.53,936.38,-0.198,'fin',934.53,936.38,452.27],['H30_t2_N8',30,2,8,22725,1765.68,1760.8,0.277,'fin',1765.68,1760.8,387.48],['H30_t2_N16',30,2,16,17349,1778.29,1774.1,0.236,'fin',1778.29,1774.1,517.10],['H30_t2_N24',30,2,24,16005,1776.41,1773.7,0.153,'fin',1776.41,1773.7,646.72],['H30_t3_N8',30,3,8,22277,2413.23,2404.8,0.350,'fin',2413.23,2404.8,452.32],['H30_t3_N16',30,3,16,16901,2471.88,2460.5,0.463,'fin',2471.88,2460.5,646.78],['H30_t3_N24',30,3,24,15109,2474.83,2474.4,0.017,'fin',2474.83,2474.4,841.25],['H20_t1_N8',20,1,8,19589,2080.88,2088,-0.341,'fin',2080.88,2088,301.06],['H20_t1_N16',20,1,16,14213,2082.58,2088.4,-0.279,'fin',2082.58,2088.4,344.26],['H20_t1_N24',20,1,24,12421,2080.62,2086.6,-0.287,'fin',2080.62,2086.6,387.47],['H20_t2_N8',20,2,8,19589,3819.09,3804.9,0.373,'fin',3819.09,3804.9,344.28],['H20_t2_N16',20,2,16,13765,3851.96,3840.5,0.298,'fin',3851.96,3840.5,430.70],['H20_t2_N24',20,2,24,12421,3836.24,3828.9,0.192,'fin',3836.24,3828.9,517.12],['H20_t3_N8',20,3,8,18693,4974.76,4940.3,0.698,'fin',4974.76,4940.3,387.52],['H20_t3_N16',20,3,16,13317,5118.73,5094.1,0.484,'fin',5118.73,5094.1,517.18],['H20_t3_N24',20,3,24,11525,5057.76,5054.3,0.068,'fin',5057.76,5054.3,646.85],['H10_t1_N8',10,1,8,16005,7973.00,7991,-0.225,'housing',7214.17,7210.9,279.46],['H10_t1_N16',10,1,16,10629,7906.28,7933.3,-0.341,'housing',7211.05,7208,301.06],['H10_t1_N24',10,1,24,9285,7809.57,7847.1,-0.478,'housing',7193.08,7190.8,322.67],['H10_t2_N8',10,2,8,15557,12081.74,12053,0.238,'housing',7199.30,7194,301.08],['H10_t2_N16',10,2,16,10181,11240.36,11213,0.244,'housing',7174.28,7166.7,344.30],['H10_t2_N24',10,2,24,8837,11847.45,11829,0.156,'housing',7119.56,7114.2,387.52],['H10_t3_N8',10,3,8,15109,16555.00,16472,0.504,'housing',7171.82,7158,322.72],['H10_t3_N16',10,3,16,9733,15125.72,15015,0.737,'housing',7118.34,7099,387.58],['H10_t3_N24',10,3,24,7941,14279.81,14238,0.294,'housing',7029.37,7007.9,452.45]];
+const fmt=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nm=r=>`H${r[1]}·t${r[2]}·N${r[3]}`;
+document.querySelector('#t27 tbody').innerHTML=D27.map(r=>{const big=Math.abs(r[7])>0.5,rec=r[0]==='H30_t2_N24';
+  return `<tr${rec?' class="hl"':''}><td>${nm(r)}</td><td class="n">${fmt(r[4],0)}</td><td class="n">${fmt(r[5],1)} Hz</td><td class="n">${fmt(r[6],1)} Hz</td><td class="n">${big?'<b>':''}${r[7]>0?'+':'−'}${fmt(Math.abs(r[7]),2)} %${big?'</b>':''}</td><td>${r[8]==='fin'?'핀 '+fmt(r[9],1)+' Hz':'몸통 '+fmt(r[9],1)+' Hz'}</td><td class="n">${fmt(r[11],1)}</td><td>${r[5]<1040?'미만 → 탈락':'통과'}</td></tr>`}).join('');
+{
+  const el=document.getElementById('diffFig'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(svg);
+  const col=t=>t===1?css('--em'):t===2?css('--mapdl'):'#e0115f';
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight,sm=W<520,m={l:sm?40:52,r:10,t:12,b:sm?40:46};
+    const y0=-0.6,y1=0.9,n=D27.length,X=i=>m.l+(i+0.5+Math.floor(i/9)*1.2)/(n+2.4)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+    const ink=css('--mute'),ln=css('--line');let s='';
+    for(let v=-0.6;v<=0.91;v+=0.3){const y=Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${ln}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="12" fill="${ink}">${v.toFixed(1)}</text>`}
+    ['H30','H20','H10'].forEach((h,g)=>{s+=`<text x="${X(g*9+4)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="${ink}">${h}</text>`});
+    s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="${ink}">설계 (H별로 t1·t2·t3 × N8·16·24 순서)</text><text transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${ink}">차이 %</text>`;
+    D27.forEach((r,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(r[7])}" r="${sm?4:5.5}" fill="${col(r[2])}"><title>${nm(r)}: ${r[7]>0?'+':''}${r[7].toFixed(2)} %</title></circle>`});
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
+  const ro27=new ResizeObserver(draw);ro27.observe(el);
+  const mo27=new MutationObserver(draw);mo27.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;lb.classList.add('on')}));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
