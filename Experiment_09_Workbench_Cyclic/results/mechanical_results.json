@@ -1,0 +1,2471 @@
+{
+  "H30_t3_N24": {
+    "levels": {
+      "base": {
+        "thickness_div": 2, 
+        "lowest": {
+          "freq_Hz": 2474.826368, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "nodes": 15109, 
+        "wall_radial_div": 2, 
+        "elements": 2640, 
+        "axial_div": 40, 
+        "solver_total_mass_raw": 7.0104000000000005e-05, 
+        "element_size_mm": 1.25, 
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t3_N24_files\\dp0\\SYS\\MECH\\", 
+        "mass_360_g": 841.248, 
+        "lowest_mechanical_result_Hz": 2474.8263677361947, 
+        "modes": [
+          {
+            "freq_Hz": 2522.806636, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3164.852118, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 4644.733874, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 7227.285577, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 10687.629063, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 11041.703746, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2596.208937, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2596.208937, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3174.04522, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3174.04522, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 4680.726467, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 4680.726467, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2619.360444, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2619.360444, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3181.577952, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3181.577952, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 4710.737759, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 4710.737759, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2558.842955, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2558.842955, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3173.277104, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3173.277104, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 4704.429428, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 4704.429428, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2497.829257, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2497.829257, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3154.876423, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3154.876423, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 4688.91632, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 4688.91632, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2474.826368, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2474.826368, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3135.440488, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3135.440488, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 4677.089065, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 4677.089065, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2479.400838, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2479.400838, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3121.171665, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3121.171665, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 4669.388538, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 4669.388538, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2493.861176, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2493.861176, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3113.658928, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3113.658928, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 4664.619575, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 4664.619575, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2508.87674, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2508.87674, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3111.322582, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3111.322582, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 4662.006208, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 4662.006208, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2521.139971, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2521.139971, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3111.793936, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3111.793936, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 4660.88095, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 4660.88095, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2529.84566, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2529.84566, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3113.206724, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3113.206724, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 4660.60182, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 4660.60182, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2534.979061, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2534.979061, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3114.426906, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3114.426906, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 4660.650156, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 4660.650156, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2536.670242, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3114.889409, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 4660.702372, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 7222.918222, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 11028.054526, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 15368.057982, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ]
+      }
+    }, 
+    "tag": "H30_t3_N24"
+  }, 
+  "H30_t2_N24": {
+    "tag": "H30_t2_N24", 
+    "levels": {
+      "coarse": {
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "axial_div": 20, 
+        "elements": 760, 
+        "thickness_div": 2, 
+        "lowest_mechanical_result_Hz": 1785.4218048752605, 
+        "solver_total_mass_raw": 5.3893000000000001e-05, 
+        "wall_radial_div": 2, 
+        "lowest": {
+          "freq_Hz": 1785.421805, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "element_size_mm": 2.5, 
+        "modes": [
+          {
+            "freq_Hz": 1801.942504, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2199.015363, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3233.788902, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 4980.172146, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 7574.865016, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 9662.34172, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1818.677136, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1818.677136, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2201.207435, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2201.207435, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3242.36698, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3242.36698, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1823.745067, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1823.745067, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2202.944844, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2202.944844, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3249.327927, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3249.327927, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1806.544667, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1806.544667, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2200.326283, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2200.326283, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3247.016927, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3247.016927, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1790.106519, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1790.106519, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2194.975613, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2194.975613, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3242.084593, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3242.084593, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1785.421805, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1785.421805, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2189.698205, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2189.698205, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3238.642537, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3238.642537, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1788.050376, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1788.050376, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2186.252041, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2186.252041, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3236.769544, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3236.769544, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1792.644187, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1792.644187, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2184.817209, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2184.817209, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3235.869293, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3235.869293, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1796.909402, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1796.909402, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2184.713614, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2184.713614, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3235.56806, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3235.56806, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1800.216616, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1800.216616, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2185.206851, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2185.206851, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3235.603826, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3235.603826, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1802.499166, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1802.499166, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2185.805311, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2185.805311, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3235.771412, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3235.771412, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1803.824598, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1803.824598, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2186.243809, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2186.243809, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3235.926636, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3235.926636, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1804.258273, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 2186.401336, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3235.987166, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 4977.087003, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 7571.179327, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 10922.807746, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ], 
+        "mass_360_g": 646.716, 
+        "nodes": 4497
+      }, 
+      "base": {
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "axial_div": 40, 
+        "elements": 2800, 
+        "thickness_div": 2, 
+        "lowest_mechanical_result_Hz": 1776.406372138239, 
+        "solver_total_mass_raw": 5.3893000000000001e-05, 
+        "wall_radial_div": 2, 
+        "lowest": {
+          "freq_Hz": 1776.406372, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "element_size_mm": 1.25, 
+        "modes": [
+          {
+            "freq_Hz": 1792.893068, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2189.312222, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3223.046528, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 4968.332921, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 7562.113895, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 9635.8577, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1809.41278, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1809.41278, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2191.475159, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2191.475159, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3231.484726, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3231.484726, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1814.411119, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1814.411119, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2193.183763, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2193.183763, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3238.37495, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3238.37495, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1797.339131, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1797.339131, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2190.570239, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2190.570239, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3236.142374, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3236.142374, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1781.038072, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1781.038072, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2185.247218, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2185.247218, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3231.29675, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3231.29675, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1776.406372, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1776.406372, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2180.007303, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2180.007303, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3227.888888, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3227.888888, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1779.022245, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1779.022245, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2176.595553, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2176.595553, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3226.016268, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3226.016268, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1783.581314, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1783.581314, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2175.183845, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2175.183845, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3225.105841, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3225.105841, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1787.812432, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1787.812432, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2175.091917, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2175.091917, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3224.793571, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3224.793571, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1791.093127, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1791.093127, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2175.589337, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2175.589337, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3224.820175, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3224.820175, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1793.357603, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1793.357603, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2176.188416, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2176.188416, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3224.981115, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3224.981115, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1794.672691, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1794.672691, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2176.626471, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2176.626471, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3225.132343, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3225.132343, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1795.103011, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 2176.783731, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3225.191542, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 4965.321743, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 7558.517104, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 10895.702995, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ], 
+        "mass_360_g": 646.716, 
+        "nodes": 16005
+      }, 
+      "fine": {
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "axial_div": 40, 
+        "elements": 10880, 
+        "thickness_div": 4, 
+        "lowest_mechanical_result_Hz": 1766.3701188387174, 
+        "solver_total_mass_raw": 5.3893000000000001e-05, 
+        "wall_radial_div": 4, 
+        "lowest": {
+          "freq_Hz": 1766.370119, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "element_size_mm": 0.625, 
+        "modes": [
+          {
+            "freq_Hz": 1782.727686, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2178.872543, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3212.137949, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 4957.011275, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 7550.995492, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 9607.883766, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1799.003395, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1799.003395, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2181.001883, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2181.001883, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3220.432887, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3220.432887, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1803.92927, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1803.92927, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2182.680783, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2182.680783, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3227.245539, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3227.245539, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1787.053228, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1787.053228, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2180.090087, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2180.090087, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3225.100453, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3225.100453, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1770.943347, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1770.943347, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2174.824515, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2174.824515, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3220.357842, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3220.357842, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1766.370119, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1766.370119, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2169.648444, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2169.648444, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3217.000063, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3217.000063, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1768.956106, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1768.956106, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2166.284432, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2166.284432, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3215.141114, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3215.141114, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1773.45978, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1773.45978, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2164.896874, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2164.896874, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3214.22914, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3214.22914, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1777.638654, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1777.638654, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2164.810772, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2164.810772, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3213.909514, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3213.909514, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1780.878503, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1780.878503, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2165.304472, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2165.304472, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3213.927118, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3213.927118, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1783.114628, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1783.114628, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2165.897119, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2165.897119, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3214.079958, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3214.079958, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1784.41319, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1784.41319, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2166.330041, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2166.330041, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3214.225682, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3214.225682, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1784.838093, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 2166.485402, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3214.282942, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 4954.128276, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 7547.535934, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 10872.294032, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ], 
+        "mass_360_g": 646.716, 
+        "nodes": 53201
+      }, 
+      "axial80": {
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "axial_div": 80, 
+        "elements": 5440, 
+        "thickness_div": 2, 
+        "lowest_mechanical_result_Hz": 1776.4148845735663, 
+        "solver_total_mass_raw": 5.3893000000000001e-05, 
+        "wall_radial_div": 2, 
+        "lowest": {
+          "freq_Hz": 1776.414885, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "element_size_mm": 1.25, 
+        "modes": [
+          {
+            "freq_Hz": 1792.980613, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2189.217347, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3222.658425, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 4967.617113, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 7561.110721, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 9635.756589, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1809.505269, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1809.505269, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2191.383094, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 2191.383094, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3231.08018, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 3231.08018, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1814.499938, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1814.499938, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2193.089267, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 2193.089267, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3237.9712, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 3237.9712, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1797.365567, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1797.365567, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2190.454989, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 2190.454989, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3235.740334, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 3235.740334, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1781.031507, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1781.031507, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2185.102262, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 2185.102262, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3230.889745, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 3230.889745, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1776.414885, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1776.414885, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2179.841211, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 2179.841211, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3227.469873, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 3227.469873, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1779.054989, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1779.054989, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2176.423796, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 2176.423796, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3225.582256, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 3225.582256, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1783.632241, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1783.632241, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2175.017056, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 2175.017056, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3224.659699, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 3224.659699, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1787.875246, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1787.875246, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2174.933722, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 2174.933722, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3224.340051, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 3224.340051, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1791.16349, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1791.16349, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2175.439239, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 2175.439239, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3224.363083, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 3224.363083, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1793.432591, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1793.432591, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2176.04436, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 2176.04436, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3224.522677, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 3224.522677, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1794.750189, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1794.750189, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2176.486035, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 2176.486035, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3224.673556, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 3224.673556, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1795.181306, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 2176.644492, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3224.732711, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 4964.539191, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 7557.451077, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 10893.338118, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ], 
+        "mass_360_g": 646.716, 
+        "nodes": 30837
+      }
+    }
+  }, 
+  "H30_t1_N24": {
+    "tag": "H30_t1_N24", 
+    "levels": {
+      "base": {
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\exp09_H30_t1_N24_files\\dp0\\SYS\\MECH\\", 
+        "axial_div": 40, 
+        "elements": 2800, 
+        "thickness_div": 2, 
+        "lowest_mechanical_result_Hz": 934.52879105989859, 
+        "solver_total_mass_raw": 3.7688999999999998e-05, 
+        "wall_radial_div": 2, 
+        "lowest": {
+          "freq_Hz": 934.528791, 
+          "mode": 1, 
+          "harmonic_index": 5
+        }, 
+        "element_size_mm": 1.25, 
+        "modes": [
+          {
+            "freq_Hz": 936.170357, 
+            "mode": 1, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1129.496597, 
+            "mode": 2, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 1662.048604, 
+            "mode": 3, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 2546.145832, 
+            "mode": 4, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 3863.616168, 
+            "mode": 5, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 5596.785129, 
+            "mode": 6, 
+            "harmonic_index": 0
+          }, 
+          {
+            "freq_Hz": 937.281589, 
+            "mode": 1, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 937.281589, 
+            "mode": 2, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1129.650585, 
+            "mode": 3, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1129.650585, 
+            "mode": 4, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1662.603048, 
+            "mode": 5, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 1662.603048, 
+            "mode": 6, 
+            "harmonic_index": 1
+          }, 
+          {
+            "freq_Hz": 937.60043, 
+            "mode": 1, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 937.60043, 
+            "mode": 2, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1129.765411, 
+            "mode": 3, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1129.765411, 
+            "mode": 4, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1663.118594, 
+            "mode": 5, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 1663.118594, 
+            "mode": 6, 
+            "harmonic_index": 2
+          }, 
+          {
+            "freq_Hz": 935.923073, 
+            "mode": 1, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 935.923073, 
+            "mode": 2, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1129.472231, 
+            "mode": 3, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1129.472231, 
+            "mode": 4, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1662.832275, 
+            "mode": 5, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 1662.832275, 
+            "mode": 6, 
+            "harmonic_index": 3
+          }, 
+          {
+            "freq_Hz": 934.631742, 
+            "mode": 1, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 934.631742, 
+            "mode": 2, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1128.951338, 
+            "mode": 3, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1128.951338, 
+            "mode": 4, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1662.343542, 
+            "mode": 5, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 1662.343542, 
+            "mode": 6, 
+            "harmonic_index": 4
+          }, 
+          {
+            "freq_Hz": 934.528791, 
+            "mode": 1, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 934.528791, 
+            "mode": 2, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1128.524531, 
+            "mode": 3, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1128.524531, 
+            "mode": 4, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1662.072737, 
+            "mode": 5, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 1662.072737, 
+            "mode": 6, 
+            "harmonic_index": 5
+          }, 
+          {
+            "freq_Hz": 934.916289, 
+            "mode": 1, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 934.916289, 
+            "mode": 2, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1128.322654, 
+            "mode": 3, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1128.322654, 
+            "mode": 4, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1661.970621, 
+            "mode": 5, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 1661.970621, 
+            "mode": 6, 
+            "harmonic_index": 6
+          }, 
+          {
+            "freq_Hz": 935.351358, 
+            "mode": 1, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 935.351358, 
+            "mode": 2, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1128.295572, 
+            "mode": 3, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1128.295572, 
+            "mode": 4, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1661.954928, 
+            "mode": 5, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 1661.954928, 
+            "mode": 6, 
+            "harmonic_index": 7
+          }, 
+          {
+            "freq_Hz": 935.707782, 
+            "mode": 1, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 935.707782, 
+            "mode": 2, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1128.352911, 
+            "mode": 3, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1128.352911, 
+            "mode": 4, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1661.981061, 
+            "mode": 5, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 1661.981061, 
+            "mode": 6, 
+            "harmonic_index": 8
+          }, 
+          {
+            "freq_Hz": 935.969031, 
+            "mode": 1, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 935.969031, 
+            "mode": 2, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1128.432234, 
+            "mode": 3, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1128.432234, 
+            "mode": 4, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1662.021914, 
+            "mode": 5, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 1662.021914, 
+            "mode": 6, 
+            "harmonic_index": 9
+          }, 
+          {
+            "freq_Hz": 936.144237, 
+            "mode": 1, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 936.144237, 
+            "mode": 2, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1128.501526, 
+            "mode": 3, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1128.501526, 
+            "mode": 4, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1662.060419, 
+            "mode": 5, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 1662.060419, 
+            "mode": 6, 
+            "harmonic_index": 10
+          }, 
+          {
+            "freq_Hz": 936.244476, 
+            "mode": 1, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 936.244476, 
+            "mode": 2, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1128.546666, 
+            "mode": 3, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1128.546666, 
+            "mode": 4, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1662.086735, 
+            "mode": 5, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 1662.086735, 
+            "mode": 6, 
+            "harmonic_index": 11
+          }, 
+          {
+            "freq_Hz": 936.277064, 
+            "mode": 1, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 1128.562177, 
+            "mode": 2, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 1662.095988, 
+            "mode": 3, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 2545.809389, 
+            "mode": 4, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 3863.229195, 
+            "mode": 5, 
+            "harmonic_index": 12
+          }, 
+          {
+            "freq_Hz": 5596.660219, 
+            "mode": 6, 
+            "harmonic_index": 12
+          }
+        ], 
+        "mass_360_g": 452.26800000000003, 
+        "nodes": 16005
+      }
+    }
+  }
+}

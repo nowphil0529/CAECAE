@@ -1,0 +1,4 @@
+design,wb_sector_Hz,wb_sector_HI,mapdl_sector_Hz,diff_vs_mapdl_pct,wb_360_Hz,diff_vs_wb360_pct,wb_sector_mass_360_g,mapdl_mass_g,nodes
+H30_t1_N24,934.529,5,936.38,-0.198,,,452.27,452.26,16005
+H30_t2_N24,1776.406,5,1773.74,0.150,1777.3,-0.050,646.72,646.66,16005
+H30_t3_N24,2474.826,5,2474.4,0.017,,,841.25,841.06,15109

@@ -1,0 +1,36 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 09, images only: re-opens the solved H30_t2_N24 project and runs
+# mech_images_exp09.py (360 deg expanded mode shape, cyclic region seen from the low side).
+# Run WITHOUT -X:  RunWB2.exe -I -R wb_images_exp09.wbjn   (Mechanical stays open so that the whole window,
+# tree included, can be captured as images/wb_tree_screen.png; see Experiment_09_Report.md)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
+LOGFILE = BASE + u"\\logs\\wb_images_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    Open(FilePath=BASE + u"\\wb_project\\exp09_H30_t2_N24.wbpj")
+    system1 = GetSystem(Name="SYS")
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_images_exp09.py", System.Text.Encoding.UTF8)
+    head = u'IMGDIR = u"%s"\nLOGF = u"%s"\n' % (q(BASE + u"\\images"), q(BASE + u"\\logs\\mech_images_log.txt"))
+    model1.SendCommand(Language="Python", Command=head + script)
+    log(u"images done %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

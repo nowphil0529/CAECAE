@@ -1,0 +1,54 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 09, image only: opens the Experiment 06 full 360 deg STEP
+# (Experiment_06_Workbench_Modal/geometry/housing_H30_t2_N24.stp) in Mechanical (no mesh, no solve) and
+# exports images/wb_cad_360.png in the same style as the other report images.
+# Run:  RunWB2.exe -I -X -R wb_cad360_image.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
+LOGFILE = BASE + u"\\logs\\wb_cad360_log.txt"
+
+MECH = u'''
+import traceback
+try:
+    st = Ansys.Mechanical.Graphics.GraphicsImageExportSettings()
+    st.CurrentGraphicsDisplay = False
+    st.Resolution = GraphicsResolutionType.EnhancedResolution
+    st.Width = 1600
+    st.Height = 1000
+    st.Capture = GraphicsCaptureType.ImageAndLegend
+    ExtAPI.DataModel.Project.Model.Geometry.Activate()
+    ExtAPI.Graphics.Camera.SetSpecificViewOrientation(ViewOrientationType.Iso)
+    ExtAPI.Graphics.Camera.SetFit()
+    ExtAPI.Graphics.ExportImage(IMG, GraphicsImageExportFormat.PNG, st)
+    open(LOGM, "w").write("ok")
+except Exception:
+    open(LOGM, "w").write(traceback.format_exc())
+'''
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    system1 = GetTemplate(TemplateName="Modal", Solver="ANSYS").CreateSystem()
+    system1.DisplayText = "Exp06 360 deg CAD (image only)"
+    system1.GetContainer(ComponentName="Geometry").SetFile(
+        FilePath=ROOT + u"\\Experiment_06_Workbench_Modal\\geometry\\housing_H30_t2_N24.stp")
+    Save(FilePath=BASE + u"\\wb_project\\exp09_cad360.wbpj", Overwrite=True)
+    system1.GetComponent(Name="Model").Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    head = u'IMG = u"%s"\nLOGM = u"%s"\n' % ((BASE + u"\\images\\wb_cad_360.png").replace(u"\\", u"\\\\"),
+                                            (BASE + u"\\logs\\mech_cad360_log.txt").replace(u"\\", u"\\\\"))
+    model1.SendCommand(Language="Python", Command=head + MECH)
+    log(u"image exported, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

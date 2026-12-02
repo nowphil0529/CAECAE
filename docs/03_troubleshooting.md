@@ -20,6 +20,20 @@ ANSYS Student 2026 R1 + Windows 11(한국어) 환경에서 이 프로젝트를 �
 
 ---
 
+## 1-1. SpaceClaim "Cannot find license file" (사용자 이름이 한글인 PC, 실험 09)
+
+**증상**: SpaceClaim을 단독 실행하거나 Workbench에서 열면 `ANSYS LICENSE MANAGER ERROR`, Feature `a_spaceclaim_dirmod` / `disco_level1`, `FlexNet Licensing error:-1,359. System Error: 2 "No such file or directory"`. Workbench(ANS_WB) 자체는 정상.
+
+**원인**: 학생판 라이선스 클라이언트가 `%TEMP%`(= `C:\Users\<한글 이름>\AppData\Local\Temp`)에 임시 라이선스 파일을 만들고, FlexNet이 그 한글 경로를 열지 못한다. (`%TEMP%\.ansys\ansyscl.<PC>.log`에서 확인: 사용 가능 목록에는 `a_spaceclaim_dirmod`가 있는데 체크아웃만 DENIED.)
+
+**해결**: ANSYS를 실행하는 PowerShell 창에서 TEMP를 영어 경로로 바꾼 뒤 실행한다(시스템 설정은 그대로).
+```powershell
+New-Item -ItemType Directory -Force C:\cfdwork\tmp | Out-Null
+$env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp'
+```
+
+---
+
 ## 2. MAPDL이 한글 경로를 못 읽음
 
 **증상**: 한글 폴더로 옮긴 뒤 `/INPUT ... does not exist`
@@ -39,6 +53,8 @@ ANSYS Student 2026 R1 + Windows 11(한국어) 환경에서 이 프로젝트를 �
 → `python fl_session.py stop`으로 Fluent를 닫고, 남은 `ANSYS261.exe`, `fl*.exe` 프로세스가 없는지 확인합니다.
 
 한도: 구조해석 약 12.8만 절점, Fluent 약 100만 셀. 넘으면 대칭 모델을 써야 합니다([04_symmetry_mesh.md](04_symmetry_mesh.md)).
+
+**순환 대칭은 한도가 절반**: 순환 대칭 모달은 솔버가 조각을 한 벌 더(사인·코사인 성분) 만들기 때문에 **조각 메시가 6.4만 절점**을 넘으면 `The maximum number of nodes ... (128000) would be exceeded by creation of the duplicate sector`로 멈춘다(실험 09, 10.5만 절점 조각). 이때 Mechanical은 오류 창 없이 "Solving" 상태로 계속 기다리므로, 프로세스를 직접 끝내야 한다. 같은 이유로 `solve.out`의 TOTAL MASS는 조각 2개 질량이다.
 
 ---
 
@@ -67,6 +83,10 @@ ANSYS Student 2026 R1 + Windows 11(한국어) 환경에서 이 프로젝트를 �
 | 예응력 모달에서 구속 충돌 | 모달 쪽 고정 조건을 지웁니다. 예응력 모달은 정적 해석의 구속을 그대로 씁니다 |
 | 열팽창계수 입력 | `SetData(SheetName="Coefficient of Thermal Expansion", SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"}, ...)` |
 | 면 번호가 실행마다 바뀜 | 면 번호 대신 **면 중심 좌표**로 고릅니다 |
+| 조각 모델에서 "가장 큰 끝면 = 벽" 규칙이 틀림 | 1/24 조각은 핀 끝면(60 mm²)이 벽 끝면(40 mm²)보다 크다. **면 중심 반지름**(< 40 mm = 벽)으로 고른다(실험 09) |
+| `expected CoordinateSystemTypeEnum, got CoordinateSystemType` | 좌표계 종류는 `CoordinateSystemTypeEnum.Cylindrical`로 넣는다 |
+| 순환 대칭 API | `model.AddSymmetry().AddCyclicRegion()` → `LowBoundaryLocation`, `HighBoundaryLocation`, `CoordinateSystem`(원통, z축). 조화 지수: `AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual`, `MinimumHarmonicIndex`, `MaximumHarmonicIndex`, `HarmonicIndexInterval`. 결과: `DeformationResult.HarmonicIndex`, `CyclicMode` |
+| 순환 대칭 전체 진동수 목록 | Solution에 APDL 명령 조각(`AddCommandSnippet`)을 넣어 `SET,조화지수+1,모드` 순서로 `*VWRITE` (실험 05와 같은 방식, `mech_exp09.py`) |
 
 ---
 
@@ -76,6 +96,7 @@ ANSYS Student 2026 R1 + Windows 11(한국어) 환경에서 이 프로젝트를 �
 |---|---|
 | 저수준 API에 Python 리스트를 넘기면 오류 | `List[Body](...)`, `List[ITrimmedCurve](...)`로 바꿔 넘깁니다 |
 | 스크립트가 아무 반응 없이 실행되지 않음 | 화면 없이 남아 있는 `SpaceClaim.exe` 프로세스를 종료합니다 |
+| Workbench에서 연 SpaceClaim에 환경변수가 안 넘어감 | SpaceClaim은 따로 뜬 프로세스라 저널이 바꾼 환경변수를 못 본다. 파라미터를 파일로 넘긴다(`wb_geometry_exp09.wbjn` → `logs\sc_params.txt`) |
 | 벽 끝면만 고정하고 핀 끝면은 자유로 두고 싶음 | 끝면에 핀 뿌리 경계(r = 40 mm 호)를 새겨(imprint) 면을 나눕니다(`sc_housing_geometry.py`) |
 
 ---

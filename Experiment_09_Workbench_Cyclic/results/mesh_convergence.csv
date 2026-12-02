@@ -1,0 +1,5 @@
+level,element_size_mm,axial_div,thickness_div,nodes,elements,f_lowest_Hz,change_pct
+coarse,2.5,20,2,4497,760,1785.422,
+base,1.25,40,2,16005,2800,1776.406,-0.505
+fine,0.625,40,4,53201,10880,1766.370,-0.565
+axial80 (vs base),1.25,80,2,30837,5440,1776.415,0.000
