@@ -316,7 +316,27 @@ def fig_static_mesh():
     plt.close(fig)
 
 
+# ---- F6(c): Fluent mesh quality histograms of the recommended design (mesh_quality_fluent.py)
+def fig_mesh_quality():
+    src = HERE / "mesh_quality"
+    if not (src / "hist_orthogonal-quality.csv").exists():
+        src = Path.home() / "Desktop" / "fin-housing-cae" / "Report_Figures" / "mesh_quality"
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.2))
+    for ax, (field, label) in zip(axes, (("orthogonal-quality", "Orthogonal quality"),
+                                         ("cell-equiangle-skew", "Equiangle skewness"))):
+        r = rows(src / f"hist_{field}.csv")
+        lo = [float(x["bin_low"]) for x in r]
+        w = [float(x["bin_high"]) - float(x["bin_low"]) for x in r]
+        ax.bar(lo, [float(x["percent"]) for x in r], width=w, align="edge", color="C0", edgecolor="white", lw=0.5)
+        ax.set_xlabel(label)
+        ax.set_ylabel("Cells [%]")
+    fig.tight_layout()
+    fig.savefig(HERE / "F6c_fluent_mesh_quality.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_mesh_quality()
     fig_static_mesh()
     fig_section()
     fig_symmetry()
