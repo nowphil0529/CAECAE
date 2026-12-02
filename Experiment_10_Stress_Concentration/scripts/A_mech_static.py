@@ -34,6 +34,24 @@ CASE_DEF = {"P1_1.25": (1.25, 40, 2, 2, None),
             "P2_0.625": (1.25, 40, 2, 2, 0.625),
             "P2_0.3125": (1.25, 40, 2, 2, 0.3125),
             "P2_0.156": (1.25, 40, 2, 2, 0.15625)}
+# P2 (WORK_A 4, method b): MultiZone kept; the sphere of influence refines the swept cross-section, and the
+# axial (100 mm) edge divisions get a two-sided bias so that the element length at both fixed end faces is
+# about the sphere element size. Sphere radius per case: SPHERE_R may be a list (one per case).
+def bias_factor(n_half, half_len, s_min):
+    """geometric growth over n_half elements from s_min, total half_len -> largest/smallest ratio"""
+    if s_min * n_half >= half_len:
+        return 1.0
+    lo, hi = 1.0 + 1e-9, 2.0
+    for _ in range(200):
+        q = 0.5 * (lo + hi)
+        tot = s_min * (q ** n_half - 1) / (q - 1)
+        if tot > half_len:
+            hi = q
+        else:
+            lo = q
+    return q ** (n_half - 1)
+
+
 # P2 refinement point: fin root edge at the fixed end, x = sqrt(40^2 - 1^2), y = +t/2, z = 100 mm
 SPHERE_CENTER = (math.sqrt(40.0 ** 2 - 1.0 ** 2), T_FIN / 2.0, 100.0)
 
@@ -348,6 +366,8 @@ try:
             esz[k] = s
 
     # sphere of influence for P2 (centre = coordinate system at the corner point)
+    radii = SPHERE_R if isinstance(SPHERE_R, list) else [SPHERE_R] * len(CASES)
+    log("BiasType members: %s" % [b for b in dir(BiasType) if not b.startswith("_")])
     sph = None
     if any(CASE_DEF[c][4] for c in CASES):
         ccs = model.CoordinateSystems.AddCoordinateSystem()
@@ -361,7 +381,7 @@ try:
         sph.Location = sel([geo.Id])
         sph.Type = SizingType.SphereOfInfluence
         sph.SphereCenter = ccs
-        sph.SphereRadius = Quantity("%g [mm]" % SPHERE_R)
+        sph.SphereRadius = Quantity("%g [mm]" % radii[0])
 
     # ---- load and supports (Experiment 09 P8-1)
     static.EnvironmentTemperature = Quantity("%g [C]" % T_REF)
@@ -391,8 +411,9 @@ try:
     jpath = OUTDIR + u"\\A_static_results.json"
     allres = json.loads(open(jpath).read()) if os.path.exists(jpath) else {}
     last, lastcase = None, None
-    for case in CASES:
+    for ic, case in enumerate(CASES):
         size, nz, nt, nw, ssz = CASE_DEF[case]
+        rad = radii[ic] if ic < len(radii) else radii[-1]
         bsz.ElementSize = Quantity("%g [mm]" % size)
         bsz.Name = "Body sizing %g mm" % size
         for k, n in (("axial", nz), ("thickness", nt), ("wall", nw)):
@@ -403,13 +424,49 @@ try:
             if ssz:
                 sph.Suppressed = False
                 sph.ElementSize = Quantity("%g [mm]" % ssz)
-                sph.Name = "Sphere of influence r %g mm, %g mm" % (SPHERE_R, ssz)
+                sph.SphereRadius = Quantity("%g [mm]" % rad)
+                sph.Name = "Sphere of influence r %g mm, %g mm" % (rad, ssz)
             else:
                 sph.Suppressed = True
+        if "axial" in esz:
+            ax = esz["axial"]
+            if ssz and AXIAL_BIAS == "probe":
+                # find which BiasType refines both ends: mesh with each member and log the end spacing
+                bf = bias_factor(nz // 2, 50.0, ssz)
+                ax.BiasFactor = bf
+                for bname in [b for b in dir(BiasType) if not b.startswith("_") and b != "NoBias"]:
+                    try:
+                        ax.BiasType = getattr(BiasType, bname)
+                        ax.BiasFactor = bf
+                        mesh.GenerateMesh()
+                        md = ExtAPI.DataModel.MeshDataByName(ExtAPI.DataModel.MeshDataNames[0])
+                        zs = sorted(set([round(md.NodeById(i).Z / u, 4) for i in md.NodeIds]))
+                        log("[probe %s] %s factor %.4g -> nodes %d, z planes %d, first %s, mid %s, last %s"
+                            % (case, bname, bf, mesh.Nodes, len(zs), zs[:3], zs[len(zs) // 2 - 1:len(zs) // 2 + 2],
+                               zs[-3:]))
+                    except Exception as ex:
+                        log("[probe %s] %s failed: %s" % (case, bname, ex))
+                ax.BiasType = BiasType.NoBias
+            elif ssz and AXIAL_BIAS:
+                bf = bias_factor(nz // 2, 50.0, ssz)
+                ax.BiasType = getattr(BiasType, AXIAL_BIAS)
+                ax.BiasFactor = bf
+                ax.Name = "Edge divisions - axial (%d), bias %s factor %.3g" % (nz, AXIAL_BIAS, bf)
+            else:
+                ax.BiasType = BiasType.NoBias
         mesh.GenerateMesh()
         etypes = element_type_counts()
         log("[%s] size %g mm, axial %d, thickness %d, wall %d, sphere %s -> nodes %d, elements %d, types %s"
             % (case, size, nz, nt, nw, ssz, mesh.Nodes, mesh.Elements, etypes))
+        try:
+            md = ExtAPI.DataModel.MeshDataByName(ExtAPI.DataModel.MeshDataNames[0])
+            zs = sorted(set([round(md.NodeById(i).Z / u, 4) for i in md.NodeIds]))
+            log("[%s] axial node planes %d: first %s ... last %s" % (case, len(zs), zs[:4], zs[-4:]))
+        except Exception as ex:
+            log("[%s] axial spacing check failed: %s" % (case, ex))
+        if MESH_ONLY:
+            log("[%s] mesh only (no solve)" % case)
+            continue
         if mesh.Nodes > STUDENT_NODE_LIMIT:
             log("[%s] SKIPPED: above the cyclic student limit %d" % (case, STUDENT_NODE_LIMIT))
             continue
@@ -448,7 +505,8 @@ try:
                 mech[name] = None
         log("[%s] Mechanical result objects (base sector): %s" % (case, mech))
         allres[case] = {"element_size_mm": size, "sphere_element_size_mm": ssz,
-                        "sphere_radius_mm": SPHERE_R if ssz else None, "mesh_method": str(method.Method),
+                        "sphere_radius_mm": rad if ssz else None,
+                        "axial_bias": (AXIAL_BIAS + " %.4g" % bias_factor(nz // 2, 50.0, ssz)) if (ssz and AXIAL_BIAS) else None, "mesh_method": str(method.Method),
                         "axial_div": nz, "thickness_div": nt, "wall_radial_div": nw,
                         "nodes": int(mesh.Nodes), "elements": int(mesh.Elements), "element_types": etypes,
                         "apdl_exp09": vals, "mechanical": mech, "solver_warnings": warn,
@@ -473,7 +531,7 @@ try:
                 (serr, u"A_%s_structural_error_iso.png" % lastcase, None, None),
                 (serr, u"A_%s_structural_error_corner_zoom.png" % lastcase, pmax, 12.0)]
         if sph is not None:
-            jobs.append((mesh, u"A_%s_mesh_corner_zoom.png" % lastcase, SPHERE_CENTER, 2.0 * SPHERE_R + 2.0))
+            jobs.append((mesh, u"A_%s_mesh_corner_zoom.png" % lastcase, SPHERE_CENTER, 2.0 * radii[-1] + 2.0))
         for obj, name, ctr, hgt in jobs:
             try:
                 export_zoom(obj, name, ctr, hgt, u, st)

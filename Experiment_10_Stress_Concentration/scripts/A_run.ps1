@@ -4,7 +4,8 @@
 # Copied from Experiment_09 run_p8.ps1 (paths changed). TEMP/TMP are moved to an ASCII folder only when the
 # user name is not ASCII (docs/03_troubleshooting.md 1-1).
 param([string]$Run = "P1", [string]$Cases = "P1_0.625,P1_1.25", [string]$Images = "1",
-      [string]$SphereR = "3", [string]$Method = "multizone")
+      [string]$SphereR = "3", [string]$Method = "multizone",
+      [string]$Bias = "", [string]$MeshOnly = "0")
 $root = if ($env:FIN_CAE_ROOT) { $env:FIN_CAE_ROOT } else { Join-Path ([Environment]::GetFolderPath("Desktop")) "fin-housing-cae" }
 $env:FIN_CAE_ROOT = $root
 if ($env:USERNAME -match '[^\x00-\x7F]') {
@@ -21,7 +22,8 @@ function Write-Log($m) { $s = "{0:yyyy-MM-dd HH:mm:ss}  {1}" -f (Get-Date), $m; 
 if (-not (Test-Path $geo)) { Write-Log "geometry missing: $geo (make it with Experiment_09 wb_geometry_exp09.wbjn)"; exit 1 }
 $env:EXP10A_RUN = $Run; $env:EXP10A_CASES = $Cases; $env:EXP10A_IMAGES = $Images
 $env:EXP10A_SPHERE_R = $SphereR; $env:EXP10A_METHOD = $Method
-Write-Log "$Run static ($Cases), sphere r $SphereR mm, method $Method ..."
+$env:EXP10A_BIAS = $Bias; $env:EXP10A_MESHONLY = $MeshOnly
+Write-Log "$Run static ($Cases), sphere r $SphereR mm, method $Method, axial bias '$Bias', mesh only $MeshOnly ..."
 $sw = [Diagnostics.Stopwatch]::StartNew()
 Start-Process $wb -ArgumentList '-I', '-X', '-R', "`"$base\scripts\A_wb_static.wbjn`"" -Wait
 Write-Log ("$Run finished in {0:N1} min" -f $sw.Elapsed.TotalMinutes)

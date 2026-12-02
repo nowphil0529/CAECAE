@@ -29,6 +29,7 @@ BASE = os.path.dirname(HERE)
 RES = os.path.join(BASE, "results")
 IMG = os.path.join(BASE, "images")
 TOL = 1e-3
+ZTOL_MID = 1e-2
 T_HALF = 1.0          # fin half thickness [mm]
 HALF_DEG = 7.5        # sector half angle [deg]
 EXP09 = {"P1_1.25": {"nodes": 16005, "wall_mid_max_MPa": 95.74, "fin_mid_max_MPa": 77.40,
@@ -92,7 +93,9 @@ def f2(v, fmt="%.2f"):
 
 def case_values(nodes, un):
     out = {}
-    at = lambda d, z: abs(d["z"] - z) < TOL
+    # Experiment 09 tolerance is 1e-3 mm. With the biased axial mesh of P2 the mid-length node plane can sit
+    # up to ~2e-3 mm off z = 50 (P2_0.625: 49.998), so the mid-length plane uses 1e-2 mm (A_notes.md).
+    at = lambda d, z: abs(d["z"] - z) < (ZTOL_MID if z == 50 else TOL)
     picks = {
         "overall_max": lambda d: True,
         "corner_max": lambda d: (at(d, 0) or at(d, 100)) and abs(d["r"] - 40) < TOL and abs(d["y"]) <= T_HALF + TOL,

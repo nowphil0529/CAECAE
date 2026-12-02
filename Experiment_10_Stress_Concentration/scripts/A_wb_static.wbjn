@@ -21,7 +21,9 @@ TAG = "H30_t2_N24"
 RUN = System.Environment.GetEnvironmentVariable("EXP10A_RUN") or "P1"
 CASES = (System.Environment.GetEnvironmentVariable("EXP10A_CASES") or "P1_0.625,P1_1.25").split(",")
 IMAGES = (System.Environment.GetEnvironmentVariable("EXP10A_IMAGES") or "1") == "1"
-SPHERE_R = float(System.Environment.GetEnvironmentVariable("EXP10A_SPHERE_R") or "3")
+SPHERE_R = [float(x) for x in (System.Environment.GetEnvironmentVariable("EXP10A_SPHERE_R") or "3").split(",")]
+BIAS = System.Environment.GetEnvironmentVariable("EXP10A_BIAS") or ""
+MESHONLY = (System.Environment.GetEnvironmentVariable("EXP10A_MESHONLY") or "0") == "1"
 METHOD = System.Environment.GetEnvironmentVariable("EXP10A_METHOD") or "multizone"
 PROJDIR = BASE + u"\\wb_project\\A"
 DUMPDIR = PROJDIR + u"\\dumps"
@@ -37,8 +39,8 @@ def q(s):
 
 
 try:
-    log(u"start %s  run %s  cases %s  images %s  sphere r %g  method %s"
-        % (System.DateTime.Now, RUN, CASES, IMAGES, SPHERE_R, METHOD))
+    log(u"start %s  run %s  cases %s  images %s  sphere r %s  method %s  bias %s  mesh only %s"
+        % (System.DateTime.Now, RUN, CASES, IMAGES, SPHERE_R, METHOD, BIAS, MESHONLY))
     system1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
     system1.DisplayText = "Exp10 A %s thermal stress %s" % (RUN, TAG)
 
@@ -69,10 +71,11 @@ try:
     log(u"mechanical opened")
     script = System.IO.File.ReadAllText(BASE + u"\\scripts\\A_mech_static.py", System.Text.Encoding.UTF8)
     head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nDUMPDIR = u"%s"\nRUNTAG = u"%s"\nCASES = %s\nDO_IMAGES = %s\n'
-            u'SPHERE_R = %g\nMESH_METHOD = "%s"\n'
+            u'SPHERE_R = %s\nMESH_METHOD = "%s"\nAXIAL_BIAS = "%s"\nMESH_ONLY = %s\n'
             % (q(BASE + u"\\results"), q(BASE + u"\\images"), q(DUMPDIR), RUN,
                u"[" + u",".join([u'"%s"' % c.strip() for c in CASES]) + u"]", u"True" if IMAGES else u"False",
-               SPHERE_R, METHOD))
+               u"[" + u",".join([u"%g" % r for r in SPHERE_R]) + u"]", METHOD, BIAS,
+               u"True" if MESHONLY else u"False"))
     model1.SendCommand(Language="Python", Command=head + script)
     log(u"mechanical script finished")
     Save(Overwrite=True)
