@@ -1,0 +1,11 @@
+=== 3D_H20_N18 dT = 32.4 K, start 2026-12-03 01:58:14
+  [no radiation] it 200: q_base 6.40862 W, q_far 6.40741 W, change -, balance 0.0189 %
+  [no radiation] it 400: q_base 6.40845 W, q_far 6.40829 W, change 0.0026 %, balance 0.0025 %
+no radiation: {"iterations": 400, "converged": true, "q_W": 6.408452279659084, "balance_pct": 0.002484466813201978, "minutes": 11.454178754488627}
+walls: ['base_wall', 'fin_root', 'fin_interface', 'support_wall', 'fin_interface-shadow']
+internal emissivity after set-up: {'base_wall': 0.1, 'fin_root': 1.0, 'fin_interface': 0.1, 'support_wall': 0.1, 'fin_interface-shadow': 0.1}
+far boundary radiation settings: {'far_r': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}", 'far_z': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}"}
+  [eps 0.1] it 200: q_base 7.32898 W, q_far 7.33812 W, change -, balance -0.1247 %
+  [eps 0.1] it 400: q_base 7.32843 W, q_far 7.32897 W, change 0.0075 %, balance -0.0073 %
+eps 0.1: {"iterations": 400, "converged": true, "q_W": 7.328432718137508, "balance_pct": -0.007303709745944632, "minutes": 21.388977813720704}, radiation through far boundaries 1.06844 W
+RESULT {"H_mm": 20, "N": 18, "dT_K": 32.4, "q_norad_W": 6.40845, "it_norad": 400, "bal_norad_pct": 0.00248, "min_norad": 11.5, "q_eps01_W": 7.32843, "q_rad_W": 1.06844, "it_eps01": 400, "bal_eps01_pct": -0.0073, "min_eps01": 21.4, "converged": true}
