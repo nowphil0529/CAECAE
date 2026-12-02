@@ -1,0 +1,2 @@
+tag,N,H_mm,dT_K,emissivity,iterations,converged,q_model,q_far_model,balance_pct,q_W,q_rad_base_W,Rth_cfd
+3D_H20_N18,18,20,32.0,0.1,400,True,1.801877365133667,-1.802004900299923,-0.007077904896513564,7.207509460534668,0.16760190736155312,4.439813804646213
