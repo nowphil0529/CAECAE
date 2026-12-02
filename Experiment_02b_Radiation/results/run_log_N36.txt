@@ -5,3 +5,7 @@ internal emissivity after set-up: {'base_wall': 0.1, 'fin_root': 1.0, 'fin_inter
 far boundary radiation settings: {'far_r': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}", 'far_z': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}"}
   [eps 0.1] it 200: q_base 9.65302 W, q_far 9.65024 W, change -, balance 0.0287 %
   [eps 0.1] it 400: q_base 9.64757 W, q_far 9.64751 W, change 0.0565 %, balance 0.0006 %
+  [eps 0.1] it 600: q_base 9.64912 W, q_far 9.64906 W, change 0.0161 %, balance 0.0006 %
+  [eps 0.1] it 800: q_base 9.64978 W, q_far 9.64980 W, change 0.0068 %, balance -0.0002 %
+eps 0.1: {"iterations": 800, "converged": true, "q_W": 9.649778579394644, "balance_pct": -0.0001943416378081996, "minutes": 41.16991293032964}, radiation through far boundaries 1.56798 W
+RESULT {"H_mm": 20, "N": 36, "dT_K": 32.0, "q_norad_W": "", "it_norad": "", "bal_norad_pct": "", "min_norad": "", "q_eps01_W": 9.64978, "q_rad_W": 1.56798, "it_eps01": 800, "bal_eps01_pct": -0.00019, "min_eps01": 41.2, "converged": true}

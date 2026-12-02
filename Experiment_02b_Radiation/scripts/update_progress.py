@@ -40,8 +40,10 @@ def last_line(N):
         return None
     dst = EXP / "results" / f"run_log_N{N}.txt"
     shutil.copyfile(src, dst)
-    its = [ln.strip() for ln in src.read_text(encoding="utf-8").splitlines() if "] it " in ln]
-    return its[-1] if its else "설정 / 첫 200회 반복 중"
+    text = src.read_text(encoding="utf-8")
+    its = [ln.strip() for ln in text.splitlines() if "] it " in ln]
+    last = its[-1] if its else "설정 / 첫 200회 반복 중"
+    return ("STOPPED " + last) if "STOPPED by user" in text else last
 
 
 rows = []
@@ -60,6 +62,8 @@ for N, dT in ORDER:
         mins = r["min_eps01"]
         verdict = ("합격" if abs(e) <= TOL else "불합격") if N in JUDGED else "참고"
         status = "완료"
+    elif log is not None and log.startswith("STOPPED "):
+        status = f"중단 (사용자 요청, 수렴 전): {log[8:]}"
     elif log is not None:
         status = f"계산 중: {log}"
     rows.append((N, dT, q_exp, q_norad, q_eps, q_rad, err,
