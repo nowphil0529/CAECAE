@@ -1,0 +1,3 @@
+case,emissivity,dT_K,q_W,Rth_KW,paper_q_W,paper_Rth_KW,q_diff_pct
+no_radiation,0,32.0,5.338,5.994,6.33,5.05,-15.7
+radiation,0.1,32.0,6.026,5.311,6.33,5.05,-4.8

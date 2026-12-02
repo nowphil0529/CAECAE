@@ -1,0 +1,2 @@
+tag,N,H_mm,dT_K,emissivity,fluent,iterations,converged,q_exp_W,q_norad_team_W,q_eps01_W,q_rad_W,rad_share_pct,err_pct,pass_10pct,balance_pct,Rth_cfd_eps01,Rth_exp,Rth_norad_team,solve_minutes
+3D_H20_N12,12,20,32.0,0.1,2025 R2 Student,1000,True,6.33,5.338359568037176,6.02553898089852,0.8015040513173392,13.301781863135837,-4.809810728301426,True,-0.0012256850717269297,5.31072823550603,5.05,5.994350809862337,77.52241349220276
