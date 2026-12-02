@@ -7,6 +7,7 @@ cell-count histograms of orthogonal quality and equiangle skewness, and writes t
   hist_<metric>.csv              histogram bins parsed from the transcript
 Usage: python mesh_quality_fluent.py              (Fluent run + parse)
        python mesh_quality_fluent.py parse        (parse the saved transcript only)
+       python mesh_quality_fluent.py pictures     (Fluent GUI: save Fluent's own histogram plots as PNG)
 """
 import os
 import re
@@ -62,6 +63,43 @@ def run_fluent():
     shutil.copy2(log, OUT / LOG_NAME)
 
 
+def fluent_pictures():
+    # Fluent's own histogram plots (needs the GUI: plot/picture commands are inactive in no-GUI mode)
+    os.environ.setdefault("AWP_ROOT261", r"C:\Program Files\ANSYS Inc\ANSYS Student\v261")
+    import ansys.fluent.core as pyfluent
+
+    TMP.mkdir(parents=True, exist_ok=True)
+    solver = pyfluent.launch_fluent(product_version="26.1.0", dimension=3, precision="double",
+                                    processor_count=4, mode="solver", ui_mode="gui", cwd=str(TMP))
+    try:
+        s = solver.settings
+        s.file.read_case_data(file_name=str(CASE))
+        pic = s.results.graphics.picture
+        pic.use_window_resolution = False
+        pic.x_resolution, pic.y_resolution = 1600, 1000
+        pic.driver_options.hardcopy_format = "png"
+        h = s.results.plot.histogram
+        # default x labels have 2 decimals, which repeats "0.99" on the orthogonal-quality axis
+        h.axes.x.number_format.format_type = "float"
+        h.axes.x.number_format.precision = 3
+        for field in HIST_FIELDS:
+            h.cell_function = field
+            h.zones = ["housing", "air"]
+            h.auto_range = True
+            h.num_divisions = 20
+            h.plot()
+            f = TMP / f"fluent_hist_{field}.png"
+            f.unlink(missing_ok=True)
+            pic.save_picture(file_name=str(f))
+            if f.exists():
+                shutil.copy2(f, OUT / f.name)
+                print("saved", f.name)
+            else:
+                print("NOT SAVED", f.name)
+    finally:
+        solver.exit()
+
+
 def parse_histograms():
     # blocks of "<n> elements below/between/above ..." lines, in HIST_FIELDS order; Fluent's auto range puts
     # the extreme cells in the "below min" / "above max" lines, so they are added to the first / last bin
@@ -97,6 +135,9 @@ def parse_histograms():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    if sys.argv[1:] != ["parse"]:
-        run_fluent()
-    parse_histograms()
+    if sys.argv[1:] == ["pictures"]:
+        fluent_pictures()
+    else:
+        if sys.argv[1:] != ["parse"]:
+            run_fluent()
+        parse_histograms()

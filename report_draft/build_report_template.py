@@ -544,9 +544,10 @@ figure([FIG / "D_campbell.png"], "Campbell diagram: excitation orders 2f_e and 4
                                    "candidates", width_cm=12)
 
 doc.add_heading("Appendix E. Mesh quality", level=2)
-figure([FIG / "F6c_fluent_mesh_quality.png"],
-       "Fluent mesh quality of the selected design (750,528 cells): orthogonal quality (min 0.98) and equiangle "
-       "skewness (max 0.057)", width_cm=14)
+figure([FIG / "mesh_quality" / "fluent_hist_orthogonal-quality.png",
+        FIG / "mesh_quality" / "fluent_hist_cell-equiangle-skew.png"],
+       "Fluent histograms of the selected-design mesh (750,528 cells; vertical axis: % of cells): "
+       "(a) orthogonal quality (min 0.98), (b) equiangle skewness (max 0.057)", cols=2)
 figure([ROOT / "Experiment_09_Workbench_Cyclic" / "images" / "wb_mesh_skewness.png",
         ROOT / "Experiment_09_Workbench_Cyclic" / "images" / "wb_mesh_element_quality.png"],
        "Workbench sector mesh of the selected design (16,005 nodes) coloured by (a) skewness (max 0.16) and "
