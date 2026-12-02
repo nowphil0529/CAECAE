@@ -5,6 +5,7 @@ real figures and filled tables, and red [PENDING] markers where data are still m
 
     python build_report_template.py      -> report_draft/MSDE327_Report_Template.docx
 """
+import csv
 from pathlib import Path
 
 from docx import Document
@@ -19,8 +20,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "MSDE327_Report_Template.docx"
 FIG = ROOT / "Report_Figures"
-E09 = ROOT / "Experiment_09_Workbench_Cyclic" / "images"
-E07 = ROOT / "Experiment_07_Thermal_Stress" / "images"
+E09 = E07 = FIG / "wb_clean"          # Mechanical images with the garbled date line removed (clean_wb_images.py)
+ALL27 = ROOT / "Experiment_09_Workbench_Cyclic" / "results" / "all27_summary.csv"
+wb27 = {}                               # (H, t, N) -> row, filled as the other laptop pushes P7 results
+if ALL27.exists():
+    with open(ALL27, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            wb27[(int(r["H"]), int(r["t"]), int(r["N"]))] = r
+
+
+def f27(h, t, n, digits=1):
+    r = wb27.get((h, t, n))
+    return f"{float(r['f_fin_Hz']):.{digits}f}" if r else "[PENDING: P7]"
 GREY, RED = RGBColor(0x59, 0x59, 0x59), RGBColor(0xC0, 0x00, 0x00)
 
 doc = Document()
@@ -358,7 +369,8 @@ pending("Update figure (b) with the Workbench 27-design frequencies after P7.")
 doc.add_heading("6. Conclusion", level=1)
 table(["Criterion", "Baseline H20·t2·N16", "Selected H30·t2·N24"],
       [["Max. temperature ≤ 80 °C", "99.6 °C ✗", "74.9 °C ✓"],
-       ["Lowest fin frequency ≥ 1040 Hz", "[PENDING: Workbench P7] (MAPDL 3841 Hz) ✓", "1776 Hz ✓"],
+       ["Lowest fin frequency ≥ 1040 Hz", (f27(20, 2, 16, 0) + " Hz ✓") if (20, 2, 16) in wb27
+        else "[PENDING: Workbench P7] (MAPDL 3841 Hz) ✓", "1776 Hz ✓"],
        ["Mass", "431 g", "647 g (+216 g)"],
        ["Thermal stress (static)", "—", "≈ 95 MPa, SF ≈ 2.9"]],
       "Final assessment", widths=[5, 5.5, 5.5])
@@ -427,15 +439,21 @@ table(["Design", "Mass [g]", "Max. temperature [°C]", "Design", "Mass [g]", "Ma
        ["H20·t2·N24", "517", "92.9", "H30·t1·N24", "452", "74.9"],
        ["", "", "", "H30·t3·N24", "841", "75.5"]],
       "Maximum housing temperature of the 13 CFD designs (ε = 0.1)", size=8)
-pending("Table: lowest fin natural frequency and mass of all 27 designs (Workbench cyclic sector, Experiment 09 P7).")
-table(["Design (t = 2 mm)", "Hand calc. [°C]", "CFD [°C]", "Fin", "Hand calc. [Hz]", "ANSYS [Hz]"],
-      [["H10·N8", "89.8", "152.3", "H30·t1", "907", "934.5"],
-       ["H10·N16", "71.7", "135.8", "H30·t2", "1813", "1776.4"],
-       ["H10·N24", "61.5", "129.3", "H30·t3", "2720", "2474.8"],
-       ["H20·N8", "71.7", "120.2", "H20·t1", "2040", "[PENDING: P7]"],
-       ["H20·N16", "54.9", "99.6", "H20·t2", "4080", "[PENDING: P7]"],
-       ["H20·N24", "47.0", "92.9", "H20·t3", "6120", "[PENDING: P7]"],
-       ["H30·N8", "61.5", "103.2", "H10·t2", "16320", "[PENDING: P7]"],
+rows27 = []
+for h in (10, 20, 30):
+    for n in (8, 16, 24):
+        rows27.append([str(h), str(n)] + [f27(h, t, n) for t in (1, 2, 3)])
+table(["H [mm]", "N", "t = 1 mm", "t = 2 mm", "t = 3 mm"], rows27,
+      "Lowest fin natural frequency [Hz] of all 27 designs (Workbench cyclic sector, no pre-stress); "
+      "below 1040 Hz only for H = 30 mm, t = 1 mm", size=8)
+table(["Design (t = 2 mm)", "Hand calc. [°C]", "CFD [°C]", "Fin (N = 24)", "Hand calc. [Hz]", "ANSYS [Hz]"],
+      [["H10·N8", "89.8", "152.3", "H30·t1", "907", f27(30, 1, 24)],
+       ["H10·N16", "71.7", "135.8", "H30·t2", "1813", f27(30, 2, 24)],
+       ["H10·N24", "61.5", "129.3", "H30·t3", "2720", f27(30, 3, 24)],
+       ["H20·N8", "71.7", "120.2", "H20·t1", "2040", f27(20, 1, 24)],
+       ["H20·N16", "54.9", "99.6", "H20·t2", "4080", f27(20, 2, 24)],
+       ["H20·N24", "47.0", "92.9", "H20·t3", "6120", f27(20, 3, 24)],
+       ["H30·N8", "61.5", "103.2", "H10·t2", "16320", f27(10, 2, 24)],
        ["H30·N16", "47.0", "82.9", "", "", ""],
        ["H30·N24", "40.8", "74.9", "", "", ""]],
       "Planning hand calculation vs analysis (temperature: T = 25 + 40/(15A); frequency: f = 816 t/H²)", size=8)
