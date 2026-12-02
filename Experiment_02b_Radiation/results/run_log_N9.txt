@@ -1,0 +1,5 @@
+=== 3D_H20_N9 dT = 32.6 K, start 2026-12-03 05:31:40
+no-radiation solve skipped (user request); eps 0.1 solved from the standard initialisation at T_amb
+walls: ['base_wall', 'fin_root', 'fin_interface', 'support_wall', 'fin_interface-shadow']
+internal emissivity after set-up: {'base_wall': 0.1, 'fin_root': 1.0, 'fin_interface': 0.1, 'support_wall': 0.1, 'fin_interface-shadow': 0.1}
+far boundary radiation settings: {'far_r': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}", 'far_z': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}"}
