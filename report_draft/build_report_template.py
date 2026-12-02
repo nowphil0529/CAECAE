@@ -360,9 +360,9 @@ table(["Analysis", "Model", "Element / size", "Boundary conditions", "Mesh conve
         "1768 W/m²; adiabatic ends; outlet r 0.45 m; ε 0.1", "0.32 M → 0.71 M cells: ΔT_rise 1.1 % (≈ 1 K)"],
        ["Modal (Workbench)", "1/24 cyclic, HI 0–12", "SOLID186, 1.25 mm, 16,005 nodes",
         "Wall ends fixed, fin ends free", "4,497 / 16,005 / 53,201 nodes: 1785.4 / 1776.4 / 1766.4 Hz"],
-       ["Static (Workbench)", "360° (or 1/24 cyclic)", "SOLID186, ≈ 2 mm, 125,904 nodes",
+       ["Static (Workbench)", "1/24 cyclic", "SOLID186, 1.25 mm, 16,005 nodes",
         "74.86 °C uniform, ref. 25 °C; wall ends fixed",
-        "[PENDING: Workbench mesh study — provisional MAPDL: mid-wall 0.3 %]"]],
+        "4,497 / 16,005 / 53,201 nodes: mid-wall 95.97 / 95.74 / 95.61 MPa (−0.24 %, −0.14 %)"]],
       "Analysis models and mesh convergence", widths=[2.6, 2.6, 3.4, 4, 4])
 doc.add_heading("4.5 FE model validation", level=2)
 text("4.5", ["Three steps, each against a different reference.",
@@ -376,8 +376,8 @@ table(["Step", "Checked", "Reference", "Result"],
         "Optimum N = 36 reproduced; heat rate 9–33 % low"],
        ["", "2D section model", "same (N 18, ΔT 32.4 K)", "2D −75 %, 3D −14 % → 3D required"],
        ["(3) Symmetry", "Cyclic sector, H30·t2·N24", "Workbench 360° model", "1776.4 vs 1777.3 Hz (−0.05 %)"],
-       ["(Static)", "Thermal-stress set-up", "Unfinned tube, σ = −EαΔT",
-        "[PENDING: Workbench check — provisional MAPDL 0.000 %]"]],
+       ["(Static)", "Thermal-stress set-up, unfinned tube", "σ_z = −EαΔT, u_r = (1+ν)αΔT·r",
+        "−81.074 MPa and 56.340 μm: 0.000 %"]],
       "FE model validation (curve and all 15 cases in Appendix B)", widths=[2.2, 4.4, 4, 5.8])
 
 # ================= 5 Results
@@ -417,14 +417,17 @@ table(["Design", "Max. temperature [°C]", "Lowest fin frequency [Hz]", "Mass [g
 figure([FIG / "F9_decision_map.png"], "Mass vs maximum temperature of the 13 CFD designs, by result", width_cm=10.5)
 doc.add_heading("5.4 Static structural analysis (thermal stress)", level=2)
 text("5.4", ["Uniform 74.86 °C, both wall ends fixed: the most restrictive case.",
-       "Mid-wall von Mises ≈ 95 MPa → yield 276 MPa → safety factor ≈ 2.9; inner radius grows ≈ 66 μm at mid-length.",
+       "Mid-wall von Mises 95.7 MPa → yield 276 MPa → safety factor ≈ 2.9; inner radius grows 65.6 μm at mid-length; "
+       "fin mid-length 77.4 MPa.",
+       "Mesh study: mid-wall 96.0 → 95.7 → 95.6 MPa (converges); edge corner 243.6 → 301.5 → 344.1 MPa (keeps growing).",
        "Peak at the wall-end / fin-end corner grows with mesh refinement → stress singularity, not used; "
        "a fillet would remove it.",
        "Pre-stress effect on the fin frequency: +0.07 % (1777.35 → 1778.61 Hz, Workbench 360°)."])
-figure([E07 / "wb_equivalent_stress.png", E07 / "wb_total_deformation.png"],
-       "Workbench static structural results of H30·t2·N24: (a) von Mises stress, (b) total deformation", cols=2)
-pending("Mesh study of the static model in Workbench (mid-wall converges, corner keeps growing). "
-        "Provisional MAPDL figure: Experiment_07_Thermal_Stress/images/mesh_peak_vs_mid.png (343 → 375 MPa, 96 → 95 MPa).")
+figure([ROOT / "Experiment_09_Workbench_Cyclic" / "images" / "wb_static_sector_seqv.png",
+        FIG / "F10c_static_mesh_study.png"],
+       "Static structural analysis of H30·t2·N24 at 74.86 °C: (a) von Mises stress, sector expanded to 360°, "
+       "(b) mesh study — mid-wall stress converges, edge-corner peak keeps growing (stress singularity)",
+       width_cm=15, cols=2)
 doc.add_heading("5.5 Discussion", level=2)
 text("5.5", ["Hand calculation vs analysis (figure): temperature rise underestimated 2–3 × (H30·N24: 40.8 vs 74.9 °C) "
        "because h was fixed; fin frequency within ±3 % for thin tall fins, overestimated for thick short fins.",
@@ -444,7 +447,7 @@ table(["Criterion", "Baseline H20·t2·N16", "Selected H30·t2·N24"],
        ["Lowest fin frequency ≥ 1040 Hz", (f27(20, 2, 16, 0) + " Hz ✓") if (20, 2, 16) in wb27
         else "[PENDING: Workbench P7] (MAPDL 3841 Hz) ✓", "1776 Hz ✓"],
        ["Mass", "431 g", "647 g (+216 g)"],
-       ["Thermal stress (static)", "—", "≈ 95 MPa, SF ≈ 2.9"]],
+       ["Thermal stress (static)", "—", "95.7 MPa, SF ≈ 2.9"]],
       "Final assessment", widths=[5, 5.5, 5.5])
 text("6", ["Five numbered conclusions: validated model; H > N ≫ t for temperature; f ∝ t/H²; H30·t2·N24 is the "
        "lightest design meeting both criteria and withstands the thermal stress; h = 15 assumption 2.5 × optimistic.",

@@ -290,7 +290,34 @@ def fig_symmetry():
     plt.close(fig)
 
 
+# ---- F10(c): static mesh study, Workbench cyclic sector (Experiment 09 P8-1): mid-wall converges, corner does not
+def fig_static_mesh():
+    src = WB27.parent / "static_mesh_study.csv"
+    if not src.exists():
+        return
+    r = rows(src)
+    nodes = [int(x["nodes"]) for x in r]
+    fig, ax = plt.subplots(figsize=(5.6, 3.6))
+    for key, label, c, m in (("seqv_max_MPa", "Edge corner (maximum)", "C3", "s"),
+                             ("seqv_wall_mid_max_MPa", "Wall at mid-length", "C0", "o")):
+        y = [float(x[key]) for x in r]
+        ax.plot(nodes, y, m + "-", color=c, label=label)
+        for xi, yi in zip(nodes, y):
+            ax.annotate(f"{yi:.1f}", (xi, yi), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.5)
+    ax.set_xscale("log")
+    ax.set_xticks(nodes)
+    ax.set_xticklabels([f"{n:,}\n({x['element_size_mm']} mm)" for n, x in zip(nodes, r)])
+    ax.minorticks_off()
+    ax.set_xlabel("Nodes per sector (in-plane element size)")
+    ax.set_ylabel("von Mises stress [MPa]")
+    ax.set_ylim(0, 400)
+    ax.legend(fontsize=8.5, loc="center right")
+    fig.savefig(HERE / "F10c_static_mesh_study.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_static_mesh()
     fig_section()
     fig_symmetry()
     fig_flow()
