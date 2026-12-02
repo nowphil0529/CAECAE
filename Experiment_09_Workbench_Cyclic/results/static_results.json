@@ -1,0 +1,190 @@
+{
+  "H30_t2_N24": {
+    "levels": {
+      "coarse": {
+        "thickness_div": 2, 
+        "elements": 760, 
+        "element_size_mm": 2.5, 
+        "wall_radial_div": 2, 
+        "axial_div": 20, 
+        "nodes": 4497, 
+        "solver_warnings": [
+          "Element shape checking is currently inactive.  Issue SHPP,ON or"
+        ], 
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\p8\\exp09_static_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "apdl": {
+          "seqv_max_MPa": 243.54916, 
+          "seqv_wall_mid_max_MPa": 95.967489, 
+          "seqv_max_x_mm": 39.872253, 
+          "seqv_max_z_mm": 100.0, 
+          "seqv_corner_max_MPa": 186.89308, 
+          "sr_absmax_MPa": -168.02032, 
+          "sz_absmax_MPa": -318.79956, 
+          "solver_nodes": 8994.0, 
+          "seqv_fin_mid_max_MPa": 72.755035, 
+          "ur_bore_mid_mm": 0.065569415000000006, 
+          "sz_min_MPa": -318.79956, 
+          "seqv_fin_mid_r41_max_MPa": 72.755035, 
+          "uz_end_max_mm": 0.077714092999999998, 
+          "seqv_max_y_mm": -3.1942901, 
+          "sh_absmax_MPa": -243.07665
+        }, 
+        "mechanical": {
+          "sr": {
+            "min": -168.02032108022908, 
+            "max": 66.420062853447789, 
+            "unit": "MPa"
+          }, 
+          "seqv": {
+            "min": 0.34450103458266951, 
+            "max": 243.5491623380899, 
+            "unit": "MPa"
+          }, 
+          "sz": {
+            "min": -318.799560546875, 
+            "max": 62.516374588012695, 
+            "unit": "MPa"
+          }, 
+          "usum": {
+            "min": 0.0, 
+            "max": 0.11112788117294092, 
+            "unit": "mm"
+          }, 
+          "ur": {
+            "min": 0.0, 
+            "max": 0.11112640932432759, 
+            "unit": "mm"
+          }, 
+          "sh": {
+            "min": -243.07665200458578, 
+            "max": 23.743805319066119, 
+            "unit": "MPa"
+          }
+        }
+      }, 
+      "base": {
+        "thickness_div": 2, 
+        "elements": 2800, 
+        "element_size_mm": 1.25, 
+        "wall_radial_div": 2, 
+        "axial_div": 40, 
+        "nodes": 16005, 
+        "solver_warnings": [
+          "Element shape checking is currently inactive.  Issue SHPP,ON or"
+        ], 
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\p8\\exp09_static_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "apdl": {
+          "seqv_max_MPa": 301.47537, 
+          "seqv_wall_mid_max_MPa": 95.741075, 
+          "seqv_max_x_mm": 39.949957, 
+          "seqv_max_z_mm": 100.0, 
+          "seqv_corner_max_MPa": 202.91627, 
+          "sr_absmax_MPa": -235.01244, 
+          "sz_absmax_MPa": -364.43877, 
+          "solver_nodes": 32010.0, 
+          "seqv_fin_mid_max_MPa": 77.400998, 
+          "ur_bore_mid_mm": 0.065570764000000004, 
+          "sz_min_MPa": -364.43877, 
+          "seqv_fin_mid_r41_max_MPa": 77.400998, 
+          "uz_end_max_mm": 0.077691458000000005, 
+          "seqv_max_y_mm": -2.0002481, 
+          "sh_absmax_MPa": -283.53812
+        }, 
+        "mechanical": {
+          "sr": {
+            "min": -235.01243546305869, 
+            "max": 76.018864768205646, 
+            "unit": "MPa"
+          }, 
+          "seqv": {
+            "min": 0.09203583638221341, 
+            "max": 301.47537177765264, 
+            "unit": "MPa"
+          }, 
+          "sz": {
+            "min": -364.43877156575519, 
+            "max": 58.094719886779785, 
+            "unit": "MPa"
+          }, 
+          "usum": {
+            "min": 0.0, 
+            "max": 0.11111857051421106, 
+            "unit": "mm"
+          }, 
+          "ur": {
+            "min": -0.0013123782716258539, 
+            "max": 0.11111709625555884, 
+            "unit": "mm"
+          }, 
+          "sh": {
+            "min": -283.53812247597011, 
+            "max": 35.305261611941617, 
+            "unit": "MPa"
+          }
+        }
+      }, 
+      "fine": {
+        "thickness_div": 4, 
+        "elements": 10880, 
+        "element_size_mm": 0.625, 
+        "wall_radial_div": 4, 
+        "axial_div": 40, 
+        "nodes": 53201, 
+        "solver_warnings": [
+          "Element shape checking is currently inactive.  Issue SHPP,ON or", 
+          "The Distributed Sparse Matrix Solver is running in out-of-core memory"
+        ], 
+        "solver_working_dir": "C:\\cfdwork\\fin-housing-cae\\Experiment_09_Workbench_Cyclic\\wb_project\\p8\\exp09_static_H30_t2_N24_files\\dp0\\SYS\\MECH\\", 
+        "apdl": {
+          "seqv_max_MPa": 344.14952, 
+          "seqv_wall_mid_max_MPa": 95.610926, 
+          "seqv_max_x_mm": 39.968642, 
+          "seqv_max_z_mm": 100.0, 
+          "seqv_corner_max_MPa": 279.03825, 
+          "sr_absmax_MPa": -225.96831, 
+          "sz_absmax_MPa": -456.15122, 
+          "solver_nodes": 106402.0, 
+          "seqv_fin_mid_max_MPa": 79.563017, 
+          "ur_bore_mid_mm": 0.065544417999999993, 
+          "sz_min_MPa": -456.15122, 
+          "seqv_fin_mid_r41_max_MPa": 76.612311, 
+          "uz_end_max_mm": 0.077647069999999999, 
+          "seqv_max_y_mm": -1.5835683, 
+          "sh_absmax_MPa": -314.8194
+        }, 
+        "mechanical": {
+          "sr": {
+            "min": -225.96830579928414, 
+            "max": 75.754569748119991, 
+            "unit": "MPa"
+          }, 
+          "seqv": {
+            "min": 0.038010670223723002, 
+            "max": 344.14952456243259, 
+            "unit": "MPa"
+          }, 
+          "sz": {
+            "min": -456.15122477213544, 
+            "max": 54.219779968261719, 
+            "unit": "MPa"
+          }, 
+          "usum": {
+            "min": 0.0, 
+            "max": 0.11109446720615436, 
+            "unit": "mm"
+          }, 
+          "ur": {
+            "min": -0.001293184936024487, 
+            "max": 0.11109299764787231, 
+            "unit": "mm"
+          }, 
+          "sh": {
+            "min": -314.81940341376594, 
+            "max": 41.110573226562337, 
+            "unit": "MPa"
+          }
+        }
+      }
+    }
+  }
+}

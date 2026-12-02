@@ -1,0 +1,4 @@
+level,element_size_mm,axial_div,fin_thickness_div,nodes,elements,seqv_wall_mid_max_MPa,seqv_fin_mid_max_MPa,seqv_fin_mid_r41_max_MPa,seqv_max_MPa,seqv_max_at_r_mm,seqv_max_at_z_mm,seqv_corner_fin_width_max_MPa,ur_bore_mid_um,uz_end_max_um,mech_seqv_max_MPa
+coarse,2.5,20,2,4497,760,95.97,72.76,72.76,243.55,40.000,100.0,186.89,65.57,77.71,243.55
+base,1.25,40,2,16005,2800,95.74,77.40,77.40,301.48,40.000,100.0,202.92,65.57,77.69,301.48
+fine,0.625,40,4,53201,10880,95.61,79.56,76.61,344.15,40.000,100.0,279.04,65.54,77.65,344.15

@@ -74,6 +74,7 @@ $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp'
 
 | 문제 | 해결 |
 |---|---|
+| 한국어 Windows에서 그림 위 날짜의 "오후"가 □□로 깨짐 | 내보내기 전에 `ExtAPI.Graphics.GlobalLegendSettings.ShowDateAndTime = False` (실험 09 P8) |
 | 이미지 내보내기 오류 | 사용자 지정 해상도로 저장하려면 `CurrentGraphicsDisplay = False`가 필요합니다 |
 | 계산 뒤 "An unknown error occurred during solution", 상태가 "Solve Required" | 솔버 출력이 RUN COMPLETED이고 결과 파일이 있으면 정상입니다. 결과는 Mechanical에서 정상으로 읽힙니다 |
 | 강제 종료 뒤 프로젝트가 안 열림 | 프로젝트 폴더의 `.lock` 파일을 지웁니다 |

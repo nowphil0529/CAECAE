@@ -31,7 +31,8 @@ else:
     H_MM = float(System.Environment.GetEnvironmentVariable("EXP09_H") or "30")
     T_MM = float(System.Environment.GetEnvironmentVariable("EXP09_T") or "2")
     NF = int(System.Environment.GetEnvironmentVariable("EXP09_N") or "24")
-TAG = u"H%g_t%g_N%d" % (H_MM, T_MM, NF)
+NOFIN = H_MM <= 0               # P8-2: H = 0 -> plain tube sector without a fin (tag tube_N<n>)
+TAG = (u"tube_N%d" % NF) if NOFIN else (u"H%g_t%g_N%d" % (H_MM, T_MM, NF))
 OUT = BASE + u"\\geometry\\sector_" + TAG + u".scdoc"
 LOG = BASE + u"\\logs\\sc_geometry_log.txt"
 
@@ -61,15 +62,16 @@ def build():
     log(u"wall sector ok, faces %d, volume %.6e m3" % (body.Faces.Count, body.Volume))
 
     # fin on theta = 0
-    r0 = (RIN + ROUT) / 2
-    w = ROUT + HF - r0
-    fin = Body.ExtrudeProfile(RectangleProfile(plane, w, TF, PointUV.Create(r0 + w / 2, 0), 0), L)
-    body.Unite(List[Body]([fin]))
-    log(u"fin united, faces %d" % body.Faces.Count)
+    if not NOFIN:
+        r0 = (RIN + ROUT) / 2
+        w = ROUT + HF - r0
+        fin = Body.ExtrudeProfile(RectangleProfile(plane, w, TF, PointUV.Create(r0 + w / 2, 0), 0), L)
+        body.Unite(List[Body]([fin]))
+        log(u"fin united, faces %d" % body.Faces.Count)
 
     # fin-root arc on the two end faces
     d = math.asin(TF / 2 / ROUT)
-    for z in (0.0, L):
+    for z in (() if NOFIN else (0.0, L)):
         circ = Circle.Create(Frame.Create(Point.Create(0, 0, z), Direction.DirX, Direction.DirY), ROUT)
         arc = CurveSegment.Create(circ, Interval.Create(-d, d))
         end = [f for f in body.Faces if isinstance(f.Geometry, Plane)
@@ -82,6 +84,8 @@ def build():
     log(u"faces %d, edges %d, volume %.6e m3" % (body.Faces.Count, body.Edges.Count, vol))
     log(u"mass check: sector %.3f g, x %d = %.2f g (target for t2: 646.7 g)" % (vol * DENS * 1e3, NF,
                                                                                 vol * DENS * 1e3 * NF))
+    if NOFIN:
+        log(u"tube check: sector volume %.6e m3, analytic %.6e m3" % (vol, math.pi * (ROUT ** 2 - RIN ** 2) * L / NF))
     DocumentSave.Execute(OUT, ExportOptions.Create())
     DocumentSave.Execute(OUT.replace(u".scdoc", u".stp"), ExportOptions.Create())
     log(u"saved %s" % OUT)
