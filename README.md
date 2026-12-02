@@ -1,4 +1,4 @@
-# 모터 하우징 방열핀 열해석·모달 해석 (ANSYS)
+﻿# 모터 하우징 방열핀 열해석·모달 해석 (ANSYS)
 
 모터·액추에이터용 알루미늄 하우징에 붙는 **방열핀의 높이 H, 두께 t, 개수 N**이 하우징 온도, 고유진동수, 무게에 어떤 영향을 주는지 ANSYS로 분석하고 설계를 고른 대학 CAE 프로젝트입니다.
 
@@ -59,7 +59,7 @@
 | [Experiment_01](Experiment_01/) | 단일 핀 정상상태 열해석, 메시 수렴, 1D 이론 비교 | MAPDL 배치 |
 | [Experiment_01_Workbench](Experiment_01_Workbench/) | 같은 핀을 SpaceClaim → Mechanical로 | Workbench |
 | [Experiment_02_Kim2013](Experiment_02_Kim2013/) | 핀 달린 수평 원통 자연대류 실험(논문) 재현 | Fluent (PyFluent) |
-| [Experiment_02b_Radiation](Experiment_02b_Radiation/) | 02에 표면 복사(방사율 0.1)만 추가해 다시 비교 (H20, ΔT≈32 K, N 9~72) — **진행 중**, 진행표는 폴더 README | Fluent (PyFluent) |
+| [Experiment_02b_Radiation](Experiment_02b_Radiation/) | 02에 표면 복사(방사율 0.1)만 추가해 다시 비교 (H20, ΔT≈32 K, N 9~72) — **일시 중단** (N 18·36·72 완료, N 9 중단, N 12 미실행), 진행표는 폴더 README | Fluent (PyFluent) |
 | [Experiment_03_Baseline_Housing](Experiment_03_Baseline_Housing/) | 기준 하우징 온도, 복사 영향, h 가정 검토 | Fluent |
 | [Experiment_04_Design_Study](Experiment_04_Design_Study/) | H·t·N 11개 설계 온도 비교 | Fluent |
 | [Experiment_05_Modal](Experiment_05_Modal/) | 27개 설계 모달, 예응력 모달, 최종 설계 선정 | MAPDL 배치 |
