@@ -1,0 +1,118 @@
+{
+  "P1_0.625": {
+    "apdl_exp09": {
+      "seqv_corner_max_MPa": 279.03825, 
+      "seqv_fin_mid_max_MPa": 79.563017, 
+      "seqv_fin_mid_r41_max_MPa": 76.612311, 
+      "seqv_max_MPa": 344.14952, 
+      "seqv_max_x_mm": 39.968642, 
+      "seqv_max_y_mm": -1.5835683, 
+      "seqv_max_z_mm": 100.0, 
+      "seqv_wall_mid_max_MPa": 95.610926, 
+      "sh_absmax_MPa": -314.8194, 
+      "solver_nodes": 106402.0, 
+      "sr_absmax_MPa": -225.96831, 
+      "sz_absmax_MPa": -456.15122, 
+      "sz_min_MPa": -456.15122, 
+      "ur_bore_mid_mm": 0.065544417999999993, 
+      "uz_end_max_mm": 0.077647069999999999
+    }, 
+    "axial_div": 40, 
+    "dump_dir": "C:\\Users\\ASUS\\Desktop\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\A\\dumps\\P1_0.625", 
+    "element_size_mm": 0.625, 
+    "element_types": {
+      "kHex20": 10880
+    }, 
+    "elements": 10880, 
+    "mechanical": {
+      "seqv": {
+        "max": 344.14952456243259, 
+        "min": 0.038010670223723002, 
+        "unit": "MPa"
+      }, 
+      "seqv_unavg": {
+        "max": 435.07381607685653, 
+        "min": 0.030999913749828519, 
+        "unit": "MPa"
+      }, 
+      "structural_error": {
+        "max": 0.21658067743544918, 
+        "min": 1.1942238634543606e-12, 
+        "unit": "mJ"
+      }, 
+      "usum": {
+        "max": 0.11109446720615436, 
+        "min": 0.0, 
+        "unit": "mm"
+      }
+    }, 
+    "mesh_method": "MultiZone", 
+    "nodes": 53201, 
+    "solver_warnings": [
+      "Element shape checking is currently inactive.  Issue SHPP,ON or", 
+      "Some entities requested in the *VGET were undefined."
+    ], 
+    "sphere_element_size_mm": null, 
+    "sphere_radius_mm": null, 
+    "thickness_div": 4, 
+    "wall_radial_div": 4
+  }, 
+  "P1_1.25": {
+    "apdl_exp09": {
+      "seqv_corner_max_MPa": 202.91627, 
+      "seqv_fin_mid_max_MPa": 77.400998, 
+      "seqv_fin_mid_r41_max_MPa": 77.400998, 
+      "seqv_max_MPa": 301.47537, 
+      "seqv_max_x_mm": 39.949957, 
+      "seqv_max_y_mm": -2.0002481, 
+      "seqv_max_z_mm": 100.0, 
+      "seqv_wall_mid_max_MPa": 95.741075, 
+      "sh_absmax_MPa": -283.53812, 
+      "solver_nodes": 32010.0, 
+      "sr_absmax_MPa": -235.01244, 
+      "sz_absmax_MPa": -364.43877, 
+      "sz_min_MPa": -364.43877, 
+      "ur_bore_mid_mm": 0.065570764000000004, 
+      "uz_end_max_mm": 0.077691458000000005
+    }, 
+    "axial_div": 40, 
+    "dump_dir": "C:\\Users\\ASUS\\Desktop\\fin-housing-cae\\Experiment_10_Stress_Concentration\\wb_project\\A\\dumps\\P1_1.25", 
+    "element_size_mm": 1.25, 
+    "element_types": {
+      "kHex20": 2800
+    }, 
+    "elements": 2800, 
+    "mechanical": {
+      "seqv": {
+        "max": 301.47537177765264, 
+        "min": 0.09203583638221341, 
+        "unit": "MPa"
+      }, 
+      "seqv_unavg": {
+        "max": 352.33102546843793, 
+        "min": 0.09203583638221341, 
+        "unit": "MPa"
+      }, 
+      "structural_error": {
+        "max": 0.59217063197731123, 
+        "min": 9.8461277417083505e-12, 
+        "unit": "mJ"
+      }, 
+      "usum": {
+        "max": 0.11111857051421106, 
+        "min": 0.0, 
+        "unit": "mm"
+      }
+    }, 
+    "mesh_method": "MultiZone", 
+    "nodes": 16005, 
+    "solver_warnings": [
+      "Element shape checking is currently inactive.  Issue SHPP,ON or", 
+      "Some entities requested in the *VGET were undefined."
+    ], 
+    "sphere_element_size_mm": null, 
+    "sphere_radius_mm": null, 
+    "thickness_div": 2, 
+    "wall_radial_div": 2
+  }
+}

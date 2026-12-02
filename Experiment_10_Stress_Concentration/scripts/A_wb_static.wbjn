@@ -1,0 +1,81 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 10 laptop A (P1, P2): static thermal stress of one cyclic sector of
+# H30_t2_N24 without fillet (geometry of Experiment 09). Copied from Experiment_09 wb_static_exp09.wbjn.
+# Environment variables (set by A_run.ps1):
+#   EXP10A_RUN       P1 or P2 (log / project name)
+#   EXP10A_CASES     comma list of cases (A_mech_static.py CASE_DEF; the last one stays in the project)
+#   EXP10A_IMAGES    1 = export images (default 1)
+#   EXP10A_SPHERE_R  P2 sphere of influence radius in mm (default 3)
+#   EXP10A_METHOD    multizone (default) or tet
+# Run:  RunWB2.exe -I -X -R A_wb_static.wbjn   (A_run.ps1)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE09 = ROOT + u"\\Experiment_09_Workbench_Cyclic"
+BASE = ROOT + u"\\Experiment_10_Stress_Concentration"
+TAG = "H30_t2_N24"
+RUN = System.Environment.GetEnvironmentVariable("EXP10A_RUN") or "P1"
+CASES = (System.Environment.GetEnvironmentVariable("EXP10A_CASES") or "P1_0.625,P1_1.25").split(",")
+IMAGES = (System.Environment.GetEnvironmentVariable("EXP10A_IMAGES") or "1") == "1"
+SPHERE_R = float(System.Environment.GetEnvironmentVariable("EXP10A_SPHERE_R") or "3")
+METHOD = System.Environment.GetEnvironmentVariable("EXP10A_METHOD") or "multizone"
+PROJDIR = BASE + u"\\wb_project\\A"
+DUMPDIR = PROJDIR + u"\\dumps"
+LOGFILE = BASE + u"\\logs\\A_wb_static_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s  run %s  cases %s  images %s  sphere r %g  method %s"
+        % (System.DateTime.Now, RUN, CASES, IMAGES, SPHERE_R, METHOD))
+    system1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+    system1.DisplayText = "Exp10 A %s thermal stress %s" % (RUN, TAG)
+
+    ed = system1.GetContainer(ComponentName="Engineering Data")
+    matl = ed.CreateMaterial(Name="Al6061_T6")
+    p = matl.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = matl.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                            Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    p = matl.CreateProperty(Name="Coefficient of Thermal Expansion", Definition="Secant", Behavior="Isotropic",
+                            Qualifiers={"Definition": "Secant", "Behavior": "Isotropic"})
+    p.SetData(SheetName="Coefficient of Thermal Expansion",
+              SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"},
+              Variables=["Coefficient of Thermal Expansion"], Values=[["2.36E-05 [C^-1]"]])
+    log(u"material created (E, nu, rho, alpha secant)")
+
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.SetFile(FilePath=BASE09 + u"\\geometry\\sector_" + TAG + u".stp")
+    System.IO.Directory.CreateDirectory(PROJDIR)
+    System.IO.Directory.CreateDirectory(DUMPDIR)
+    Save(FilePath=PROJDIR + u"\\exp10_A_" + RUN + u".wbpj", Overwrite=True)
+
+    system1.GetComponent(Name="Model").Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\A_mech_static.py", System.Text.Encoding.UTF8)
+    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nDUMPDIR = u"%s"\nRUNTAG = u"%s"\nCASES = %s\nDO_IMAGES = %s\n'
+            u'SPHERE_R = %g\nMESH_METHOD = "%s"\n'
+            % (q(BASE + u"\\results"), q(BASE + u"\\images"), q(DUMPDIR), RUN,
+               u"[" + u",".join([u'"%s"' % c.strip() for c in CASES]) + u"]", u"True" if IMAGES else u"False",
+               SPHERE_R, METHOD))
+    model1.SendCommand(Language="Python", Command=head + script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())
