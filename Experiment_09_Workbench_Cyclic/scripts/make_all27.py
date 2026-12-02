@@ -47,6 +47,28 @@ with open(os.path.join(RES, "all27_summary.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=cols)
     w.writeheader()
     w.writerows(rows)
+# lowest frequency per harmonic index, Workbench vs MAPDL (Experiment 05 results/cases/<design>_modes.csv):
+# a constant offset over all harmonic indices points at the in-plane mesh, not at the cyclic coupling
+with open(os.path.join(RES, "all27_hi_vs_mapdl.csv"), "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["design", "harmonic_index", "wb_lowest_Hz", "wb_type", "mapdl_lowest_Hz", "mapdl_type", "diff_pct"])
+    for r in rows:
+        tag = r["design"]
+        m = {}
+        for x in csv.DictReader(open(os.path.join(ROOT, "Experiment_05_Modal", "results", "cases",
+                                                  tag + "_modes.csv"))):
+            hi = int(float(x["harmonic_index"]))
+            if hi not in m or float(x["freq_Hz"]) < m[hi][0]:
+                m[hi] = (float(x["freq_Hz"]), x["type"])
+        wbm = {}
+        for x in wb[tag]["levels"]["base"]["modes"]:
+            hi = x["harmonic_index"]
+            if hi not in wbm or x["freq_Hz"] < wbm[hi][0]:
+                wbm[hi] = (x["freq_Hz"], x["type"])
+        for hi in sorted(m):
+            w.writerow([tag, hi, "%.2f" % wbm[hi][0], wbm[hi][1], "%.2f" % m[hi][0], m[hi][1],
+                        "%.3f" % ((wbm[hi][0] / m[hi][0] - 1) * 100)])
+
 for r in rows:
     print("%-11s nodes %6d  fin %9s Hz (MAPDL %8s, %7s %%)  lowest %9s %-7s  mass %7s g" % (
         r["design"], r["nodes"], r["f_fin_Hz"], r["mapdl_f_fin_Hz"], r["diff_pct"], r["f_lowest_Hz"],

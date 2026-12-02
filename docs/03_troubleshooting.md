@@ -86,6 +86,7 @@ $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp'
 | 조각 모델에서 "가장 큰 끝면 = 벽" 규칙이 틀림 | 1/24 조각은 핀 끝면(60 mm²)이 벽 끝면(40 mm²)보다 크다. **면 중심 반지름**(< 40 mm = 벽)으로 고른다(실험 09) |
 | `expected CoordinateSystemTypeEnum, got CoordinateSystemType` | 좌표계 종류는 `CoordinateSystemTypeEnum.Cylindrical`로 넣는다 |
 | 순환 대칭 API | `model.AddSymmetry().AddCyclicRegion()` → `LowBoundaryLocation`, `HighBoundaryLocation`, `CoordinateSystem`(원통, z축). 조화 지수: `AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual`, `MinimumHarmonicIndex`, `MaximumHarmonicIndex`, `HarmonicIndexInterval`. 결과: `DeformationResult.HarmonicIndex`, `CyclicMode` |
+| 순환 대칭에서 핀 모드/몸통 모드 구분 | 같은 APDL 명령 조각 안에서 `CSYS,1` → `NSEL,S,LOC,X,(핀 끝 반지름),…` → `NSORT,U,SUM,0,1` → `*GET,…,SORT,0,MAX`로 핀 끝/벽 최대 변위 비를 모드마다 계산(실험 09 P7, 비 ≥ 3 = 핀 모드) |
 | 순환 대칭 전체 진동수 목록 | Solution에 APDL 명령 조각(`AddCommandSnippet`)을 넣어 `SET,조화지수+1,모드` 순서로 `*VWRITE` (실험 05와 같은 방식, `mech_exp09.py`) |
 
 ---

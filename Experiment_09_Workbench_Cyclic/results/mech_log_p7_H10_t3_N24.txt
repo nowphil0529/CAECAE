@@ -1,0 +1,28 @@
+tag H10_t3_N24, levels ['base'], images False
+body: sector_H10_t3_N24|Sector, faces 13, edges 29, CAD volume 7008.8598122275289 [mm mm mm], CAD mass 0.018923921493014327 [kg]
+zmax 100 -> length unit factor 1 (1 = mm)
+  end face z=0: id 45, centroid r 44.99 mm, area 30.08
+  end face z=0: id 47, centroid r 37.89 mm, area 40.00
+  end face z=100: id 44, centroid r 37.89 mm, area 40.00
+  end face z=100: id 48, centroid r 44.99 mm, area 30.08
+wall end faces [47, 44], fin end faces [45, 48]
+low face 51, high face 52
+cylindrical CS origin (0 [mm], 0 [mm], 0 [mm])
+API used: model.AddSymmetry().AddCyclicRegion(); LowBoundaryLocation / HighBoundaryLocation / CoordinateSystem
+fin thickness from geometry 3.000 mm; edge groups: axial 9, thickness 2, wall radial 4
+API used: AnalysisSettings.HarmonicIndexRange = CyclicHarmonicIndex.Manual, Minimum/MaximumHarmonicIndex, HarmonicIndexInterval; MaximumModesToFind = 6
+[base] size 1.25 mm, axial 40, thickness 2, wall 2 -> nodes 7941, elements 1360
+[base] solving ...
+[base] solve status: Done
+[base] 78 frequencies read from C:\cfdwork\fin-housing-cae\Experiment_09_Workbench_Cyclic\wb_project\p7\exp09_H10_t3_N24_files\dp0\SYS\MECH\exp09_modes.csv
+[base] fin modes (tip/wall ratio >= 3, tip nodes r > 49 mm): 57 of 78; lowest fin mode (6, 1, 14279.811619, 3.2919)
+[base] solver TOTAL MASS 3.7704e-05 t = 2 sectors -> 360 deg mass 452.45 g
+[base] solver warning: Element shape checking is currently inactive.  Issue SHPP,ON or
+[base] solve.out RUN COMPLETED: True
+[base] used DeformationResult.HarmonicIndex + CyclicMode
+[base] Mechanical Total Deformation HI 2 mode 1: 7029.37482412 Hz (APDL list 7029.375 Hz)
+[base] results written
+message [Error]: Invalid "Geometry"
+message [Info]: Warning: Possibly the hard sizing on edge(s) lying on periodic low surfaces cannot be held. Please set hard sizing on corresponding high surface edge(s) if not done already.
+message [Info]: When you change the Color Theme, Mechanical automatically uses the background color of the selected theme. To use the background colors specified in Workbench, set the Use Color Theme in Geometry Window preference to No.
+DONE
