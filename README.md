@@ -37,7 +37,7 @@
 
 ## 실험 흐름
 
-검증 단계(01~02)에서 해석 방법을 확인한 뒤, 같은 방법으로 설계 연구(03~08)를 진행했습니다.
+검증 단계(01~02)에서 해석 방법을 확인한 뒤, 같은 방법으로 설계 연구(03~08)를 진행했습니다. 09에서는 MAPDL로 했던 구조·모달 해석을 Workbench로 모두 다시 풀어 결과가 같은지 확인했습니다.
 
 ```
 [검증]  01 단일 핀 열해석 ── MAPDL 결과를 1D 핀 이론과 비교 (0.004% 일치)
@@ -50,6 +50,8 @@
         06 Workbench 모달 ── 추천안 360° 전체 모델로 교차 확인 (0.2% 일치)
         07 열응력 ────────── 추천안 열응력·열변형, 예응력 모달
         08 민감도 ────────── 두께 추정값 해소, 발열·주위 온도 민감도
+[재확인] 09 Workbench 순환 대칭 ─ 27개 설계 모달 + 추천안 열응력을 Workbench로 재해석
+                            (모달 MAPDL 대비 0.15~0.74%, 벽 중앙 응력 +0.1%, 원통 이론 0.000%)
 ```
 
 | 폴더 | 내용 | 도구 |
@@ -64,6 +66,7 @@
 | [Experiment_06_Workbench_Modal](Experiment_06_Workbench_Modal/) | 추천안 360° 모달 교차 확인 | Workbench |
 | [Experiment_07_Thermal_Stress](Experiment_07_Thermal_Stress/) | 추천안 열응력·열변형, Static → Pre-stressed Modal | MAPDL + Workbench |
 | [Experiment_08_Sensitivity](Experiment_08_Sensitivity/) | 두께 보완 계산, 발열 50 W·주위 40 °C 민감도 | Fluent |
+| [Experiment_09_Workbench_Cyclic](Experiment_09_Workbench_Cyclic/) | 순환 대칭 조각 모델로 27개 설계 모달, 메시 수렴, 추천안 열응력 메시 연구, 핀 없는 원통 이론 검증 | Workbench |
 
 각 폴더의 `Experiment_0X_Report.md`에 목적, 조건, 결과, 검증, 한계가 정리돼 있습니다.
 
@@ -89,6 +92,8 @@ Experiment_0X_*/
   logs/                     실행하면 로그가 여기에 생김 (저장소에는 비어 있음)
 docs/                       설명 문서
 report/final_report.pdf     최종 보고서
+report_draft/               MSDE327 제출용 리포트 초안 (생성 스크립트, 한글 초안 .docx, 영어 틀 .docx)
+Report_Figures/             리포트 그림 (그래프 생성 스크립트, Fluent·Workbench 캡처)
 requirements.txt            Python 패키지
 ```
 
