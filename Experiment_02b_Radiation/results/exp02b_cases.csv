@@ -1,2 +1,3 @@
 H_mm,N,dT_K,q_norad_W,it_norad,bal_norad_pct,min_norad,q_eps01_W,q_rad_W,it_eps01,bal_eps01_pct,min_eps01,converged
 20,18,32.4,6.40845,400,0.00248,11.5,7.32843,1.06844,400,-0.0073,21.4,True
+20,72,31.8,,,,,7.78152,1.91588,800,0.00069,120.2,True

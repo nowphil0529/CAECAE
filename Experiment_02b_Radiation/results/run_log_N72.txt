@@ -6,3 +6,6 @@ far boundary radiation settings: {'far_r': "{'radiation_bc': 'Opaque', 'beam_wid
   [eps 0.1] it 200: q_base 7.85605 W, q_far 7.74328 W, change -, balance 1.4355 %
   [eps 0.1] it 400: q_base 7.78358 W, q_far 7.77998 W, change 0.9311 %, balance 0.0462 %
   [eps 0.1] it 600: q_base 7.78141 W, q_far 7.78122 W, change 0.0279 %, balance 0.0024 %
+  [eps 0.1] it 800: q_base 7.78152 W, q_far 7.78147 W, change 0.0015 %, balance 0.0007 %
+eps 0.1: {"iterations": 800, "converged": true, "q_W": 7.781522435934912, "balance_pct": 0.0006878449675175554, "minutes": 120.20894787708919}, radiation through far boundaries 1.91588 W
+RESULT {"H_mm": 20, "N": 72, "dT_K": 31.8, "q_norad_W": "", "it_norad": "", "bal_norad_pct": "", "min_norad": "", "q_eps01_W": 7.78152, "q_rad_W": 1.91588, "it_eps01": 800, "bal_eps01_pct": 0.00069, "min_eps01": 120.2, "converged": true}
