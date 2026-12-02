@@ -162,7 +162,7 @@
 | `results/mesh_convergence.csv`, `results/comparison.csv`, `results/modes_vs_mapdl.csv` | 리포트 표 |
 | `results/mechanical_results.json` | 단계별 절점·요소 수, 최저 모드, 질량, 전체 모드 |
 | `results/mech_log_*.txt` | Mechanical 스크립트 로그 (면 선택, 사용 API, 메시, 솔버 경고) |
-| `images/` | 리포트 그림 9장 (아래) |
+| `images/` | 리포트 그림 12장 (아래) |
 
 | 그림 | 내용 |
 |---|---|
@@ -172,6 +172,7 @@
 | `wb_sector_mesh.png`, `wb_sector_mesh_front.png` | 조각 메시 iso, 정면 확대(핀 두께 2칸, 벽 2칸) |
 | `wb_sector_mode_lowest.png`, `wb_sector_mode_lowest_front.png` | 최저 모드 1776.4 Hz (HI 5), 24개 조각으로 확장 |
 | `wb_cad_360.png` | 실험 06 360° 형상 |
+| `wb_static_sector_seqv.png`, `wb_static_corner_zoom.png`, `wb_static_tube_sz.png` | P8 열응력: von Mises 24개 조각 확장, 최대 위치 확대, 원통 축방향 응력 (날짜 줄 없음) |
 | `wb_tree_screen.png` | Mechanical 전체 화면 (트리: Cyclic Region, Mesh, Modal, Solution; 세부: Low/High, 원통 좌표계). 1600×856 |
 
 실행 방법 (이 노트북은 사용자 이름이 한글이라 TEMP 변경 필요):

@@ -95,7 +95,7 @@ pre{background:var(--card);padding:14px;border-radius:6px;font-size:13.5px;line-
     <li><b>27개 설계 전부(P7):</b> 핀 모드가 MAPDL과 −0.48 ~ +0.74 %, 24개는 0.5 % 안. 핀/몸통 모드 구분과 가장 낮은 모드의 조화 지수가 27개 모두 실험 05와 같고, 탈락은 H30·t1(934~935 Hz) 3개뿐 → 설계 결론 그대로.</li>
     <li><b>0.5 %를 넘은 3개</b>(H20·t3·N8 +0.70 %, H10·t3·N8 +0.50 %, H10·t3·N16 +0.74 %)는 차이가 조화 지수와 상관없이 거의 일정 → 대칭 결합이 아니라 <b>단면 메시 방식 차이</b>로 본다. 조건은 바꾸지 않았다.</li>
     <li><b>열응력(P8):</b> 벽 중앙 von Mises 95.97 → 95.74 → 95.61 MPa로 수렴(MAPDL 95.7 → 95.3). 끝 모서리 243 → 301 → 344 MPa는 계속 커지는 응력 특이점. 핀 없는 원통은 이론값(−81.074 MPa, 56.340 μm)과 같다.</li>
-    <li><b>리포트용 Workbench 화면</b> 13장: Cyclic Region, 고정 조건, 메시, 360° 확장 모드, 트리 화면, 360° CAD, 열응력 3장(날짜 줄 없음).</li>
+    <li><b>리포트용 Workbench 화면</b> 12장: Cyclic Region, 고정 조건, 메시, 360° 확장 모드, 트리 화면, 360° CAD, 열응력 3장(날짜 줄 없음).</li>
   </ol>
 </div></section>
 
@@ -295,7 +295,7 @@ git pull origin main</pre>
       <tr><td><code>results/static_mesh_study.csv</code>, <code>static_tube_check.csv</code>, <code>static_results.json</code></td><td>P8 열응력 메시 연구, 원통 검증</td></tr>
       <tr><td><code>scripts/run_p7.ps1</code>, <code>make_all27.py</code>, <code>run_p8.ps1</code>, <code>wb_static_exp09.wbjn</code>, <code>mech_static_exp09.py</code>, <code>make_static.py</code></td><td>P7·P8 실행과 표 만들기</td></tr>
       <tr><td><code>results/mechanical_results.json</code></td><td>단계별 절점·요소 수, 최저 모드, 질량</td></tr>
-      <tr><td><code>images/*.png</code></td><td>리포트 그림 13장</td></tr>
+      <tr><td><code>images/*.png</code></td><td>리포트 그림 12장</td></tr>
       <tr><td><code>scripts/</code></td><td>SpaceClaim · Workbench 저널 · Mechanical 스크립트, 표 만들기</td></tr>
       <tr><td><code>docs/03_troubleshooting.md</code></td><td>이번에 겪은 문제 추가</td></tr>
     </tbody>
