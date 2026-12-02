@@ -1,0 +1,7 @@
+quantity,workbench,analytic,diff_pct
+"sz_min_MPa (Mechanical, base sector)",-81.0744,-81.0744,0.0001
+"sz_max_MPa (Mechanical, base sector)",-81.0743,-81.0744,-0.0001
+sr_absmax_MPa,0.0000,0.0000,
+sh_absmax_MPa,0.0000,0.0000,
+seqv_max_MPa,81.0744,81.0744,0.0000
+ur_bore_mid_um,56.3402,56.3402,0.0000

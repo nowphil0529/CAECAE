@@ -1,4 +1,4 @@
-# Experiment 09: Workbench 순환 대칭 조각 모델 (1/N, 모달; 27개 설계)
+# Experiment 09: Workbench 순환 대칭 조각 모델 (1/N; 모달 27개 설계, 정적 열응력)
 
 ## 1. 목적
 실험 05의 순환 대칭(1/24 조각) 모달은 MAPDL 명령어로만 있어 ANSYS 화면 그림이 없었다. 같은 조각 모델을 **Workbench Mechanical의 Cyclic Region**으로 다시 만들어 대칭 설정, 메시, 메시 수렴, 결과를 Workbench 화면과 숫자로 확보한다.
@@ -109,6 +109,22 @@
 - **끝 모서리는 수렴하지 않는다(응력 특이점):** 전체 최대는 세 단계 모두 고정된 벽 끝면 바깥 모서리(r = 40.0 mm, z = 100 mm)이고, 243.5 → 301.5 → 344.1 MPa로 메시를 줄일 때마다 커졌다(+24 %, +14 %). 실험 07 MAPDL(343 → 375 MPa)과 같은 거동이다. 정확한 위치는 핀 뿌리 바로 옆 벽 모서리(핀 폭 |y| ≤ 1 mm 바로 바깥, y = −3.2 / −2.0 / −1.6 mm로 메시를 줄일수록 핀 뿌리 쪽으로 다가감)이고, 핀 폭 안쪽 호(새긴 핀 뿌리 호)만 보면 186.9 → 202.9 → 279.0 MPa다. 대표 응력은 실험 07과 같이 수렴하는 벽 중앙 값(약 96 MPa)을 쓴다.
 - 그림: `images/wb_static_sector_seqv.png`(기본 메시, 24개 조각으로 확장), `images/wb_static_corner_zoom.png`(최대 위치 확대). 이번 그림부터 `ExtAPI.Graphics.GlobalLegendSettings.ShowDateAndTime = False`로 날짜 줄을 껐다.
 
+**P8-2. 설정 검증: 핀 없는 원통 (실험 07 C 조건)** (`results/static_tube_check.csv`)
+- 형상: 벽만(r 36~40 mm, 길이 100 mm) 15° 조각(`sc_sector_geometry.py`에 H = 0 → `sector_tube_N24`, 부피 3.979351×10⁻⁶ m³ = 이론값), Cyclic Region, 기본 메시(4,357 절점, 720 요소).
+- 하중 74.86 °C / 기준 25 °C. 구속: 양끝면에 Displacement(원통 좌표계) — 원주(Y)·축(Z) 0, 반경(X) 자유.
+- 이론: σz = −EαΔT = −81.074 MPa, σr = σθ = 0, 안쪽 면 반경 변위 (1 + ν)αΔT·r = 56.340 μm.
+
+| 값 | Workbench | 이론 | 차이 |
+|---|---|---|---|
+| 축방향 응력 σz (최소 / 최대, 조각 전체) | −81.0744 / −81.0743 MPa | −81.0744 MPa | 0.000 % |
+| 반경 응력 σr 최대 크기 | 1.9×10⁻⁵ MPa | 0 | — |
+| 원주 응력 σθ 최대 크기 | 2.7×10⁻⁵ MPa | 0 | — |
+| von Mises 최대 | 81.0744 MPa | 81.074 MPa | 0.000 % |
+| 안쪽 면 반경 변위 (z = 50 mm) | 56.340 μm | 56.340 μm | 0.000 % |
+
+- 응력이 조각 전체에서 균일하고(최소·최대 차이 0.0001 MPa) 이론과 같다. 바깥 면 반경 변위 62.600 μm도 (1 + ν)αΔT·40 mm = 62.600 μm와 같다. → 재료(α Secant, 기준 온도), Thermal Condition, Cyclic Region, 원통 좌표계 변위 조건이 모두 맞게 들어갔다.
+- 그림: `images/wb_static_tube_sz.png` (축방향 응력, 범례 −81.074 MPa 한 값).
+
 ## 4. 문제와 해결
 | 문제 | 해결 |
 |---|---|
@@ -117,6 +133,8 @@
 | 조각에서 벽 끝면 대신 핀 끝면이 골라질 위험 | 면 중심 반지름으로 선택 |
 | 촘촘한 메시가 학생판 한도 초과 (조각 2벌) | 촘촘한 단계를 길이 40칸으로 조정, 길이 80칸은 별도 단계로 확인. 이때 Mechanical은 오류 창 없이 계속 "Solving"으로 기다려서 프로세스를 직접 종료함 |
 | P7: 원래 노트북의 커밋과 푸시가 겹침 | 푸시가 거절되면 `git fetch` → `git merge origin/main`(실험 09 파일과 겹치지 않음) → 다시 푸시 |
+| P8: 원통 형상을 만들 때 SpaceClaim이 11초 만에 꺼지고 STEP 파일이 안 생김(스크립트 로그 없음) | 같은 명령을 다시 실행하니 정상. 원인은 확인하지 못함. `run_p8.ps1`은 STEP 파일이 없으면 다시 만들므로 그대로 재실행하면 된다 |
+| P8: 그림 위 날짜 "오후"가 □□로 깨짐 | `ExtAPI.Graphics.GlobalLegendSettings.ShowDateAndTime = False` |
 | P7: 핀 모드·몸통 모드 구분 | Solution의 APDL 명령 조각에 핀 끝/벽 최대 변위 비를 추가(3.3) |
 | `CoordinateSystemType` 형식 오류 | `CoordinateSystemTypeEnum.Cylindrical` 사용 |
 | Mechanical 메시지 `Invalid "Geometry"` (Error), "hard sizing on low surface edges may not be held" (Info) | 매 실행 남지만 메시 생성·계산·결과는 정상(RUN COMPLETED, 절점 대응표 생성, MAPDL과 일치). 원인은 확인하지 못함. 벽 두께 방향 분할은 Low·High 두 면의 모서리에 모두 걸어 둠 |
@@ -137,6 +155,10 @@
 | `results/sector_modes_<설계>.csv` | 27개 설계, 기본 메시, 조화 지수별 진동수 (harmonic_index, mode, freq_Hz, tip_wall_ratio, type). H30·N24의 `_base`, `_coarse`, `_fine`, `_axial80`은 P2·P3 단계별 목록 |
 | `results/all27_summary.csv`, `results/all27_hi_vs_mapdl.csv` | P7 요약표, 조화 지수별 가장 낮은 진동수 Workbench vs MAPDL |
 | `results/all27_results.json`, `results/mech_log_p7_<설계>.txt` | P7 설계별 절점·질량·전체 모드, Mechanical 로그 |
+| `scripts/wb_static_exp09.wbjn`, `scripts/mech_static_exp09.py`, `scripts/run_p8.ps1`, `scripts/make_static.py` | P8 정적 열응력 (조각, 원통 검증) |
+| `geometry/sector_tube_N24.stp`, `.scdocx` | P8-2 핀 없는 원통 조각 |
+| `results/static_mesh_study.csv`, `results/static_tube_check.csv`, `results/static_results.json`, `results/mech_log_p8_*.txt` | P8 표, 단계별 값(APDL + Mechanical 결과 객체), 로그 |
+| `images/wb_static_sector_seqv.png`, `wb_static_corner_zoom.png`, `wb_static_tube_sz.png` | P8 그림 (날짜 줄 없음) |
 | `results/mesh_convergence.csv`, `results/comparison.csv`, `results/modes_vs_mapdl.csv` | 리포트 표 |
 | `results/mechanical_results.json` | 단계별 절점·요소 수, 최저 모드, 질량, 전체 모드 |
 | `results/mech_log_*.txt` | Mechanical 스크립트 로그 (면 선택, 사용 API, 메시, 솔버 경고) |
@@ -169,4 +191,8 @@ py -3 "$e\make_tables.py"
 # P7: 27개 설계 (H 하나에 약 25분, 설계당 2.5~2.8분)
 foreach ($h in 30, 20, 10) { powershell -ExecutionPolicy Bypass -File "$e\run_p7.ps1" -H $h }
 py -3 "$e\make_all27.py"
+# P8: 정적 열응력
+powershell -ExecutionPolicy Bypass -File "$e\run_p8.ps1" -Tag H30_t2_N24 -Levels coarse,fine,base
+powershell -ExecutionPolicy Bypass -File "$e\run_p8.ps1" -Tag tube_N24 -Levels base
+py -3 "$e\make_static.py"
 ```
