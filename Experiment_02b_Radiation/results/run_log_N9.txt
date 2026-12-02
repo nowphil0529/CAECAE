@@ -3,3 +3,5 @@ no-radiation solve skipped (user request); eps 0.1 solved from the standard init
 walls: ['base_wall', 'fin_root', 'fin_interface', 'support_wall', 'fin_interface-shadow']
 internal emissivity after set-up: {'base_wall': 0.1, 'fin_root': 1.0, 'fin_interface': 0.1, 'support_wall': 0.1, 'fin_interface-shadow': 0.1}
 far boundary radiation settings: {'far_r': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}", 'far_z': "{'radiation_bc': 'Opaque', 'beam_width': {}, 'direct_irradiation_settings': {}, 'diffuse_irradiation_settings': {}, 'external_black_body_temperature_method': 'Boundary Temperature', 'internal_emissivity': {'option': 'value', 'value': 1}}"}
+  [eps 0.1] it 200: q_base 5.42050 W, q_far 5.43846 W, change -, balance -0.3312 %
+  [eps 0.1] it 400: q_base 5.39302 W, q_far 5.39357 W, change 0.5096 %, balance -0.0102 %
