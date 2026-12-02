@@ -22,7 +22,7 @@ while ($true) {
         Experiment_02b_Radiation/scripts/*.py Experiment_02b_Radiation/scripts/*.ps1
     git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
-        $n = (Import-Csv (Join-Path $exp 'results\exp02b_cases.csv')).Count
+        $n = @(Import-Csv (Join-Path $exp 'results\exp02b_cases.csv')).Count
         git commit -q -m "Exp02b: progress $(Get-Date -Format 'yyyy-MM-dd HH:mm') ($n of 5 cases done)" -m "$verdict"
         git fetch -q origin
         git merge -q --no-edit origin/main
